@@ -19,8 +19,8 @@ test("read default settings", () => {
   const options = KeyboardOptions.from(new Settings());
 
   equal(options.language, Language.EN);
-  equal(options.layout, Layout.EN_US);
-  equal(options.geometry, Geometry.ANSI_101);
+  equal(options.layout, Layout.EN_JP);
+  equal(options.geometry, Geometry.HHKB_JP);
   equal(options.zones, ZoneMod.STANDARD);
 });
 
