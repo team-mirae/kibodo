@@ -22,9 +22,8 @@ test("render", () => {
   const $ = load(html);
 
   like($("html").attr(), {
-    "lang": "en",
-    "data-color": "system",
-    "data-font": "open-sans",
+    lang: "en",
+    dir: "ltr",
   });
   equal($("title").text(), "400 - Bad Request");
   isTrue($("body").text().includes("400 - Bad Request"));

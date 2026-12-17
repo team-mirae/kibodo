@@ -1,0 +1,175 @@
+.root {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.strip {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+  padding: 1.25rem 3rem;
+  border-block-end: 1px solid var(--hairline);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.stripEnd {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-end;
+  align-self: stretch;
+  justify-content: flex-end;
+}
+
+.keys {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.corpora {
+  display: flex;
+  max-inline-size: min(36rem, 50vi);
+  scrollbar-width: thin;
+  // overflow-inline is Firefox only.
+  // stylelint-disable-next-line logical-css/require-logical-properties
+  overflow-x: auto;
+
+  // Not justify-content, which would make the start unreachable by scrolling.
+  > * {
+    margin-inline-start: auto;
+  }
+
+  // As tall as the keys strip it replaces, so nothing below moves.
+  // [type] outranks the switch's own .compact .segment rule.
+  button[type] {
+    padding-block: 0;
+    line-height: calc(1.5rem - 2px);
+    white-space: nowrap;
+  }
+}
+
+// Keeps the strip's height only: code lessons track every programming
+// character, so the hidden strip would otherwise be wider than the page.
+.keysHidden {
+  inline-size: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.keysLabel {
+  margin-inline-end: 0.75rem;
+}
+
+.keyChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border: 1px solid var(--line);
+  color: var(--grey-2);
+  font: 400 0.8125rem/1 var(--font-mono);
+}
+
+.keyIncluded {
+  border-color: var(--ink);
+  color: var(--white);
+  background: var(--ink);
+}
+
+.keyFocused {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 3rem;
+}
+
+.textBox {
+  position: relative;
+  max-inline-size: 62.5rem;
+}
+
+.text {
+  font: 400 2.125rem/3rem var(--font-mono);
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.textBlurred {
+  opacity: 0.5;
+  filter: blur(3px);
+}
+
+.line {
+  min-block-size: 3rem;
+}
+
+.hit {
+  color: var(--ink);
+}
+
+.miss {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.pending {
+  color: var(--grey-2);
+}
+
+.cursor {
+  padding: 0 2px;
+  color: var(--white);
+  background: var(--ink);
+}
+
+.overlay {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  font: 500 1rem/1 var(--font-ui);
+  cursor: pointer;
+}
+
+.caption {
+  margin-block-start: 0.75rem;
+  color: var(--grey-1);
+  font: 400 0.8125rem/1.25rem var(--font-mono);
+  text-align: center;
+}
+
+.keyboard {
+  display: flex;
+  justify-content: center;
+  inline-size: 100%;
+}
+
+.footer {
+  display: flex;
+  gap: 1.5rem;
+  color: var(--grey-1);
+  font-size: 0.8125rem;
+}
+
+.focus {
+  color: var(--accent);
+}

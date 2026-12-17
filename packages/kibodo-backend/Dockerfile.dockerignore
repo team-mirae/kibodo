@@ -1,0 +1,5 @@
+*
+!packages/kibodo-backend/package.json
+!packages/kibodo-backend/lib
+!packages/kibodo-link/package.json
+!packages/kibodo-link/lib

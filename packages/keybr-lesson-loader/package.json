@@ -14,7 +14,10 @@
     "@keybr/pages-shared": "*",
     "@keybr/phonetic-model": "*",
     "@keybr/phonetic-model-loader": "*",
-    "@keybr/settings": "*"
+    "@keybr/result": "*",
+    "@keybr/settings": "*",
+    "@kibodo/code": "*",
+    "@kibodo/literature": "*"
   },
   "devDependencies": {},
   "scripts": {

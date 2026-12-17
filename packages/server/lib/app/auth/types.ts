@@ -1,9 +1,18 @@
-import { type User } from "@keybr/database";
-import { type AnyUser } from "@keybr/pages-shared";
+import { type AnyUser, type UserDetails } from "@keybr/pages-shared";
+
+/**
+ * The server keeps no user database, the backend owns accounts. Pages are
+ * always rendered for an anonymous visitor, and the browser finds out who is
+ * signed in with `GET /_/whoami`.
+ */
+export type SessionUser = {
+  readonly id: number | null;
+  toDetails(): UserDetails;
+};
 
 export type AuthState = {
   readonly sessionId: string;
-  readonly user: User | null;
+  /** Always `null`, kept for the SSR page controller. */
+  readonly user: SessionUser | null;
   readonly publicUser: AnyUser;
-  readonly requireUser: () => User;
 };

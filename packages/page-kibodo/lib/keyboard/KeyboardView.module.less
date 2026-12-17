@@ -1,0 +1,57 @@
+// Sizes are in SVG user units: a 40 unit key is drawn 56px wide, so one
+// unit is 1.4px and the 13px legend of the design is 9.3 units.
+
+.root {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--hairline);
+  background: var(--deck);
+  user-select: none;
+}
+
+.key {
+  fill: var(--white);
+  stroke: var(--line);
+  stroke-width: 0.75;
+}
+
+.modifier {
+  fill: var(--modifier);
+}
+
+.dimmed {
+  opacity: 0.38;
+}
+
+.next {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.label {
+  fill: var(--ink);
+  font: 500 9.3px/1 var(--font-ui);
+}
+
+.modifierLabel {
+  fill: var(--grey-1);
+  font: 500 7.9px/1 var(--font-ui);
+}
+
+.kana {
+  fill: var(--kana);
+  font: 400 7.1px/1 var(--font-kana);
+}
+
+.homing {
+  fill: var(--ink);
+}
+
+.nextText {
+  fill: var(--white);
+}
+
+.nextKana {
+  fill: #f3cccc;
+}

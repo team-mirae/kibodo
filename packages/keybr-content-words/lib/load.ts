@@ -1,7 +1,18 @@
 import { type WordList } from "@keybr/content";
 import { Language } from "@keybr/keyboard";
 
-export async function loadWordList(language: Language): Promise<WordList> {
+export type WordListOptions = {
+  /**
+   * Use the original keybr.com English word list instead of the modern one.
+   * Only affects English, other languages have a single word list.
+   */
+  readonly classic?: boolean;
+};
+
+export async function loadWordList(
+  language: Language,
+  { classic = false }: WordListOptions = {},
+): Promise<WordList> {
   switch (language) {
     case Language.AR:
       return (
@@ -53,12 +64,21 @@ export async function loadWordList(language: Language): Promise<WordList> {
         )
       ).default;
     case Language.EN:
-      return (
-        await import(
-          /* webpackChunkName: "words-en" */ "./data/words-en.json",
-          { with: { type: "json" } }
-        )
-      ).default;
+      if (classic) {
+        return (
+          await import(
+            /* webpackChunkName: "words-en" */ "./data/words-en.json",
+            { with: { type: "json" } }
+          )
+        ).default;
+      } else {
+        return (
+          await import(
+            /* webpackChunkName: "words-en-modern" */ "./data/words-en-modern.json",
+            { with: { type: "json" } }
+          )
+        ).default;
+      }
     case Language.EN_GB:
       return (
         await import(

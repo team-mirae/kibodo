@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import { Language } from "@keybr/keyboard";
-import { fail, isTrue } from "rich-assert";
+import { equal, fail, isTrue, notEqual } from "rich-assert";
 import { loadWordList } from "./load.ts";
 
 for (const language of Language.ALL) {
@@ -19,3 +19,19 @@ for (const language of Language.ALL) {
     }
   });
 }
+
+test("english vocabulary switch", async () => {
+  const modern = await loadWordList(Language.EN);
+  const classic = await loadWordList(Language.EN, { classic: true });
+  notEqual(modern, classic);
+  equal(modern, await loadWordList(Language.EN, { classic: false }));
+  equal(classic[0], "the");
+  equal(modern[0], "aardvark");
+  isTrue(classic.length > 1500);
+  isTrue(modern.length > 1500);
+  // Other languages ignore the switch.
+  equal(
+    await loadWordList(Language.DE),
+    await loadWordList(Language.DE, { classic: true }),
+  );
+});

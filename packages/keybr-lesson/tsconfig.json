@@ -5,7 +5,5 @@
     "outDir": ".types",
     "emitDeclarationOnly": true
   },
-  "include": [
-    "lib/**/*"
-  ]
+  "include": ["lib/**/*"]
 }

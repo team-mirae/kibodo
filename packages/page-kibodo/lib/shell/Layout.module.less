@@ -1,0 +1,21 @@
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.signIn,
+.account {
+  display: inline-flex;
+  align-items: center;
+  block-size: 2rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: 500 0.875rem/1 var(--font-ui);
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--ink);
+  }
+}

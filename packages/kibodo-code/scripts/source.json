@@ -1,0 +1,11 @@
+{
+  "repo": "https://github.com/team-mirae/bada",
+  "commit": "f3743b6852a8f254732569819c2b0a243efd7c8e",
+  "exclude": [
+    {
+      "path": "cli/src/server.rs",
+      "startLine": 77,
+      "reason": "session token generator"
+    }
+  ]
+}

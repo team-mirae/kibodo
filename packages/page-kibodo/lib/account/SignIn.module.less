@@ -1,0 +1,151 @@
+.root {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem;
+}
+
+.card {
+  inline-size: 30rem;
+  padding: 2.5rem;
+}
+
+.title {
+  margin: 0.5rem 0 0.75rem;
+  font: 700 2rem/2.5rem var(--font-ui);
+}
+
+.lead {
+  margin: 0 0 1.75rem;
+  color: var(--grey-1);
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.rule {
+  margin: 1.75rem 0 1.25rem;
+  border-block-start: 1px solid var(--hairline);
+}
+
+.create {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.createLink {
+  padding: 0;
+  border: 0;
+  border-block-end: 1px solid var(--ink);
+  color: var(--ink);
+  background: none;
+  font: 500 0.875rem/1.25rem var(--font-ui);
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.note {
+  margin: 1.25rem 0 0;
+  color: var(--grey-1);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.error {
+  margin: 1rem 0 0;
+  color: var(--accent);
+  font-size: 0.875rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.fieldHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-block-end: 0.5rem;
+}
+
+.fieldLabel {
+  color: var(--grey-1);
+  font: 500 0.75rem/1rem var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.textButton {
+  padding: 0;
+  border: 0;
+  border-block-end: 1px solid var(--line);
+  color: var(--grey-1);
+  background: none;
+  font: 500 0.8125rem/1.25rem var(--font-ui);
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  &:hover:not(:disabled) {
+    border-block-end-color: var(--ink);
+    color: var(--ink);
+  }
+}
+
+.input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 3rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  background: var(--white);
+  outline: none;
+  font: 400 1rem/1 var(--font-mono);
+
+  &::placeholder {
+    color: var(--grey-2);
+  }
+
+  &:focus {
+    border-color: var(--ink);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+.invalid,
+.invalid:focus {
+  border-color: var(--accent);
+}
+
+.hint,
+.fieldError {
+  margin: 0.5rem 0 1.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.hint {
+  color: var(--grey-1);
+}
+
+.fieldError {
+  color: var(--accent);
+}

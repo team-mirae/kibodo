@@ -18,6 +18,20 @@ test("load word list", async () => {
   );
 
   await r.findByText("english");
+  includes(res, "revolution");
+  doesNotInclude(res, "mother");
+  doesNotInclude(res, "madre");
+
+  r.rerender(
+    <WordListLoader language={Language.EN} classic={true} fallback="fallback">
+      {(result) => {
+        res = result;
+        return <div>classic english</div>;
+      }}
+    </WordListLoader>,
+  );
+
+  await r.findByText("classic english");
   includes(res, "mother");
   doesNotInclude(res, "madre");
 

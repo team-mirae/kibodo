@@ -3,9 +3,9 @@ import { Application } from "@fastr/core";
 import { Container } from "@fastr/invert";
 import { Manifest } from "@keybr/assets";
 import { ConfigModule, Env } from "@keybr/config";
+import { LinkClient } from "@keybr/kibodo-link";
 import { Logger } from "@keybr/logger";
-import { Game } from "@keybr/multiplayer-server";
-import { ApplicationModule, kGame, kMain } from "./app/index.ts";
+import { ApplicationModule, kMain } from "./app/index.ts";
 import { ServerModule } from "./server/module.ts";
 import { Service } from "./server/service.ts";
 
@@ -17,7 +17,7 @@ if (cluster.isPrimary) {
   Env.probeFilesSync();
   const container = makeContainer();
   Logger.info("Configuration", {
-    dataDir: container.get("dataDir"),
+    backendUrl: Env.getString("KIBODO_BACKEND_URL", "http://127.0.0.1:3001/"),
     publicDir: container.get("publicDir"),
     canonicalUrl: container.get("canonicalUrl"),
   });
@@ -26,7 +26,6 @@ if (cluster.isPrimary) {
   fork({ args: ["http"] });
   fork({ args: ["http"] });
   fork({ args: ["http"] });
-  fork({ args: ["ws"] });
 } else {
   const container = makeContainer();
   const service = container.get(Service);
@@ -38,14 +37,6 @@ if (cluster.isPrimary) {
         port: Env.getPort("SERVER_PORT", 3000),
       });
       break;
-    case "ws":
-      process.title = "keybr game server worker process";
-      service.start({
-        app: container.get(Application, kGame),
-        port: Env.getPort("SERVER_PORT_WS", 3001),
-      });
-      container.get(Game).start();
-      break;
   }
 }
 
@@ -55,6 +46,7 @@ function makeContainer() {
   container.load(new ApplicationModule());
   container.load(new ServerModule());
   container.get(Manifest); // Sanity check.
+  container.get(LinkClient); // Fail early if the shared key is missing.
   return container;
 }
 

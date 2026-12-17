@@ -1,6 +1,4 @@
 import { StylesheetAssets } from "@keybr/assets";
-import { ThemePrefs, useTheme } from "@keybr/themes";
-import { Header, Link, Para } from "@keybr/widget";
 import { type ReactNode } from "react";
 import * as styles from "./ErrorPage.module.less";
 
@@ -34,10 +32,8 @@ export function ErrorPage({
 }: {
   readonly error: ErrorDetails;
 }): ReactNode {
-  const theme = useTheme();
-
   return (
-    <html lang="en" {...ThemePrefs.dataAttributes(theme)}>
+    <html lang="en" dir="ltr">
       <head>
         <meta charSet="UTF-8" />
         <title>{`${error.status} - ${error.message}`}</title>
@@ -46,13 +42,13 @@ export function ErrorPage({
       <body className={styles.body}>
         <div className={styles.center}>
           <div className={styles.content}>
-            <Header level={1}>
+            <h1 className={styles.title}>
               {error.status} - {error.message}
-            </Header>
-            <Para>{getDescription(error)}</Para>
-            <Para>
-              <Link href="/">Start over</Link>
-            </Para>
+            </h1>
+            <p>{getDescription(error)}</p>
+            <p>
+              <a href="/">Start over</a>
+            </p>
           </div>
         </div>
       </body>

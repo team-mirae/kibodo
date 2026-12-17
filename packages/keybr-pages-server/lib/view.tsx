@@ -1,11 +1,5 @@
 import { injectable } from "@fastr/invert";
-import {
-  Manifest,
-  ManifestContext,
-  preloadFont,
-  preloadStyle,
-} from "@keybr/assets";
-import { preload } from "@keybr/themes";
+import { Manifest, ManifestContext } from "@keybr/assets";
 import { type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
@@ -14,10 +8,8 @@ export class View {
   readonly preloadHeaders: readonly string[];
 
   constructor(readonly manifest: Manifest) {
-    this.preloadHeaders = [
-      ...preload.styles.map((href) => preloadStyle(href)),
-      ...preload.fonts.map((href) => preloadFont(href)),
-    ].map((link) => this.manifest.preloadHeader(link));
+    // Fonts come from Google Fonts, linked in the page head.
+    this.preloadHeaders = [];
   }
 
   renderPage(element: ReactNode): string {

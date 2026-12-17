@@ -8,10 +8,15 @@ import {
   stringProp,
 } from "@keybr/settings";
 import { LessonType } from "./lessontype.ts";
+import { Vocabulary } from "./vocabulary.ts";
 
 export const lessonProps = {
   type: itemProp("lesson.type", LessonType.ALL, LessonType.GUIDED),
   length: numberProp("lesson.length", 0, { min: 0, max: 1 }),
+  /** Where the lesson text comes from: modern words, classic words, code or literature. */
+  vocabulary: itemProp("lesson.vocabulary", Vocabulary.ALL, Vocabulary.MODERN),
+  /** The literature corpus to type from, by id. */
+  corpus: stringProp("lesson.corpus", "wealth-of-nations", { maxLength: 64 }),
   guided: {
     naturalWords: booleanProp("lesson.guided.naturalWords", true),
     keyboardOrder: booleanProp("lesson.guided.keyboardOrder", false),

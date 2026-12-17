@@ -1,0 +1,21 @@
+{
+  "private": true,
+  "name": "@keybr/kibodo-backend",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "lib/index.ts",
+  "types": ".types/index.d.ts",
+  "dependencies": {
+    "@keybr/kibodo-link": "*",
+    "@simplewebauthn/server": "^14.2.1"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "clean": "rm -fr .types",
+    "compile": "tsc",
+    "test": "tstest --test 'lib/**/*.test.{ts,tsx}'",
+    "start": "node --max-old-space-size=256 lib/main.ts",
+    "keygen": "node lib/keygen.ts",
+    "backup": "node lib/backup.ts"
+  }
+}

@@ -1,0 +1,592 @@
+[
+  {
+    "path": "engine/src/session.rs",
+    "startLine": 44,
+    "endLine": 53
+  },
+  {
+    "path": "engine/src/session.rs",
+    "startLine": 97,
+    "endLine": 100
+  },
+  {
+    "path": "engine/src/session.rs",
+    "startLine": 108,
+    "endLine": 117
+  },
+  {
+    "path": "engine/src/session.rs",
+    "startLine": 246,
+    "endLine": 254
+  },
+  {
+    "path": "engine/src/session.rs",
+    "startLine": 256,
+    "endLine": 262
+  },
+  {
+    "path": "engine/src/session.rs",
+    "startLine": 264,
+    "endLine": 270
+  },
+  {
+    "path": "engine/src/session.rs",
+    "startLine": 281,
+    "endLine": 290
+  },
+  {
+    "path": "engine/src/session.rs",
+    "startLine": 320,
+    "endLine": 326
+  },
+  {
+    "path": "engine/src/session.rs",
+    "startLine": 336,
+    "endLine": 340
+  },
+  {
+    "path": "engine/src/field.rs",
+    "startLine": 88,
+    "endLine": 97
+  },
+  {
+    "path": "engine/src/field.rs",
+    "startLine": 156,
+    "endLine": 162
+  },
+  {
+    "path": "engine/src/field.rs",
+    "startLine": 216,
+    "endLine": 221
+  },
+  {
+    "path": "engine/src/field.rs",
+    "startLine": 295,
+    "endLine": 304
+  },
+  {
+    "path": "engine/src/field.rs",
+    "startLine": 547,
+    "endLine": 550
+  },
+  {
+    "path": "engine/src/field.rs",
+    "startLine": 649,
+    "endLine": 657
+  },
+  {
+    "path": "engine/src/field.rs",
+    "startLine": 995,
+    "endLine": 1002
+  },
+  {
+    "path": "engine/src/layout.rs",
+    "startLine": 124,
+    "endLine": 133
+  },
+  {
+    "path": "engine/src/layout.rs",
+    "startLine": 191,
+    "endLine": 199
+  },
+  {
+    "path": "engine/src/layout.rs",
+    "startLine": 258,
+    "endLine": 273
+  },
+  {
+    "path": "engine/src/layout.rs",
+    "startLine": 355,
+    "endLine": 360
+  },
+  {
+    "path": "engine/src/layout.rs",
+    "startLine": 492,
+    "endLine": 501
+  },
+  {
+    "path": "engine/src/read.rs",
+    "startLine": 308,
+    "endLine": 318
+  },
+  {
+    "path": "engine/src/read.rs",
+    "startLine": 320,
+    "endLine": 325
+  },
+  {
+    "path": "engine/src/read.rs",
+    "startLine": 351,
+    "endLine": 359
+  },
+  {
+    "path": "engine/src/read.rs",
+    "startLine": 434,
+    "endLine": 442
+  },
+  {
+    "path": "engine/src/keymodel.rs",
+    "startLine": 33,
+    "endLine": 41
+  },
+  {
+    "path": "engine/src/keymodel.rs",
+    "startLine": 56,
+    "endLine": 63
+  },
+  {
+    "path": "engine/src/keymodel.rs",
+    "startLine": 76,
+    "endLine": 80
+  },
+  {
+    "path": "engine/src/search.rs",
+    "startLine": 76,
+    "endLine": 83
+  },
+  {
+    "path": "engine/src/search.rs",
+    "startLine": 234,
+    "endLine": 239
+  },
+  {
+    "path": "engine/src/search.rs",
+    "startLine": 242,
+    "endLine": 249
+  },
+  {
+    "path": "engine/src/kanji.rs",
+    "startLine": 61,
+    "endLine": 65
+  },
+  {
+    "path": "engine/src/kanji.rs",
+    "startLine": 87,
+    "endLine": 90
+  },
+  {
+    "path": "engine/src/kanji.rs",
+    "startLine": 198,
+    "endLine": 202
+  },
+  {
+    "path": "engine/src/kanji.rs",
+    "startLine": 270,
+    "endLine": 276
+  },
+  {
+    "path": "engine/src/learn.rs",
+    "startLine": 88,
+    "endLine": 93
+  },
+  {
+    "path": "engine/src/learn.rs",
+    "startLine": 128,
+    "endLine": 132
+  },
+  {
+    "path": "crates/compat/src/event.rs",
+    "startLine": 36,
+    "endLine": 45
+  },
+  {
+    "path": "crates/compat/src/event.rs",
+    "startLine": 107,
+    "endLine": 113
+  },
+  {
+    "path": "crates/compat/src/event.rs",
+    "startLine": 115,
+    "endLine": 121
+  },
+  {
+    "path": "crates/compat/src/event.rs",
+    "startLine": 238,
+    "endLine": 254
+  },
+  {
+    "path": "crates/compat/src/reply.rs",
+    "startLine": 72,
+    "endLine": 76
+  },
+  {
+    "path": "crates/compat/src/reply.rs",
+    "startLine": 204,
+    "endLine": 221
+  },
+  {
+    "path": "crates/compat/src/reply.rs",
+    "startLine": 330,
+    "endLine": 339
+  },
+  {
+    "path": "crates/compat/src/key.rs",
+    "startLine": 61,
+    "endLine": 64
+  },
+  {
+    "path": "crates/compat/src/key.rs",
+    "startLine": 99,
+    "endLine": 108
+  },
+  {
+    "path": "crates/compat/src/ffi.rs",
+    "startLine": 42,
+    "endLine": 49
+  },
+  {
+    "path": "crates/compat/src/ffi.rs",
+    "startLine": 69,
+    "endLine": 76
+  },
+  {
+    "path": "crates/compat/src/ffi.rs",
+    "startLine": 137,
+    "endLine": 147
+  },
+  {
+    "path": "crates/compat/src/ffi.rs",
+    "startLine": 213,
+    "endLine": 218
+  },
+  {
+    "path": "cli/src/server.rs",
+    "startLine": 43,
+    "endLine": 54
+  },
+  {
+    "path": "cli/src/server.rs",
+    "startLine": 112,
+    "endLine": 122
+  },
+  {
+    "path": "cli/src/server.rs",
+    "startLine": 246,
+    "endLine": 259
+  },
+  {
+    "path": "cli/src/commands.rs",
+    "startLine": 22,
+    "endLine": 32
+  },
+  {
+    "path": "cli/src/commands.rs",
+    "startLine": 301,
+    "endLine": 307
+  },
+  {
+    "path": "cli/src/commands.rs",
+    "startLine": 376,
+    "endLine": 389
+  },
+  {
+    "path": "cli/src/keys.rs",
+    "startLine": 20,
+    "endLine": 23
+  },
+  {
+    "path": "cli/src/keys.rs",
+    "startLine": 74,
+    "endLine": 86
+  },
+  {
+    "path": "cli/src/keys.rs",
+    "startLine": 90,
+    "endLine": 93
+  },
+  {
+    "path": "harness/web/src/keytable.js",
+    "startLine": 61,
+    "endLine": 64
+  },
+  {
+    "path": "harness/web/src/keytable.js",
+    "startLine": 110,
+    "endLine": 118
+  },
+  {
+    "path": "harness/web/src/keytable.js",
+    "startLine": 205,
+    "endLine": 208
+  },
+  {
+    "path": "harness/web/src/keytable.js",
+    "startLine": 290,
+    "endLine": 295
+  },
+  {
+    "path": "harness/web/src/keytable.js",
+    "startLine": 365,
+    "endLine": 369
+  },
+  {
+    "path": "harness/web/src/keytable.js",
+    "startLine": 397,
+    "endLine": 400
+  },
+  {
+    "path": "harness/web/src/harness.js",
+    "startLine": 111,
+    "endLine": 114
+  },
+  {
+    "path": "harness/web/src/harness.js",
+    "startLine": 182,
+    "endLine": 185
+  },
+  {
+    "path": "harness/web/src/harness.js",
+    "startLine": 240,
+    "endLine": 248
+  },
+  {
+    "path": "harness/web/src/harness.js",
+    "startLine": 317,
+    "endLine": 320
+  },
+  {
+    "path": "harness/web/src/harness.js",
+    "startLine": 419,
+    "endLine": 431
+  },
+  {
+    "path": "harness/web/src/harness.js",
+    "startLine": 486,
+    "endLine": 491
+  },
+  {
+    "path": "harness/web/src/engine.js",
+    "startLine": 34,
+    "endLine": 42
+  },
+  {
+    "path": "harness/web/src/engine.js",
+    "startLine": 60,
+    "endLine": 66
+  },
+  {
+    "path": "harness/web/src/engine.js",
+    "startLine": 103,
+    "endLine": 111
+  },
+  {
+    "path": "harness/web/src/engine.js",
+    "startLine": 132,
+    "endLine": 137
+  },
+  {
+    "path": "harness/web/src/engine.js",
+    "startLine": 178,
+    "endLine": 182
+  },
+  {
+    "path": "harness/web/src/engine.js",
+    "startLine": 188,
+    "endLine": 193
+  },
+  {
+    "path": "harness/web/src/field.js",
+    "startLine": 52,
+    "endLine": 56
+  },
+  {
+    "path": "harness/web/src/field.js",
+    "startLine": 134,
+    "endLine": 141
+  },
+  {
+    "path": "settings/src/model.js",
+    "startLine": 120,
+    "endLine": 125
+  },
+  {
+    "path": "settings/src/model.js",
+    "startLine": 273,
+    "endLine": 281
+  },
+  {
+    "path": "harness/web/src/app.js",
+    "startLine": 105,
+    "endLine": 114
+  },
+  {
+    "path": "harness/web/src/app.js",
+    "startLine": 341,
+    "endLine": 346
+  },
+  {
+    "path": "harness/mac/Sources/Core/KeyTable.swift",
+    "startLine": 7,
+    "endLine": 10
+  },
+  {
+    "path": "harness/mac/Sources/Core/KeyTable.swift",
+    "startLine": 20,
+    "endLine": 27
+  },
+  {
+    "path": "harness/mac/Sources/Core/KeyTable.swift",
+    "startLine": 309,
+    "endLine": 312
+  },
+  {
+    "path": "harness/mac/Sources/Core/KeyTable.swift",
+    "startLine": 387,
+    "endLine": 395
+  },
+  {
+    "path": "harness/mac/Sources/Core/KeyTable.swift",
+    "startLine": 509,
+    "endLine": 514
+  },
+  {
+    "path": "harness/mac/Sources/Core/KeyTable.swift",
+    "startLine": 524,
+    "endLine": 528
+  },
+  {
+    "path": "harness/mac/Sources/Core/KeyTable.swift",
+    "startLine": 549,
+    "endLine": 553
+  },
+  {
+    "path": "harness/mac/Sources/App/KeyRouter.swift",
+    "startLine": 55,
+    "endLine": 60
+  },
+  {
+    "path": "harness/mac/Sources/App/KeyRouter.swift",
+    "startLine": 155,
+    "endLine": 158
+  },
+  {
+    "path": "harness/mac/Sources/App/KeyRouter.swift",
+    "startLine": 161,
+    "endLine": 168
+  },
+  {
+    "path": "harness/mac/Sources/App/KeyRouter.swift",
+    "startLine": 200,
+    "endLine": 207
+  },
+  {
+    "path": "harness/mac/Sources/App/KeyRouter.swift",
+    "startLine": 210,
+    "endLine": 213
+  },
+  {
+    "path": "harness/mac/Sources/App/KeyRouter.swift",
+    "startLine": 285,
+    "endLine": 301
+  },
+  {
+    "path": "harness/mac/Sources/Core/Engine.swift",
+    "startLine": 30,
+    "endLine": 35
+  },
+  {
+    "path": "harness/mac/Sources/Core/Engine.swift",
+    "startLine": 91,
+    "endLine": 94
+  },
+  {
+    "path": "harness/mac/Sources/Core/Engine.swift",
+    "startLine": 199,
+    "endLine": 204
+  },
+  {
+    "path": "harness/mac/Sources/Core/Engine.swift",
+    "startLine": 224,
+    "endLine": 229
+  },
+  {
+    "path": "harness/windows/src/core/keytable.cpp",
+    "startLine": 48,
+    "endLine": 57
+  },
+  {
+    "path": "harness/windows/src/core/keytable.cpp",
+    "startLine": 86,
+    "endLine": 91
+  },
+  {
+    "path": "harness/windows/src/core/keytable.cpp",
+    "startLine": 295,
+    "endLine": 304
+  },
+  {
+    "path": "harness/windows/src/core/keytable.cpp",
+    "startLine": 314,
+    "endLine": 319
+  },
+  {
+    "path": "harness/windows/src/core/keytable.cpp",
+    "startLine": 392,
+    "endLine": 399
+  },
+  {
+    "path": "harness/windows/src/core/keytable.cpp",
+    "startLine": 412,
+    "endLine": 416
+  },
+  {
+    "path": "harness/windows/src/core/engine.cpp",
+    "startLine": 171,
+    "endLine": 180
+  },
+  {
+    "path": "harness/windows/src/core/engine.cpp",
+    "startLine": 200,
+    "endLine": 213
+  },
+  {
+    "path": "harness/windows/src/core/engine.cpp",
+    "startLine": 226,
+    "endLine": 230
+  },
+  {
+    "path": "harness/windows/src/core/engine.cpp",
+    "startLine": 246,
+    "endLine": 251
+  },
+  {
+    "path": "harness/windows/src/core/settings.cpp",
+    "startLine": 81,
+    "endLine": 84
+  },
+  {
+    "path": "harness/windows/src/core/settings.cpp",
+    "startLine": 100,
+    "endLine": 105
+  },
+  {
+    "path": "harness/windows/src/core/settings.cpp",
+    "startLine": 114,
+    "endLine": 124
+  },
+  {
+    "path": "harness/windows/src/core/settings.cpp",
+    "startLine": 187,
+    "endLine": 196
+  },
+  {
+    "path": "harness/linux/src/core/engine.cpp",
+    "startLine": 152,
+    "endLine": 155
+  },
+  {
+    "path": "harness/linux/src/core/engine.cpp",
+    "startLine": 206,
+    "endLine": 210
+  },
+  {
+    "path": "harness/linux/src/core/settings.cpp",
+    "startLine": 75,
+    "endLine": 83
+  },
+  {
+    "path": "harness/linux/src/core/settings.cpp",
+    "startLine": 152,
+    "endLine": 158
+  }
+]

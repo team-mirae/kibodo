@@ -1,0 +1,130 @@
+.root {
+  display: flex;
+  gap: 4rem;
+  padding: 3rem;
+}
+
+.side {
+  display: flex;
+  position: sticky;
+  inset-block-start: 3rem;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-self: flex-start;
+  inline-size: 12.5rem;
+  font-size: 0.9375rem;
+
+  a {
+    color: var(--grey-1);
+    text-decoration: none;
+  }
+}
+
+.side a.sideActive {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.main {
+  flex: 1;
+  max-inline-size: 51.25rem;
+}
+
+.section {
+  margin-block-end: 3rem;
+  scroll-margin-block-start: 3rem;
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  font: 700 2.5rem/3rem var(--font-ui);
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 0 0 1rem;
+  font: 700 1.5rem/2rem var(--font-ui);
+}
+
+.lead {
+  margin: 0 0 2rem;
+  color: var(--grey-1);
+}
+
+.models {
+  display: flex;
+  gap: 1rem;
+  margin-block-end: 2rem;
+}
+
+.modelButton {
+  flex: 1;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.model {
+  block-size: 100%;
+}
+
+.modelName {
+  margin: 0.25rem 0;
+  font: 500 1.25rem/1.75rem var(--font-ui);
+}
+
+.modelNote {
+  color: var(--grey-1);
+  font-size: 0.8125rem;
+}
+
+.modelDetails {
+  color: var(--grey-1);
+  font-size: 0.875rem;
+}
+
+.number {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0 0.875rem;
+  border: 1px solid var(--line);
+  font: 400 0.875rem/1 var(--font-mono);
+
+  input {
+    inline-size: 3.5rem;
+    padding: 0.5rem 0;
+    border: 0;
+    color: var(--ink);
+    background: transparent;
+    font: inherit;
+    text-align: end;
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      margin: 0;
+      appearance: none;
+    }
+  }
+}
+
+.linkButton {
+  display: inline-flex;
+  align-items: center;
+  block-size: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ink);
+  color: var(--white);
+  background: var(--ink);
+  font: 500 0.875rem/1 var(--font-ui);
+  text-decoration: none;
+}
+
+.error {
+  color: var(--accent);
+}

@@ -1,10 +1,28 @@
+# Runs the frontend server and the backend. Put KIBODO_SHARED_KEY (and, for a
+# public host, APP_URL and KIBODO_ORIGIN) into a .env file next to this one.
 services:
-  keybr:
+  backend:
     build:
-      dockerfile: ./Dockerfile
+      context: .
+      dockerfile: packages/kibodo-backend/Dockerfile
+    environment:
+      KIBODO_SHARED_KEY: ${KIBODO_SHARED_KEY:?generate one with npm run keygen -w @keybr/kibodo-backend}
+      KIBODO_ORIGIN: ${KIBODO_ORIGIN:-http://localhost:3000}
     volumes:
-      - /path/to/data_dir:~/.local/state/keybr
-      - /path/to/data_dir/.env:/etc/keybr/env
-    ports:
-      - 30044:3000
+      - kibodo-data:/var/lib/kibodo
     restart: unless-stopped
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      APP_URL: ${APP_URL:-http://localhost:3000/}
+      KIBODO_BACKEND_URL: http://backend:3001/
+      KIBODO_SHARED_KEY: ${KIBODO_SHARED_KEY}
+    ports:
+      - 3000:3000
+    depends_on:
+      - backend
+    restart: unless-stopped
+volumes:
+  kibodo-data:

@@ -1,40 +1,25 @@
 import { type FavIconLink } from "@keybr/assets";
-import { allLocales } from "@keybr/intl";
-import { type PageInfo, Pages, usePageData } from "@keybr/pages-shared";
+import { type PageInfo } from "@keybr/pages-shared";
 import { type ReactNode } from "react";
-import { useIntl } from "react-intl";
 
 export function Metas({ page }: { readonly page: PageInfo }): ReactNode {
-  const { formatMessage } = useIntl();
-  return page.meta.map(({ name, property, content }, index) => {
-    if (content != null && typeof content === "object") {
-      content = formatMessage(content);
-    }
-    return (
-      <meta key={index} name={name} property={property} content={content} />
-    );
-  });
+  return page.meta.map(({ name, property, content }, index) => (
+    <meta key={index} name={name} property={property} content={content} />
+  ));
 }
 
-export function AltLangLinks({ page }: { readonly page: PageInfo }): ReactNode {
-  const { base } = usePageData();
-  if (
-    page.meta.some(
-      ({ name, content }) =>
-        name === "robots" &&
-        typeof content === "string" &&
-        content.includes("noindex"),
-    )
-  ) {
-    return null;
-  }
-  return allLocales
-    .map((locale) => ({
-      href: String(new URL(Pages.intlPath(page.path, locale), base)),
-      rel: "alternate",
-      hrefLang: locale,
-    }))
-    .map((link) => <link key={link.href} {...link} />);
+/** Space Grotesk for the interface, Space Mono for numbers, Noto Sans JP for kana. */
+export const fontsUrl =
+  "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500&display=swap";
+
+export function Fonts(): ReactNode {
+  return (
+    <>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+      <link rel="stylesheet" href={fontsUrl} />
+    </>
+  );
 }
 
 export const favIcons: readonly FavIconLink[] = [

@@ -39,6 +39,9 @@ export class Result {
   static readonly isValid = (result: Result): boolean => result.validate();
 
   readonly complexity: number;
+  /** The number of words typed, counted from the recorded keystrokes. */
+  readonly words: number;
+  /** Raw typing speed in characters per minute, no adjustment. */
   readonly speed: number;
   readonly accuracy: number;
   readonly score: number;
@@ -62,6 +65,7 @@ export class Result {
       score = ((speed * complexity) / (errors + 1)) * (length / 50);
     }
     this.complexity = complexity;
+    this.words = countWords(length, histogram);
     this.speed = speed;
     this.accuracy = accuracy;
     this.score = score;
@@ -95,6 +99,18 @@ export class Result {
       speed: this.speed,
       histogram: [...this.histogram],
     };
+  }
+}
+
+/**
+ * Counts the words typed in a lesson. The lesson text is words separated by
+ * single spaces, so the number of words is the number of typed spaces plus one.
+ */
+export function countWords(length: number, histogram: Histogram): number {
+  if (length > 0) {
+    return (histogram.get(/* SPACE */ 0x0020)?.hitCount ?? 0) + 1;
+  } else {
+    return 0;
   }
 }
 

@@ -6,16 +6,20 @@ import {
   BooksLesson,
   CodeLesson,
   CustomTextLesson,
+  type Excerpt,
+  ExcerptLesson,
   GuidedLesson,
   type Lesson,
   lessonProps,
   LessonType,
   NumbersLesson,
+  Vocabulary,
   WordListLesson,
 } from "@keybr/lesson";
 import { LoadingProgress } from "@keybr/pages-shared";
 import { type PhoneticModel } from "@keybr/phonetic-model";
 import { PhoneticModelLoader } from "@keybr/phonetic-model-loader";
+import { TextType } from "@keybr/result";
 import { useSettings } from "@keybr/settings";
 import { type ReactNode, useEffect, useState } from "react";
 
@@ -68,8 +72,35 @@ function useLoader(model: PhoneticModel): Lesson | null {
     const load = async (): Promise<void> => {
       switch (settings.get(lessonProps.type)) {
         case LessonType.GUIDED: {
+          if (settings.get(lessonProps.vocabulary) === Vocabulary.CODE) {
+            const excerpts = await loadCodeExcerpts();
+            if (!didCancel) {
+              setResult(new ExcerptLesson(settings, keyboard, model, excerpts));
+            }
+            break;
+          }
+          if (settings.get(lessonProps.vocabulary) === Vocabulary.LITERATURE) {
+            const excerpts = await loadLiteratureExcerpts(
+              settings.get(lessonProps.corpus),
+            );
+            if (!didCancel) {
+              setResult(
+                new ExcerptLesson(
+                  settings,
+                  keyboard,
+                  model,
+                  excerpts,
+                  TextType.NATURAL,
+                ),
+              );
+            }
+            break;
+          }
           const { language } = KeyboardOptions.from(settings);
-          const wordList = await loadWordList(language);
+          const wordList = await loadWordList(language, {
+            classic:
+              settings.get(lessonProps.vocabulary) === Vocabulary.CLASSIC,
+          });
           if (!didCancel) {
             setResult(new GuidedLesson(settings, keyboard, model, wordList));
           }
@@ -77,7 +108,10 @@ function useLoader(model: PhoneticModel): Lesson | null {
         }
         case LessonType.WORDLIST: {
           const { language } = KeyboardOptions.from(settings);
-          const wordList = await loadWordList(language);
+          const wordList = await loadWordList(language, {
+            classic:
+              settings.get(lessonProps.vocabulary) === Vocabulary.CLASSIC,
+          });
           if (!didCancel) {
             setResult(new WordListLesson(settings, keyboard, model, wordList));
           }
@@ -124,4 +158,29 @@ function useLoader(model: PhoneticModel): Lesson | null {
   }, [settings, keyboard, model]);
 
   return result;
+}
+
+/** Loads the source code excerpts for the "code" vocabulary. */
+export async function loadCodeExcerpts(): Promise<readonly Excerpt[]> {
+  const { codeExcerpts, toTypingText } = await import(
+    /* webpackChunkName: "code-excerpts" */ "@kibodo/code"
+  );
+  return codeExcerpts().map((excerpt) => ({
+    text: toTypingText(excerpt),
+    source: `${excerpt.path}:${excerpt.startLine}`,
+  }));
+}
+
+/** Loads the passages of a literature corpus, captioned by section. */
+export async function loadLiteratureExcerpts(
+  corpusId: string,
+): Promise<readonly Excerpt[]> {
+  const { loadCorpus, passageCaption } = await import(
+    /* webpackChunkName: "literature" */ "@kibodo/literature"
+  );
+  const corpus = await loadCorpus(corpusId);
+  return corpus.passages.map((passage) => ({
+    text: passage.text,
+    source: passageCaption(passage),
+  }));
 }

@@ -29,29 +29,23 @@ npm install                          # installs deps, then runs husky + patch-pa
 npm run compile                      # tsc across all packages (via lage, incremental)
 npm run build-dev                    # webpack dev build
 npm run build                        # webpack production build
-npm test                             # runs every package's `test` script via lage (defaults to MySQL, see below)
+npm test                             # runs every package's `test` script via lage
 npm run lint                         # eslint over the whole repo
 npm run lint-fix
 npm run stylelint                    # stylelint over *.less/*.css
 npm run format                       # prettier --write
-npm start                            # starts the server (root/index.js), needs compile+build first
+npm start                            # starts the frontend server (root/index.js), needs compile+build first
+npm start -w @keybr/kibodo-backend   # starts the backend (sqlite) on 127.0.0.1:3001
 npm run watch                        # webpack --watch, run alongside `npm start` for live rebuilds
 ```
 
-Config comes from `.env` (or a global `/etc/keybr/env`) copied from `.env.example`. The default
-`DATABASE_CLIENT=sqlite` is enough for local dev; `./packages/devenv/lib/initdb.ts` seeds example
-users/tables on first run.
+Config comes from `.env` (or a global `/etc/keybr/env`) copied from `.env.example`. The frontend
+needs `KIBODO_BACKEND_URL` and `KIBODO_SHARED_KEY`; the backend needs the same `KIBODO_SHARED_KEY`
+plus `KIBODO_DATABASE`. Generate a key with `npm run keygen -w @keybr/kibodo-backend`. See
+`docs/getting_started.md` and `docs/backend.md`.
 
-By default, tests that touch the database (`@keybr/database` and its dependents, e.g.
-`@keybr/server`) run against MySQL, which may not be running locally. The fastest way to run tests
-is to point them at an in-memory sqlite database instead:
-
-```shell
-env DATABASE_CLIENT=sqlite npm test
-```
-
-Some of these packages also expose a `fast-test` script that already sets `DATABASE_CLIENT=sqlite`
-for you — check `packages/<name>/package.json` first.
+Backend tests use an in-memory sqlite database, so `npm test` needs no services. `packages/server`
+also has a `fast-test` script.
 
 ### Running a single package or test
 
@@ -78,42 +72,42 @@ lage's scoping, e.g. `npx lage test --scope @keybr/lesson`.
 
 ### Workspace layout
 
-- `packages/keybr-*` — shared library packages (`@keybr/foo`), each with `lib/` source,
-  `tsconfig.json`, and its own `package.json` declaring intra-repo deps via `"@keybr/x": "*"`.
-  Compiled output/types land in `.types/` (gitignored).
-- `packages/page-*` — one package per top-level app section (`page-practice`, `page-profile`,
-  `page-account`, `page-multiplayer`, `page-highscores`, `page-help`, `page-static`,
-  `page-typing-test`, `page-layouts`). Each is UI-only React code for that section.
-- `packages/keybr-pages-shared`, `keybr-pages-browser`, `keybr-pages-server` — the three
-  compose the page-* packages into the actual app:
-  - `pages-shared` — code shared between browser and server (route table `pages.ts`, root layout,
-    shared components).
-  - `pages-browser` — the client entry point (`entry.ts`/`App.tsx`), assembles all `page-*`
-    packages into the SPA, handles routing/navigation chrome.
-  - `pages-server` — SSR-side rendering of the shell around the same route table.
-- `packages/server` — the Fastr-based (`@fastr/*`) HTTP server: routing, sessions, DB access,
-  OAuth, multiplayer websocket server, third-party integrations (Paddle payments). `root/index.js`
-  is the actual process entrypoint that requires `_config.js` then the compiled server.
-- `root/` — the bundled output of both the server backend (compiled from `packages/server`) and
-  the browser frontend (webpack output from `packages/keybr-pages-browser`). This is the unit of
-  distribution: it is self-sufficient, has no external dependency on the rest of the repo or on
-  `node_modules` outside itself, and is what gets deployed/run in production (`npm start` /
-  `npm run start-docker` both run `root/index.js`).
-- `packages/server-cli` — CLI utilities for server operations.
+- `packages/keybr-*` — shared library packages (`@keybr/foo`) inherited from keybr.com, each with
+  `lib/` source, `tsconfig.json`, and its own `package.json` declaring intra-repo deps via
+  `"@keybr/x": "*"`. Compiled output/types land in `.types/` (gitignored).
+- `packages/page-kibodo` — the whole UI: the five screens (Practice `/`, Progress `/progress`,
+  Settings `/settings`, Sign in `/sign-in`, About `/about`), the SVG keyboard renderer, settings,
+  the WebAuthn account client and the Option/Alt+1–4 mode shortcuts.
+- `packages/kibodo-ui` — design tokens (Mirae Research: Space Grotesk/Space Mono, paper, ink, one
+  red accent) and shared components (top bar, cards, toggles, segmented switch).
+- `packages/kibodo-code` — verbatim source excerpts from bada, pinned to one commit (`scripts/`
+  regenerates and verifies them). `packages/kibodo-literature` — public-domain passages (The
+  Wealth of Nations), regenerated with `scripts/extract.mjs`.
+- `packages/keybr-pages-shared`, `keybr-pages-browser`, `keybr-pages-server` — route table and
+  shared shell, the client entry point (mounts `page-kibodo`), and SSR rendering of the shell.
+- `packages/server` — the Fastr-based (`@fastr/*`) frontend server. It renders the five pages and
+  proxies `/_/webauthn/*`, `/_/whoami`, `/_/sync/*` and `/_/account` to the backend. It has no
+  database. `root/index.js` is the process entrypoint.
+- `packages/kibodo-backend` — the only process with a database (`node:sqlite`): users with
+  handles, passkey/security-key credentials, sessions, settings and typing results. Schema is
+  versioned with `PRAGMA user_version` in `lib/db.ts`; handle rules are in `lib/handle.ts`.
+- `packages/kibodo-link` — the AES-256-GCM shared-key protocol between frontend server and backend
+  (framing, replay and skew checks, key rotation).
+- `root/` — the bundled frontend server and browser assets (webpack output). It is self-sufficient
+  and is what `npm start` / `npm run start-docker` run. The backend ships separately
+  (`packages/kibodo-backend/Dockerfile`, `packages/kibodo-backend/deploy/kibodo-backend.service`).
 - `packages/keybr-lesson`, `keybr-phonetic-model*`, `keybr-textinput*`, `keybr-result*` — the core
-  typing-lesson domain logic: lesson generation from weak-key statistics, keystroke capture and
-  scoring, per-user result history/persistence.
-- `packages/keybr-database`, `keybr-settings-database`, `keybr-result-userdata` — persistence
-  layer, built on `knex`/`objection`.
-- `packages/keybr-content*`, `keybr-lang`, `keybr-phonetic-model*` — per-language lesson content
-  (books, quotes, word lists) and language-specific phonetic models used to generate lessons.
-- `packages/keybr-multiplayer-*` — real-time multiplayer typing races (shared protocol, server,
-  UI).
+  typing-lesson domain logic: lesson generation from weak-key statistics (`Vocabulary`: modern,
+  classic, code, literature), keystroke capture, raw CPM/WPM.
+- `packages/keybr-keyboard` — layouts and geometries; kibodo uses `Layout.EN_JP` with
+  `Geometry.HHKB_JP` and `Geometry.REALFORCE_RC1_JIS`.
+- `packages/keybr-content-words` — word lists: `words-en-modern.json` (SCOWL) and the classic
+  `words-en.json`.
 - `packages/tsl` — the in-house TypeScript loader/test runner (`tsnode`, `tstest`) used by every
   package's `compile`/`test` scripts instead of ts-node/Jest.
 - `packages/test-env-*` — shared test setup packages (`--import`ed by `tstest`, see above).
-- `scripts/` — repo maintenance scripts (translation extraction, config lint), run via
-  `node scripts/<name>.js`.
+- `scripts/` — repo maintenance scripts (translation extraction, config lint, README screenshots),
+  run via `node scripts/<name>`.
 
 ### Build/task pipeline
 
@@ -128,10 +122,9 @@ server for SSR.
 
 ### i18n
 
-UI strings go through `react-intl`; `npm run translate` (`scripts/translate.js`) drives
-`@formatjs` extraction/compilation. Per-language word lists live under `keybr-content-words` and
-similar content packages — see `docs/custom_language.md` for adding a new language and
-`docs/custom_keyboard.md` for adding a keyboard layout.
+The interface is English only, in US spelling. Strings still go through `react-intl`; run
+`npm run translate` (`scripts/translate.js`) after changing them. See `docs/custom_keyboard.md`
+for adding a keyboard.
 
 ### Linting conventions
 

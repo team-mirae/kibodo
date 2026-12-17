@@ -1,0 +1,56 @@
+# systemd unit for running the kibodo backend without Docker.
+#
+#   sudo useradd --system --home /var/lib/kibodo --shell /usr/sbin/nologin kibodo
+#   sudo install -m 600 -o root -g root backend.env /etc/kibodo/backend.env
+#   sudo cp kibodo-backend.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now kibodo-backend
+#
+# Expects the app at /opt/kibodo (see docs/backend.md) and Node >= 24 at /usr/bin/node.
+
+[Unit]
+Description=kibodo backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kibodo
+Group=kibodo
+WorkingDirectory=/opt/kibodo/packages/kibodo-backend
+EnvironmentFile=/etc/kibodo/backend.env
+Environment=NODE_ENV=production
+Environment=KIBODO_DATABASE=/var/lib/kibodo/kibodo.sqlite
+ExecStart=/usr/bin/node --max-old-space-size=256 lib/main.ts
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=15
+KillSignal=SIGTERM
+
+# The database lives in /var/lib/kibodo, created and owned by systemd.
+StateDirectory=kibodo
+StateDirectoryMode=0700
+
+# Keep the backend well inside a 2 GiB t4g.small.
+MemoryHigh=384M
+MemoryMax=512M
+TasksMax=64
+LimitNOFILE=4096
+
+# Hardening.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,833 @@
+{
+  "source": "https://github.com/team-mirae/bada",
+  "commit": "f3743b6852a8f254732569819c2b0a243efd7c8e",
+  "license": "MIT",
+  "excerpts": [
+    {
+      "path": "engine/src/session.rs",
+      "startLine": 44,
+      "endLine": 53,
+      "language": "rust",
+      "text": "pub struct Shared {\n    #[serde(skip_serializing_if = \"Option::is_none\")]\n    pub weights: Option<BTreeMap<String, f64>>,\n    #[serde(skip_serializing_if = \"Option::is_none\")]\n    pub script_forms: Option<bool>,\n    #[serde(skip_serializing_if = \"Option::is_none\")]\n    pub script_forms_layout: Option<String>,\n    #[serde(skip_serializing_if = \"Option::is_none\")]\n    pub options: Option<BTreeMap<String, BTreeMap<String, Value>>>,\n}"
+    },
+    {
+      "path": "engine/src/session.rs",
+      "startLine": 97,
+      "endLine": 100,
+      "language": "rust",
+      "text": "pub fn user_weight(&self, profile: &Profile, layout: &str) -> Option<f64> {\n    let of = |w: &Option<BTreeMap<String, f64>>| w.as_ref().and_then(|w| w.get(layout)).copied();\n    of(&profile.weights).or_else(|| of(&self.henkan.defaults.weights)).filter(|w| w.is_finite()).map(|w| w.clamp(0.0, 10.0))\n}"
+    },
+    {
+      "path": "engine/src/session.rs",
+      "startLine": 108,
+      "endLine": 117,
+      "language": "rust",
+      "text": "pub fn option<'a>(&'a self, profile: &'a Profile, layout: &str, name: &str) -> Option<&'a Value> {\n    fn of<'a>(\n        o: &'a Option<BTreeMap<String, BTreeMap<String, Value>>>,\n        layout: &str,\n        name: &str,\n    ) -> Option<&'a Value> {\n        o.as_ref()?.get(layout)?.get(name)\n    }\n    of(&profile.options, layout, name).or_else(|| of(&self.henkan.defaults.options, layout, name))\n}"
+    },
+    {
+      "path": "engine/src/session.rs",
+      "startLine": 246,
+      "endLine": 254,
+      "language": "rust",
+      "text": "pub struct Snapshot {\n    pub generation: u64,\n    pub settings: Settings,\n    pub layouts: BTreeMap<String, Arc<Layout>>,\n    pub dictionary: Arc<UserDictionary>,\n}"
+    },
+    {
+      "path": "engine/src/session.rs",
+      "startLine": 256,
+      "endLine": 262,
+      "language": "rust",
+      "text": "impl Snapshot {\n    pub fn candidates(&self, profile: &str) -> Vec<Arc<Layout>> {\n        let Some(p) = self.settings.profile(profile) else { return Vec::new() };\n        p.layouts.iter().filter_map(|id| self.layouts.get(id).cloned()).collect()\n    }\n}"
+    },
+    {
+      "path": "engine/src/session.rs",
+      "startLine": 264,
+      "endLine": 270,
+      "language": "rust",
+      "text": "struct State {\n    view: Arc<Snapshot>,\n    custom: BTreeMap<String, Arc<Layout>>,\n    settings_problems: Vec<Problem>,\n    layout_problems: Vec<Problem>,\n    dictionary_problems: Vec<Problem>,\n}"
+    },
+    {
+      "path": "engine/src/session.rs",
+      "startLine": 281,
+      "endLine": 290,
+      "language": "rust",
+      "text": "fn all_layouts(custom: &BTreeMap<String, Arc<Layout>>) -> BTreeMap<String, Arc<Layout>> {\n    let mut all: BTreeMap<String, Arc<Layout>> = stock().iter().map(|l| (l.id().to_string(), l.clone())).collect();\n    for (id, layout) in custom {\n        let mut layout = (**layout).clone();\n        layout.stock = all.contains_key(id);\n        layout.modified = layout.stock;\n        all.insert(id.clone(), Arc::new(layout));\n    }\n    all\n}"
+    },
+    {
+      "path": "engine/src/session.rs",
+      "startLine": 320,
+      "endLine": 326,
+      "language": "rust",
+      "text": "pub fn weight(&self, settings: &Settings, profile: &Profile, layout: &str) -> f64 {\n    match settings.user_weight(profile, layout) {\n        Some(w) => w,\n        None if settings.henkan.learn => self.learner().0.weight(&profile.id, layout),\n        None => 1.0,\n    }\n}"
+    },
+    {
+      "path": "engine/src/session.rs",
+      "startLine": 336,
+      "endLine": 340,
+      "language": "rust",
+      "text": "pub fn regret(&self, profile: &str, layout: &str) -> Value {\n    let mut l = self.learner();\n    l.0.regret(profile, layout);\n    l.0.to_value()\n}"
+    },
+    {
+      "path": "engine/src/field.rs",
+      "startLine": 88,
+      "endLine": 97,
+      "language": "rust",
+      "text": "struct Entry {\n    text: String,\n    score: f64,\n    note: Option<String>,\n    lang: Option<String>,\n    layout: Option<String>,\n    direct: bool,\n}"
+    },
+    {
+      "path": "engine/src/field.rs",
+      "startLine": 156,
+      "endLine": 162,
+      "language": "rust",
+      "text": "fn in_script(hiragana: &str, to: Script) -> String {\n    match to {\n        Script::Hiragana => hiragana.to_string(),\n        Script::Katakana => katakana(hiragana),\n        Script::HalfwidthKatakana => convert(&katakana(hiragana), Width::Half),\n    }\n}"
+    },
+    {
+      "path": "engine/src/field.rs",
+      "startLine": 216,
+      "endLine": 221,
+      "language": "rust",
+      "text": "fn candidates(&self) -> Vec<Arc<Layout>> {\n    if self.mode != Mode::Henkan {\n        return Vec::new();\n    }\n    self.profile.as_deref().map(|p| self.view.candidates(p)).unwrap_or_default()\n}"
+    },
+    {
+      "path": "engine/src/field.rs",
+      "startLine": 295,
+      "endLine": 304,
+      "language": "rust",
+      "text": "fn clear(&mut self) {\n    self.prefix.clear();\n    self.presses.clear();\n    self.over = None;\n    self.entries.clear();\n    self.negatives.clear();\n    self.index = 0;\n    self.chosen = None;\n    self.stuck = None;\n}"
+    },
+    {
+      "path": "engine/src/field.rs",
+      "startLine": 547,
+      "endLine": 550,
+      "language": "rust",
+      "text": "fn keys_in(&self, w: WidthName) -> String {\n    let keys: String = self.presses.iter().filter_map(|p| jis(p.key, p.layer.shifted())).collect();\n    convert(&keys, width(w))\n}"
+    },
+    {
+      "path": "engine/src/field.rs",
+      "startLine": 649,
+      "endLine": 657,
+      "language": "rust",
+      "text": "fn go_to(&mut self, index: i32) {\n    let low = -(self.negatives.len() as i32);\n    let high = self.entries.len() as i32 - 1;\n    self.index = index.clamp(low, high.max(low));\n    self.stuck = None;\n    self.chosen = (self.index > 0).then(|| self.entry().map(|e| (e.text.clone(), e.layout.clone()))).flatten();\n}"
+    },
+    {
+      "path": "engine/src/field.rs",
+      "startLine": 995,
+      "endLine": 1002,
+      "language": "rust",
+      "text": "pub fn reset(&mut self) -> Reply {\n    self.accepted = None;\n    self.view = self.session.view();\n    self.held = None;\n    self.waiting = None;\n    self.clear();\n    self.finish(String::new(), false)\n}"
+    },
+    {
+      "path": "engine/src/layout.rs",
+      "startLine": 124,
+      "endLine": 133,
+      "language": "rust",
+      "text": "pub struct KeyFile {\n    #[serde(default, deserialize_with = \"written\", skip_serializing_if = \"Option::is_none\")]\n    pub base: Option<Option<Slot>>,\n    #[serde(default, deserialize_with = \"written\", skip_serializing_if = \"Option::is_none\")]\n    pub shift: Option<Option<Slot>>,\n    #[serde(default, deserialize_with = \"written\", skip_serializing_if = \"Option::is_none\")]\n    pub alt: Option<Option<Slot>>,\n    #[serde(default, deserialize_with = \"written\", skip_serializing_if = \"Option::is_none\")]\n    pub alt_shift: Option<Option<Slot>>,\n}"
+    },
+    {
+      "path": "engine/src/layout.rs",
+      "startLine": 191,
+      "endLine": 199,
+      "language": "rust",
+      "text": "pub struct Rule {\n    #[serde(rename = \"in\")]\n    pub letters: String,\n    pub out: String,\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub before: Option<String>,\n    #[serde(default)]\n    pub keep: usize,\n}"
+    },
+    {
+      "path": "engine/src/layout.rs",
+      "startLine": 258,
+      "endLine": 273,
+      "language": "rust",
+      "text": "pub struct Source {\n    pub data: String,\n    #[serde(rename = \"match\")]\n    pub columns: Vec<String>,\n    pub tiers: Vec<String>,\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub order: Option<String>,\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub note: Option<String>,\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub single: Option<String>,\n    #[serde(default, skip_serializing_if = \"std::ops::Not::not\")]\n    pub forms: bool,\n    #[serde(default, skip_serializing_if = \"Option::is_none\")]\n    pub tones: Option<String>,\n}"
+    },
+    {
+      "path": "engine/src/layout.rs",
+      "startLine": 355,
+      "endLine": 360,
+      "language": "rust",
+      "text": "pub enum Do {\n    Script { to: Script },\n    Keys { width: WidthName },\n    Jamo { keep: Keep },\n    Lookup { data: String },\n}"
+    },
+    {
+      "path": "engine/src/layout.rs",
+      "startLine": 492,
+      "endLine": 501,
+      "language": "rust",
+      "text": "fn id_is_a_slug(id: &str) -> bool {\n    let mut parts = id.split('-');\n    let group = parts.next().unwrap_or(\"\");\n    let rest: Vec<&str> = parts.collect();\n    (2..=3).contains(&group.len())\n        && group.bytes().all(|b| b.is_ascii_lowercase())\n        && !rest.is_empty()\n        && rest.iter().all(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit()))\n        && id.len() <= 48\n}"
+    },
+    {
+      "path": "engine/src/read.rs",
+      "startLine": 308,
+      "endLine": 318,
+      "language": "rust",
+      "text": "pub fn is_text(syllable: &Syllable, staged: &[&Slot], slot: &Slot) -> bool {\n    if slot.role != Role::Text {\n        return false;\n    }\n    let before = pieces(syllable, staged);\n    let last = match before.last() {\n        Some(Piece::Run(run)) => run.last().copied(),\n        _ => None,\n    };\n    !joins(syllable, last, slot)\n}"
+    },
+    {
+      "path": "engine/src/read.rs",
+      "startLine": 320,
+      "endLine": 325,
+      "language": "rust",
+      "text": "fn joins(syllable: &Syllable, last: Option<char>, slot: &Slot) -> bool {\n    syllable\n        .letter_after\n        .get(&slot.text)\n        .is_some_and(|after| last.is_some_and(|l| after.iter().any(|a| a.chars().eq([l]))))\n}"
+    },
+    {
+      "path": "engine/src/read.rs",
+      "startLine": 351,
+      "endLine": 359,
+      "language": "rust",
+      "text": "fn matches<'a>(table: &'a BTreeMap<String, Vec<String>>, s: &[char]) -> Vec<(usize, &'a [String])> {\n    let mut found: Vec<(usize, &[String])> = table\n        .iter()\n        .filter(|(k, _)| k.chars().count() <= s.len() && k.chars().zip(s).all(|(a, b)| a == *b))\n        .map(|(k, v)| (k.chars().count(), v.as_slice()))\n        .collect();\n    found.sort_by_key(|f| std::cmp::Reverse(f.0));\n    found\n}"
+    },
+    {
+      "path": "engine/src/read.rs",
+      "startLine": 434,
+      "endLine": 442,
+      "language": "rust",
+      "text": "struct Walk<'a> {\n    t: &'a Syllable,\n    pieces: &'a [Piece],\n    shortcuts: Option<&'a BTreeMap<String, Vec<String>>>,\n    out: Vec<String>,\n    seen: HashSet<String>,\n    limit: usize,\n    budget: usize,\n}"
+    },
+    {
+      "path": "engine/src/keymodel.rs",
+      "startLine": 33,
+      "endLine": 41,
+      "language": "rust",
+      "text": "struct Level {\n    keys: Vec<u64>,\n    backoffs: Vec<u8>,\n    first: Vec<u32>,\n    symbols: Vec<u8>,\n    costs: Vec<u8>,\n}"
+    },
+    {
+      "path": "engine/src/keymodel.rs",
+      "startLine": 56,
+      "endLine": 63,
+      "language": "rust",
+      "text": "pub fn symbol(p: Press) -> Option<u8> {\n    match p.layer {\n        Layer::Base | Layer::Shift if p.key.is_typing() => {\n            Some(p.key as u8 + if p.layer == Layer::Shift { SHIFTED } else { 0 })\n        }\n        _ => None,\n    }\n}"
+    },
+    {
+      "path": "engine/src/keymodel.rs",
+      "startLine": 76,
+      "endLine": 80,
+      "language": "rust",
+      "text": "fn bytes(&mut self, n: usize) -> Option<&'a [u8]> {\n    let out = self.data.get(self.at..self.at.checked_add(n)?)?;\n    self.at += n;\n    Some(out)\n}"
+    },
+    {
+      "path": "engine/src/search.rs",
+      "startLine": 76,
+      "endLine": 83,
+      "language": "rust",
+      "text": "fn tier(name: &str) -> u8 {\n    match name {\n        \"exact\" => 0,\n        \"whole\" => 1,\n        \"first\" => 2,\n        _ => 3,\n    }\n}"
+    },
+    {
+      "path": "engine/src/search.rs",
+      "startLine": 234,
+      "endLine": 239,
+      "language": "rust",
+      "text": "fn row_note(table: &Table, row: &[Box<str>], c: char) -> String {\n    let field = |name: &str| table.column(name).map_or(\"\", |i| &*row[i]);\n    let (name, alias) = (field(\"name\"), field(\"alias\"));\n    let named = if alias.is_empty() { name.to_string() } else { format!(\"{alias} ({name})\") };\n    format!(\"{} {named}\", code(c)).trim_end().to_string()\n}"
+    },
+    {
+      "path": "engine/src/search.rs",
+      "startLine": 242,
+      "endLine": 249,
+      "language": "rust",
+      "text": "fn character_note(tables: &BTreeMap<String, Table>, c: char) -> String {\n    let row = tables.get(\"unicode-names\").and_then(|table| {\n        let hex = format!(\"{:04x}\", c as u32);\n        let at = table.column(\"code\")?;\n        Some((table, table.rows.iter().find(|r| r[at].eq_ignore_ascii_case(&hex))?))\n    });\n    row.map_or_else(|| code(c), |(table, row)| row_note(table, row, c))\n}"
+    },
+    {
+      "path": "engine/src/kanji.rs",
+      "startLine": 61,
+      "endLine": 65,
+      "language": "rust",
+      "text": "impl std::fmt::Debug for Kanji {\n    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {\n        write!(f, \"Kanji({} readings, {} entries)\", self.at.len().saturating_sub(1), self.entries.len())\n    }\n}"
+    },
+    {
+      "path": "engine/src/kanji.rs",
+      "startLine": 87,
+      "endLine": 90,
+      "language": "rust",
+      "text": "fn u32(&mut self) -> Result<u32, BadModel> {\n    let b = self.take(4)?;\n    Ok(u32::from_le_bytes([b[0], b[1], b[2], b[3]]))\n}"
+    },
+    {
+      "path": "engine/src/kanji.rs",
+      "startLine": 198,
+      "endLine": 202,
+      "language": "rust",
+      "text": "fn surface_at(&self, offset: u32) -> Option<&str> {\n    let at = offset as usize;\n    let len = *self.surfaces.get(at)? as usize;\n    std::str::from_utf8(self.surfaces.get(at + 1..at + 1 + len)?).ok()\n}"
+    },
+    {
+      "path": "engine/src/kanji.rs",
+      "startLine": 270,
+      "endLine": 276,
+      "language": "rust",
+      "text": "fn text(&self, surface: u32, kana: &[char]) -> String {\n    match surface {\n        SAME => kana.iter().collect(),\n        KATAKANA => crate::script::katakana(&kana.iter().collect::<String>()),\n        offset => self.surface_at(offset).unwrap_or_default().to_string(),\n    }\n}"
+    },
+    {
+      "path": "engine/src/learn.rs",
+      "startLine": 88,
+      "endLine": 93,
+      "language": "rust",
+      "text": "pub fn weight(&self, profile: &str, layout: &str) -> f64 {\n    let Some(c) = self.profiles.get(profile).and_then(|p| p.layouts.get(layout)) else { return 1.0 };\n    let up = (c.chosen.min(c.below) + RATE) / (c.below + PRIOR);\n    let down = (c.passed.min(c.top) + RATE) / (c.top + PRIOR);\n    (GAIN * (logit(up) - logit(down))).exp().clamp(MIN, MAX)\n}"
+    },
+    {
+      "path": "engine/src/learn.rs",
+      "startLine": 128,
+      "endLine": 132,
+      "language": "rust",
+      "text": "pub fn regret(&mut self, profile: &str, layout: &str) {\n    if let Some(c) = self.profiles.get_mut(profile).and_then(|p| p.layouts.get_mut(layout)) {\n        c.passed = (c.passed + REGRET).min(c.top);\n    }\n}"
+    },
+    {
+      "path": "crates/compat/src/event.rs",
+      "startLine": 36,
+      "endLine": 45,
+      "language": "rust",
+      "text": "pub enum FieldEvent {\n    Key(KeyEvent),\n    Action { name: String },\n    Select { mode: Mode, profile: Option<String> },\n    Pick { row: usize },\n    Text(Text),\n    Flush { cause: Cause },\n    Reset,\n    State,\n}"
+    },
+    {
+      "path": "crates/compat/src/event.rs",
+      "startLine": 107,
+      "endLine": 113,
+      "language": "rust",
+      "text": "fn part<T: for<'de> Deserialize<'de>>(value: &Value) -> Result<T, Error> {\n    T::deserialize(value).map_err(|e| {\n        let message = e.to_string();\n        let path = message.split('`').nth(1).filter(|_| message.starts_with(\"missing field\")).map(str::to_string);\n        Error { code: code::BAD_EVENT.into(), message, path }\n    })\n}"
+    },
+    {
+      "path": "crates/compat/src/event.rs",
+      "startLine": 115,
+      "endLine": 121,
+      "language": "rust",
+      "text": "fn flag(value: &Value, name: &str) -> Result<bool, Error> {\n    match value.get(name) {\n        None => Ok(false),\n        Some(Value::Bool(b)) => Ok(*b),\n        Some(_) => Err(Error::at(code::BAD_EVENT, name, format!(\"{name} is true or false\"))),\n    }\n}"
+    },
+    {
+      "path": "crates/compat/src/event.rs",
+      "startLine": 238,
+      "endLine": 254,
+      "language": "rust",
+      "text": "pub fn merge_patch(target: &mut Value, patch: &Value) {\n    let Value::Object(patch) = patch else {\n        *target = patch.clone();\n        return;\n    };\n    if !target.is_object() {\n        *target = Value::Object(Default::default());\n    }\n    let map = target.as_object_mut().expect(\"an object\");\n    for (key, value) in patch {\n        if value.is_null() {\n            map.remove(key);\n        } else {\n            merge_patch(map.entry(key.clone()).or_insert(Value::Null), value);\n        }\n    }\n}"
+    },
+    {
+      "path": "crates/compat/src/reply.rs",
+      "startLine": 72,
+      "endLine": 76,
+      "language": "rust",
+      "text": "impl From<String> for Dir {\n    fn from(value: String) -> Self {\n        if value == \"rtl\" { Dir::Rtl } else { Dir::Ltr }\n    }\n}"
+    },
+    {
+      "path": "crates/compat/src/reply.rs",
+      "startLine": 204,
+      "endLine": 221,
+      "language": "rust",
+      "text": "fn default() -> Self {\n    Reply {\n        ok: true,\n        error: None,\n        commit: String::new(),\n        replace: Replace::Marked,\n        consumed: false,\n        types: None,\n        preedit: Preedit::default(),\n        menu: Menu::default(),\n        mode: None,\n        profile: None,\n        staged: String::new(),\n        ask: None,\n        dir: Dir::Ltr,\n        learned: None,\n    }\n}"
+    },
+    {
+      "path": "crates/compat/src/reply.rs",
+      "startLine": 330,
+      "endLine": 339,
+      "language": "rust",
+      "text": "pub fn with_problems(mut self, problems: Vec<Problem>) -> SessionReply {\n    let errors = problems.iter().filter(|p| p.level == Level::Error).count();\n    if errors > 0 {\n        self.ok = false;\n        self.error =\n            Some(Error::new(code::INVALID, format!(\"{errors} problem{}\", if errors == 1 { \"\" } else { \"s\" })));\n    }\n    self.problems = problems;\n    self\n}"
+    },
+    {
+      "path": "crates/compat/src/key.rs",
+      "startLine": 61,
+      "endLine": 64,
+      "language": "rust",
+      "text": "pub fn letter(self) -> Option<char> {\n    let l = self.code().strip_prefix(\"Key\").filter(|l| l.len() == 1)?;\n    Some(l.chars().next()?.to_ascii_lowercase())\n}"
+    },
+    {
+      "path": "crates/compat/src/key.rs",
+      "startLine": 99,
+      "endLine": 108,
+      "language": "rust",
+      "text": "pub struct KeyEvent {\n    #[serde(rename = \"key\")]\n    pub code: String,\n    #[serde(flatten)]\n    pub mods: Mods,\n    #[serde(default)]\n    pub repeat: bool,\n}"
+    },
+    {
+      "path": "crates/compat/src/ffi.rs",
+      "startLine": 42,
+      "endLine": 49,
+      "language": "rust",
+      "text": "pub struct EngineHandle<E: Engine> {\n    pub engine: E,\n    session: Arc<E::Session>,\n    reply: CString,\n    last: Reply,\n    selected: Option<(Mode, Option<String>)>,\n}"
+    },
+    {
+      "path": "crates/compat/src/ffi.rs",
+      "startLine": 69,
+      "endLine": 76,
+      "language": "rust",
+      "text": "fn refuse(error: Error) -> String {\n    #[derive(Serialize)]\n    struct Refusal {\n        ok: bool,\n        error: Error,\n    }\n    json(&Refusal { ok: false, error })\n}"
+    },
+    {
+      "path": "crates/compat/src/ffi.rs",
+      "startLine": 137,
+      "endLine": 147,
+      "language": "rust",
+      "text": "struct Init {\n    harness: Harness,\n    #[serde(default)]\n    layouts: Vec<Value>,\n    #[serde(default)]\n    settings: Option<Value>,\n    #[serde(default)]\n    dictionary: Option<Value>,\n    #[serde(default)]\n    learned: Option<Value>,\n}"
+    },
+    {
+      "path": "crates/compat/src/ffi.rs",
+      "startLine": 213,
+      "endLine": 218,
+      "language": "rust",
+      "text": "pub fn free<E: Engine>(engine: *mut EngineHandle<E>) {\n    if !engine.is_null() {\n        let _ = catch_unwind(AssertUnwindSafe(|| drop(unsafe { Box::from_raw(engine) })));\n    }\n}"
+    },
+    {
+      "path": "cli/src/server.rs",
+      "startLine": 43,
+      "endLine": 54,
+      "language": "rust",
+      "text": "impl Options {\n    pub fn new(folder: Folder, page: PathBuf) -> Options {\n        Options {\n            folder,\n            page,\n            port: 0,\n            embedded: false,\n            idle: Duration::from_secs(60),\n            first: Duration::from_secs(120),\n        }\n    }\n}"
+    },
+    {
+      "path": "cli/src/server.rs",
+      "startLine": 112,
+      "endLine": 122,
+      "language": "rust",
+      "text": "fn reveal(dir: &Path) -> bool {\n    let _ = std::fs::create_dir_all(dir);\n    let dir = dir.to_string_lossy();\n    if cfg!(target_os = \"macos\") {\n        start(\"open\", &[&dir])\n    } else if cfg!(windows) {\n        start(\"explorer\", &[&dir])\n    } else {\n        start(\"xdg-open\", &[&dir])\n    }\n}"
+    },
+    {
+      "path": "cli/src/server.rs",
+      "startLine": 246,
+      "endLine": 259,
+      "language": "rust",
+      "text": "fn reason(status: u16) -> &'static str {\n    match status {\n        200 => \"OK\",\n        400 => \"Bad Request\",\n        403 => \"Forbidden\",\n        404 => \"Not Found\",\n        405 => \"Method Not Allowed\",\n        408 => \"Request Timeout\",\n        411 => \"Length Required\",\n        413 => \"Content Too Large\",\n        431 => \"Request Header Fields Too Large\",\n        _ => \"Internal Server Error\",\n    }\n}"
+    },
+    {
+      "path": "cli/src/commands.rs",
+      "startLine": 22,
+      "endLine": 32,
+      "language": "rust",
+      "text": "pub fn settings_get(folder: &Folder, at: &str) -> Answer {\n    let Some(steps) = path::parse(at) else { return Answer::failed(\"bad-path\", format!(\"{at:?} isn't a path\")) };\n    let s = match edit::load(folder) {\n        Ok(s) => s,\n        Err(a) => return a,\n    };\n    match path::get(&s, &steps) {\n        Some(v) => Answer::ok(json!({\"path\": at, \"value\": v}), serde_json::to_string_pretty(v).unwrap_or_default()),\n        None => Answer::failed(\"no-value\", format!(\"settings.json has nothing at {}\", path::shown(&steps))),\n    }\n}"
+    },
+    {
+      "path": "cli/src/commands.rs",
+      "startLine": 301,
+      "endLine": 307,
+      "language": "rust",
+      "text": "fn load_dict(folder: &Folder) -> Result<Value, Answer> {\n    match std::fs::read_to_string(folder.dir.join(\"dictionary.json\")) {\n        Ok(t) => serde_json::from_str(&t).map_err(|e| Answer::failed(\"bad-json\", format!(\"dictionary.json isn't JSON: {e}\"))),\n        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(json!({\"format\": \"bada-dictionary\", \"version\": 1, \"positive\": [], \"negative\": []})),\n        Err(e) => Err(Answer::failed(\"not-read\", e.to_string())),\n    }\n}"
+    },
+    {
+      "path": "cli/src/commands.rs",
+      "startLine": 376,
+      "endLine": 389,
+      "language": "rust",
+      "text": "pub fn dict_import(folder: &Folder, file: &str) -> Answer {\n    let text = match std::fs::read_to_string(file) {\n        Ok(t) => t,\n        Err(e) => return Answer::failed(\"not-read\", format!(\"{file}: {e}\")),\n    };\n    let outcome = folder.write(\"dictionary.json\", &text);\n    let mut a = if outcome.ok {\n        Answer::ok(json!({\"written\": \"dictionary.json\"}), format!(\"Imported {file} as dictionary.json.\"))\n    } else {\n        Answer { ok: false, value: json!({\"written\": null}), text: \"Nothing was written.\".into(), problems: vec![] }\n    };\n    a.problems = outcome.problems;\n    a\n}"
+    },
+    {
+      "path": "cli/src/keys.rs",
+      "startLine": 20,
+      "endLine": 23,
+      "language": "rust",
+      "text": "fn is_slug(text: &str) -> bool {\n    !text.is_empty()\n        && text.split('-').all(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit()))\n}"
+    },
+    {
+      "path": "cli/src/keys.rs",
+      "startLine": 74,
+      "endLine": 86,
+      "language": "rust",
+      "text": "pub fn name(&self) -> String {\n    match self {\n        On::Key { code, mods } => {\n            let mut parts: Vec<&str> = MODS.iter().zip(mods).filter(|(_, on)| **on).map(|(m, _)| *m).collect();\n            parts.push(code);\n            parts.join(\"+\")\n        }\n        On::Pair(a, b) => {\n            let (a, b) = if a <= b { (a, b) } else { (b, a) };\n            format!(\"{a}+{b}\")\n        }\n    }\n}"
+    },
+    {
+      "path": "cli/src/keys.rs",
+      "startLine": 90,
+      "endLine": 93,
+      "language": "rust",
+      "text": "fn layout_action(action: &str) -> Option<(&str, &str)> {\n    let (layout, id) = action.split_once('.')?;\n    (is_layout_id(layout) && is_slug(id)).then_some((layout, id))\n}"
+    },
+    {
+      "path": "harness/web/src/keytable.js",
+      "startLine": 61,
+      "endLine": 64,
+      "language": "javascript",
+      "text": "if (parts.length === 1 && CODE.test(parts[0])) {\n  const [a, b] = [parts[0], code];\n  return isLanguage(a) && isLanguage(b) && a !== b ? { pair: [a, b] } : null;\n}"
+    },
+    {
+      "path": "harness/web/src/keytable.js",
+      "startLine": 110,
+      "endLine": 118,
+      "language": "javascript",
+      "text": "function bindingFor(table, state, name) {\n  let best = -1, rank = 0;\n  table.bindings.forEach((b, i) => {\n    if (b.name !== name) return;\n    const r = holds(b.when, state);\n    if (r && r >= rank) [best, rank] = [i, r];\n  });\n  return best;\n}"
+    },
+    {
+      "path": "harness/web/src/keytable.js",
+      "startLine": 205,
+      "endLine": 208,
+      "language": "javascript",
+      "text": "if (press.code === \"CapsLock\") {\n  if (table.caps_lock === \"transient\" && state.mode === \"henkan\") return out({ then: \"swallow\", caps_lock: false });\n  return out({ then: \"pass\", caps_lock: !lock });\n}"
+    },
+    {
+      "path": "harness/web/src/keytable.js",
+      "startLine": 290,
+      "endLine": 295,
+      "language": "javascript",
+      "text": "if (bare && isLanguage(code) && this.pairBinding(this.waiting, code, state()) >= 0) {\n  this.pair = { keys: [this.waiting, code], up: new Set() };\n  this.waiting = null;\n  this.held.add(code);\n  return;\n}"
+    },
+    {
+      "path": "harness/web/src/keytable.js",
+      "startLine": 365,
+      "endLine": 369,
+      "language": "javascript",
+      "text": "if (!press) {\n  error(`${at}.on`, \"bad-value\", \"on is one key with ctrl, alt, shift and meta before it, or two different language keys\");\n} else if (!press.pair && b.on !== nameOf(press)) {\n  error(`${at}.on`, \"bad-value\", `the modifiers are written in the order ctrl, alt, shift, meta: ${nameOf(press)}`);\n}"
+    },
+    {
+      "path": "harness/web/src/keytable.js",
+      "startLine": 397,
+      "endLine": 400,
+      "language": "javascript",
+      "text": "keys.cycle.forEach((id, i) => {\n  if (keys.cycle.indexOf(id) !== i) error(`keys.cycle[${i}]`, \"bad-value\", `${id} is listed twice`);\n  else if (!has(id)) warning(`keys.cycle[${i}]`, \"unknown-profile\", `no profile named ${id}: the cycle skips it`);\n});"
+    },
+    {
+      "path": "harness/web/src/harness.js",
+      "startLine": 111,
+      "endLine": 114,
+      "language": "javascript",
+      "text": "get preset() {\n  const chosen = S.own(this.file).keyboard;\n  return chosen === \"auto\" ? this.seen ?? (this.platform === \"mac\" ? \"jis-mac\" : \"jis-pc\") : chosen;\n}"
+    },
+    {
+      "path": "harness/web/src/harness.js",
+      "startLine": 182,
+      "endLine": 185,
+      "language": "javascript",
+      "text": "pick(row) {\n  if (this.send({ type: \"pick\", row }).ok) this.send({ type: \"flush\", cause: \"harness\" });\n  this.changed();\n}"
+    },
+    {
+      "path": "harness/web/src/harness.js",
+      "startLine": 240,
+      "endLine": 248,
+      "language": "javascript",
+      "text": "switch (outcome.then) {\n  case \"select\": this.select(outcome.mode, outcome.profile); return true;\n  case \"action\": this.send({ type: \"action\", name: outcome.name }); return true;\n  case \"onboarding\": this.ononboarding?.(); return true;\n  case \"type\": this.flush(); this.field.insert(outcome.text); return true;\n  case \"swallow\": return true;\n  case \"pass\": return false;\n  case \"key\": return late ? true : this.shiftTab(outcome.press) || this.key(outcome.press, { osKey, synthetic });\n}"
+    },
+    {
+      "path": "harness/web/src/harness.js",
+      "startLine": 317,
+      "endLine": 320,
+      "language": "javascript",
+      "text": "if (keep) {\n  const failed = this.store.write(S.STORE.settings, text);\n  if (failed) result.problems.push({ path: \"\", code: \"not-kept\", message: failed, level: \"warning\" });\n}"
+    },
+    {
+      "path": "harness/web/src/harness.js",
+      "startLine": 419,
+      "endLine": 431,
+      "language": "javascript",
+      "text": "removeLayout(id) {\n  const kept = this.customLayouts;\n  const reply = this.engine.send(null, { type: \"layout\", id, value: null });\n  if (!reply.ok && !(id in kept)) return { ok: false, problems: reply.problems ?? [] };\n  delete kept[id];\n  delete this.problems.layouts[id];\n  this.store.write(S.STORE.layouts, Object.keys(kept).length ? JSON.stringify(kept) : null);\n  this.readLayouts();\n  this.send({ type: \"flush\" });\n  this.changed();\n  return { ok: true, problems: [] };\n}"
+    },
+    {
+      "path": "harness/web/src/harness.js",
+      "startLine": 486,
+      "endLine": 491,
+      "language": "javascript",
+      "text": "forgetLearned() {\n  const result = this.feedLearned(null);\n  if (result.ok) this.store.write(S.STORE.learned, null);\n  this.changed();\n  return result;\n}"
+    },
+    {
+      "path": "harness/web/src/engine.js",
+      "startLine": 34,
+      "endLine": 42,
+      "language": "javascript",
+      "text": "constructor(module, init, buffers) {\n  this.module = module;\n  this.init = init;\n  this.buffers = buffers;\n  this.fields = new Set();\n  this.onrestart = null;\n  this.restarts = 0;\n}"
+    },
+    {
+      "path": "harness/web/src/engine.js",
+      "startLine": 60,
+      "endLine": 66,
+      "language": "javascript",
+      "text": "read(ptr) {\n  if (!ptr) return null;\n  const memory = new Uint8Array(this.x.memory.buffer);\n  let end = ptr;\n  while (memory[end]) end++;\n  return decoder.decode(memory.subarray(ptr, end));\n}"
+    },
+    {
+      "path": "harness/web/src/engine.js",
+      "startLine": 103,
+      "endLine": 111,
+      "language": "javascript",
+      "text": "buffers.forEach(({ name, bytes }, i) => {\n  const [namePtr, nameLen] = this.cstr(name);\n  const ptr = this.put(bytes);\n  const lent = borrow.has(name);\n  freed.push([namePtr, nameLen]);\n  if (!lent) freed.push([ptr, bytes.length]);\n  const words = new DataView(x.memory.buffer, table + i * 16, 16);\n  [namePtr, ptr, bytes.length, lent ? 1 : 0].forEach((word, j) => words.setUint32(j * 4, word, true));\n});"
+    },
+    {
+      "path": "harness/web/src/engine.js",
+      "startLine": 132,
+      "endLine": 137,
+      "language": "javascript",
+      "text": "close() {\n  for (const field of [...this.fields]) this.free(field);\n  this.x.bada_session_free(this.session);\n  this.x.bada_data_free(this.data);\n  this.session = this.data = 0;\n}"
+    },
+    {
+      "path": "harness/web/src/engine.js",
+      "startLine": 178,
+      "endLine": 182,
+      "language": "javascript",
+      "text": "if (event.type === \"layout\" && \"value\" in event) {\n  const id = event.value ? event.value.id : event.id;\n  const layouts = (this.init.layouts ?? []).filter(l => l.id !== id);\n  this.init = { ...this.init, layouts: event.value ? [...layouts, event.value] : layouts };\n}"
+    },
+    {
+      "path": "harness/web/src/engine.js",
+      "startLine": 188,
+      "endLine": 193,
+      "language": "javascript",
+      "text": "try {\n  this.x = new WebAssembly.Instance(this.module, {}).exports;\n  this.start();\n} finally {\n  this.restarting = false;\n}"
+    },
+    {
+      "path": "harness/web/src/field.js",
+      "startLine": 52,
+      "endLine": 56,
+      "language": "javascript",
+      "text": "unmark() {\n  if (this.marked) this.replace(this.marked.start, this.marked.start + this.marked.len, \"\");\n  this.marked = null;\n  this.segments = [];\n}"
+    },
+    {
+      "path": "harness/web/src/field.js",
+      "startLine": 134,
+      "endLine": 141,
+      "language": "javascript",
+      "text": "switch (code) {\n  case \"Backspace\": this.replace(start === end ? before() : start, end, \"\"); return true;\n  case \"Delete\": this.replace(start, start === end ? after() : end, \"\"); return true;\n  case \"ArrowLeft\": move(start === end || shift ? before() : start, end); return true;\n  case \"ArrowRight\": move(start === end || shift ? after() : end, start); return true;\n  case \"Home\": case \"ArrowUp\": move(0, end); return true;\n  case \"End\": case \"ArrowDown\": move(text.length, start); return true;\n}"
+    },
+    {
+      "path": "settings/src/model.js",
+      "startLine": 120,
+      "endLine": 125,
+      "language": "javascript",
+      "text": "const FIXED_ACTIONS = {\n  \"mode.toggle\": \"Toggle muhenkan and henkan\", \"mode:muhenkan\": \"Go to muhenkan\", \"mode:henkan\": \"Go to henkan\",\n  \"profile.first\": \"Go to the first profile\", \"profile.next\": \"Next profile of the cycle\", \"profile.prev\": \"Previous profile of the cycle\",\n  \"profile.last\": \"Back to the profile before\", \"menu.next\": \"Next entry\", \"menu.prev\": \"Previous entry\", fix: \"Fix what shows\",\n  \"width.full\": \"Make it full-width\", \"width.half\": \"Make it half-width\", pass: \"Give the key to the app\", none: \"Do nothing\",\n};"
+    },
+    {
+      "path": "settings/src/model.js",
+      "startLine": 273,
+      "endLine": 281,
+      "language": "javascript",
+      "text": "export function readDictionary(text) {\n  if (text == null || !String(text).trim()) return { positive: [], negative: [], rest: {} };\n  let file;\n  try { file = JSON.parse(text); } catch { return null; }\n  if (!file || file.format !== DICTIONARY_FORMAT) return null;\n  const { format, version, positive, negative, ...rest } = file;\n  const words = list => (Array.isArray(list) ? list.filter(w => w && typeof w === \"object\") : []);\n  return { positive: words(positive), negative: words(negative), rest };\n}"
+    },
+    {
+      "path": "harness/web/src/app.js",
+      "startLine": 105,
+      "endLine": 114,
+      "language": "javascript",
+      "text": "function push() {\n  const f = h.field, a = ta.value, b = f.text;\n  if (a !== b) {\n    let s = 0, ea = a.length, eb = b.length;\n    while (s < ea && s < eb && a[s] === b[s]) s++;\n    while (ea > s && eb > s && a[ea - 1] === b[eb - 1]) { ea--; eb--; }\n    ta.setRangeText(b.slice(s, eb), s, ea, \"end\");\n  }\n  if (ta.selectionStart !== f.start || ta.selectionEnd !== f.end) ta.setSelectionRange(f.start, f.end);\n}"
+    },
+    {
+      "path": "harness/web/src/app.js",
+      "startLine": 341,
+      "endLine": 346,
+      "language": "javascript",
+      "text": "function boardName() {\n  const chosen = S.own(h.file).board;\n  if (chosen !== \"auto\") return chosen;\n  const preset = h.table.preset ?? (h.table.bindings.some(b => /Convert|KanaMode/.test(b.on ?? \"\")) ? \"jis-pc\" : \"jis-mac\");\n  return preset === \"jis-pc\" ? \"pc\" : preset === \"none\" ? \"apple\" : \"hhkb\";\n}"
+    },
+    {
+      "path": "harness/mac/Sources/Core/KeyTable.swift",
+      "startLine": 7,
+      "endLine": 10,
+      "language": "swift",
+      "text": "enum Mode: String, Equatable {\n    case muhenkan, henkan\n    var other: Mode { self == .muhenkan ? .henkan : .muhenkan }\n}"
+    },
+    {
+      "path": "harness/mac/Sources/Core/KeyTable.swift",
+      "startLine": 20,
+      "endLine": 27,
+      "language": "swift",
+      "text": "struct Mods: OptionSet, Hashable {\n    let rawValue: Int\n    static let ctrl = Mods(rawValue: 1)\n    static let alt = Mods(rawValue: 2)\n    static let shift = Mods(rawValue: 4)\n    static let meta = Mods(rawValue: 8)\n    static let named: [(name: String, mod: Mods)] = [(\"ctrl\", .ctrl), (\"alt\", .alt), (\"shift\", .shift), (\"meta\", .meta)]\n}"
+    },
+    {
+      "path": "harness/mac/Sources/Core/KeyTable.swift",
+      "startLine": 309,
+      "endLine": 312,
+      "language": "swift",
+      "text": "func enter(_ id: String?) -> Outcome? {\n    guard let id, has(id), id != inUse else { return nil }\n    return .select(.henkan, id)\n}"
+    },
+    {
+      "path": "harness/mac/Sources/Core/KeyTable.swift",
+      "startLine": 387,
+      "endLine": 395,
+      "language": "swift",
+      "text": "func jis(leave: String, enter: String) -> [Binding] {\n    [Binding(on: .key(leave, []), actions: [.mode(.muhenkan)], when: nil),\n     Binding(on: .key(enter, []), actions: [.profileFirst], when: nil),\n     Binding(on: .key(enter, []), actions: [.menuNext, .profileFirst], when: .henkan),\n     Binding(on: .key(enter, .shift), actions: [.menuPrev], when: .henkan),\n     Binding(on: .key(enter, .ctrl), actions: [.fix], when: .henkan),\n     Binding(on: .key(\"Backquote\", []), actions: [.widthFull], when: nil),\n     Binding(on: .key(\"Backquote\", .shift), actions: [.widthHalf], when: nil)]\n}"
+    },
+    {
+      "path": "harness/mac/Sources/Core/KeyTable.swift",
+      "startLine": 509,
+      "endLine": 514,
+      "language": "swift",
+      "text": "static func isSlug(_ text: String) -> Bool {\n    let parts = text.split(separator: \"-\", omittingEmptySubsequences: false)\n    return !parts.isEmpty && parts.allSatisfy { part in\n        !part.isEmpty && part.unicodeScalars.allSatisfy { (\"a\"...\"z\").contains($0) || (\"0\"...\"9\").contains($0) }\n    }\n}"
+    },
+    {
+      "path": "harness/mac/Sources/Core/KeyTable.swift",
+      "startLine": 524,
+      "endLine": 528,
+      "language": "swift",
+      "text": "extension Decision {\n    init(then: Outcome, capsLock: Bool? = nil) {\n        self.init(then: then, binding: nil, ran: nil, capsLock: capsLock)\n    }\n}"
+    },
+    {
+      "path": "harness/mac/Sources/Core/KeyTable.swift",
+      "startLine": 549,
+      "endLine": 553,
+      "language": "swift",
+      "text": "struct Down: Equatable {\n    var late: [Chord] = []\n    var now: Chord?\n    var all: [Chord] { late + (now.map { [$0] } ?? []) }\n}"
+    },
+    {
+      "path": "harness/mac/Sources/App/KeyRouter.swift",
+      "startLine": 55,
+      "endLine": 60,
+      "language": "swift",
+      "text": "static func state() -> KeyState {\n    let field = BadaInputController.active\n    return KeyState(mode: Modes.current, profile: Modes.profile, previous: Modes.previous,\n                    menuRows: field?.last.menu.rows.count ?? 0, staged: field?.last.staged ?? \"\",\n                    capsLock: CapsLock.isOn(NSEvent.modifierFlags), away: !Modes.isOurs)\n}"
+    },
+    {
+      "path": "harness/mac/Sources/App/KeyRouter.swift",
+      "startLine": 155,
+      "endLine": 158,
+      "language": "swift",
+      "text": "static func modifierPressed(_ code: String) {\n    settle()\n    for press in down(code, mayWait: false).late { run(press) }\n}"
+    },
+    {
+      "path": "harness/mac/Sources/App/KeyRouter.swift",
+      "startLine": 161,
+      "endLine": 168,
+      "language": "swift",
+      "text": "static func modifierTapped(_ code: String) {\n    guard Modes.isOurs else { return }\n    settle()\n    let press = Chord.key(code, [])\n    let state = state()\n    guard Bada.table.binding(for: press, state: state) != nil else { return }\n    perform(Bada.table.decide(press, state: state, profiles: Bada.profiles))\n}"
+    },
+    {
+      "path": "harness/mac/Sources/App/KeyRouter.swift",
+      "startLine": 200,
+      "endLine": 207,
+      "language": "swift",
+      "text": "static func tide(_ code: String, down isDown: Bool, mods: Mods) {\n    settle()\n    if !isDown {\n        for press in sequencer.up(code) { run(press) }\n        return\n    }\n    _ = pressed(code, mods: mods)\n}"
+    },
+    {
+      "path": "harness/mac/Sources/App/KeyRouter.swift",
+      "startLine": 210,
+      "endLine": 213,
+      "language": "swift",
+      "text": "static func otherKeyPressed(_ code: String) {\n    settle()\n    for press in down(code, mayWait: false).late { run(press) }\n}"
+    },
+    {
+      "path": "harness/mac/Sources/App/KeyRouter.swift",
+      "startLine": 285,
+      "endLine": 301,
+      "language": "swift",
+      "text": "static func perform(_ decision: Decision) -> Bool {\n    switch decision.then {\n    case .select(let mode, let profile):\n        Modes.go(to: mode, profile: profile)\n        return true\n    case .action(let name):\n        BadaInputController.active?.action(name)\n        return true\n    case .onboarding:\n        OnboardingWindow.shared.show()\n        return true\n    case .swallow:\n        return true\n    case .pass, .key, .type:\n        return false\n    }\n}"
+    },
+    {
+      "path": "harness/mac/Sources/Core/Engine.swift",
+      "startLine": 30,
+      "endLine": 35,
+      "language": "swift",
+      "text": "func name(in languages: [String]) -> String {\n    for language in languages {\n        if let name = names[String(language.prefix(2))] { return name }\n    }\n    return names[\"en\"] ?? id\n}"
+    },
+    {
+      "path": "harness/mac/Sources/Core/Engine.swift",
+      "startLine": 91,
+      "endLine": 94,
+      "language": "swift",
+      "text": "static func linked() throws -> EngineDescription {\n    guard let text = bada_describe() else { throw Refusal.unreadable }\n    return try EngineDescription(text: String(cString: text))\n}"
+    },
+    {
+      "path": "harness/mac/Sources/Core/Engine.swift",
+      "startLine": 199,
+      "endLine": 204,
+      "language": "swift",
+      "text": "func key(_ code: String, mods: Mods = [], isRepeat: Bool = false) -> Reply {\n    var event: [String: Any] = [\"type\": \"key\", \"key\": code, \"shift\": mods.contains(.shift), \"ctrl\": mods.contains(.ctrl),\n                                \"alt\": mods.contains(.alt), \"meta\": mods.contains(.meta)]\n    if isRepeat { event[\"repeat\"] = true }\n    return send(event)\n}"
+    },
+    {
+      "path": "harness/mac/Sources/Core/Engine.swift",
+      "startLine": 224,
+      "endLine": 229,
+      "language": "swift",
+      "text": "static func text(_ object: Any, pretty: Bool = false) -> String? {\n    guard JSONSerialization.isValidJSONObject(object) else { return nil }\n    var options: JSONSerialization.WritingOptions = [.sortedKeys, .withoutEscapingSlashes]\n    if pretty { options.insert(.prettyPrinted) }\n    return (try? JSONSerialization.data(withJSONObject: object, options: options)).flatMap { String(data: $0, encoding: .utf8) }\n}"
+    },
+    {
+      "path": "harness/windows/src/core/keytable.cpp",
+      "startLine": 48,
+      "endLine": 57,
+      "language": "cpp",
+      "text": "bool SplitLayoutAction(const std::string& s, std::string* layout, std::string* action) {\n    const size_t dot = s.find('.');\n    if (dot == std::string::npos) return false;\n    const std::string l = s.substr(0, dot), a = s.substr(dot + 1);\n    if (!IsLayoutId(l) || a.empty() || a.front() == '-' || a.back() == '-') return false;\n    if (!std::all_of(a.begin(), a.end(), IsIdChar) || a.find(\"--\") != std::string::npos) return false;\n    if (layout) *layout = l;\n    if (action) *action = a;\n    return true;\n}"
+    },
+    {
+      "path": "harness/windows/src/core/keytable.cpp",
+      "startLine": 86,
+      "endLine": 91,
+      "language": "cpp",
+      "text": "const Profile* Find(const std::vector<Profile>& profiles, const std::string& id) {\n    for (const Profile& p : profiles) {\n        if (p.id == id) return &p;\n    }\n    return nullptr;\n}"
+    },
+    {
+      "path": "harness/windows/src/core/keytable.cpp",
+      "startLine": 295,
+      "endLine": 304,
+      "language": "cpp",
+      "text": "int Binding::Rank(const TableState& state) const {\n    const bool henkan = state.mode == Mode::kHenkan;\n    switch (when) {\n        case When::kAlways: return 1;\n        case When::kMuhenkan: return henkan ? 0 : 2;\n        case When::kHenkan: return henkan ? 2 : 0;\n        case When::kProfile: return henkan && state.profile == when_profile ? 3 : 0;\n    }\n    return 0;\n}"
+    },
+    {
+      "path": "harness/windows/src/core/keytable.cpp",
+      "startLine": 314,
+      "endLine": 319,
+      "language": "cpp",
+      "text": "bool KeyTable::InBoundPair(const std::string& key, const TableState& state) const {\n    for (const Binding& x : bindings) {\n        if (!x.key2.empty() && (x.key == key || x.key2 == key) && x.Rank(state)) return true;\n    }\n    return false;\n}"
+    },
+    {
+      "path": "harness/windows/src/core/keytable.cpp",
+      "startLine": 392,
+      "endLine": 399,
+      "language": "cpp",
+      "text": "auto select = [&](Mode mode, const std::string& profile, const std::string& ran) {\n    d.then = Decision::Then::kSelect;\n    d.ran = ran;\n    d.mode = mode;\n    d.profile = profile;\n    if (table.caps_lock == CapsSetting::kTransient && !henkan && mode == Mode::kHenkan) d.caps_lock = false;\n};"
+    },
+    {
+      "path": "harness/windows/src/core/keytable.cpp",
+      "startLine": 412,
+      "endLine": 416,
+      "language": "cpp",
+      "text": "auto profile = [&](const std::string& id, const std::string& ran) {\n    if (henkan && state.profile == id) return false;\n    select(Mode::kHenkan, id, ran);\n    return true;\n};"
+    },
+    {
+      "path": "harness/windows/src/core/engine.cpp",
+      "startLine": 171,
+      "endLine": 180,
+      "language": "cpp",
+      "text": "                                                     std::string* error) {\n    if (!ReadDescribe(nullptr, error)) return nullptr;\n    std::unique_ptr<EngineSession> s(new EngineSession());\n    s->session_ = bada_session_new(data ? data->get() : nullptr, init_json.c_str());\n    if (!s->session_) {\n        if (error) *error = \"bada_session_new answered NULL\";\n        return nullptr;\n    }\n    return s;\n}"
+    },
+    {
+      "path": "harness/windows/src/core/engine.cpp",
+      "startLine": 200,
+      "endLine": 213,
+      "language": "cpp",
+      "text": "std::string InitJson(const std::string& version) {\n    json::Value harness = json::Object();\n    harness.Set(\"id\", json::Str(kHarnessId));\n    harness.Set(\"version\", json::Str(version));\n    json::Value features = json::Array();\n    for (const char* f : {\"segments\", \"pick\", \"around\"}) features.Push(json::Str(f));\n    harness.Set(\"features\", std::move(features));\n    json::Value init = json::Object();\n    init.Set(\"harness\", std::move(harness));\n    return json::Write(init);\n}"
+    },
+    {
+      "path": "harness/windows/src/core/engine.cpp",
+      "startLine": 226,
+      "endLine": 230,
+      "language": "cpp",
+      "text": "std::string ActionEventJson(const std::string& name) {\n    json::Value e = json::Object();\n    e.Set(\"type\", json::Str(\"action\")).Set(\"name\", json::Str(name));\n    return json::Write(e);\n}"
+    },
+    {
+      "path": "harness/windows/src/core/engine.cpp",
+      "startLine": 246,
+      "endLine": 251,
+      "language": "cpp",
+      "text": "                          const std::string& after) {\n    json::Value e = json::Object();\n    e.Set(\"type\", json::Str(\"text\")).Set(\"selection\", json::Str(selection));\n    if (around) e.Set(\"before\", json::Str(before)).Set(\"after\", json::Str(after));\n    return json::Write(e);\n}"
+    },
+    {
+      "path": "harness/windows/src/core/settings.cpp",
+      "startLine": 81,
+      "endLine": 84,
+      "language": "cpp",
+      "text": "std::string Utf8Name(const fs::path& path) {\n    const std::u8string name = path.filename().u8string();\n    return std::string(name.begin(), name.end());\n}"
+    },
+    {
+      "path": "harness/windows/src/core/settings.cpp",
+      "startLine": 100,
+      "endLine": 105,
+      "language": "cpp",
+      "text": "std::string Lower(std::string s) {\n    for (char& c : s) {\n        if (c >= 'A' && c <= 'Z') c = static_cast<char>(c - 'A' + 'a');\n    }\n    return s;\n}"
+    },
+    {
+      "path": "harness/windows/src/core/settings.cpp",
+      "startLine": 114,
+      "endLine": 124,
+      "language": "cpp",
+      "text": "bool ReadFile(const fs::path& path, std::string* out) {\n    std::ifstream in(path, std::ios::binary);\n    if (!in) return false;\n    std::ostringstream text;\n    text << in.rdbuf();\n    if (in.bad()) return false;\n    *out = text.str();\n    if (out->size() >= 3 && out->compare(0, 3, \"\\xEF\\xBB\\xBF\") == 0) out->erase(0, 3);\n    return true;\n}"
+    },
+    {
+      "path": "harness/windows/src/core/settings.cpp",
+      "startLine": 187,
+      "endLine": 196,
+      "language": "cpp",
+      "text": "auto remove = [&](const std::string& id, const std::string& but) {\n    if (id.empty()) return;\n    for (const auto& [name, file] : layouts_) {\n        if (name != but && file.id == id) return;\n    }\n    json::Value e = Event(\"layout\");\n    e.Set(\"id\", json::Str(id)).Set(\"value\", json::Null());\n    Send(session, e);\n};"
+    },
+    {
+      "path": "harness/linux/src/core/engine.cpp",
+      "startLine": 152,
+      "endLine": 155,
+      "language": "cpp",
+      "text": "std::string EngineSession::Send(const std::string& event_json) {\n    const char* reply = bada_send(session_, nullptr, event_json.c_str());\n    return reply ? std::string(reply) : std::string();\n}"
+    },
+    {
+      "path": "harness/linux/src/core/engine.cpp",
+      "startLine": 206,
+      "endLine": 210,
+      "language": "cpp",
+      "text": "std::string PickEventJson(size_t row) {\n    json::Value e = json::Object();\n    e.Set(\"type\", json::Str(\"pick\")).Set(\"row\", json::Num(static_cast<double>(row)));\n    return json::Write(e);\n}"
+    },
+    {
+      "path": "harness/linux/src/core/settings.cpp",
+      "startLine": 75,
+      "endLine": 83,
+      "language": "cpp",
+      "text": "bool ReadFile(const fs::path& path, std::string* out) {\n    std::ifstream in(path, std::ios::binary);\n    if (!in) return false;\n    std::ostringstream text;\n    text << in.rdbuf();\n    if (in.bad()) return false;\n    *out = text.str();\n    return true;\n}"
+    },
+    {
+      "path": "harness/linux/src/core/settings.cpp",
+      "startLine": 152,
+      "endLine": 158,
+      "language": "cpp",
+      "text": "std::vector<Problem> SettingsFolder::problems() const {\n    std::vector<Problem> all = settings_problems_;\n    for (const auto& [name, file] : layouts_) all.insert(all.end(), file.problems.begin(), file.problems.end());\n    all.insert(all.end(), dictionary_problems_.begin(), dictionary_problems_.end());\n    all.insert(all.end(), learned_problems_.begin(), learned_problems_.end());\n    return all;\n}"
+    }
+  ]
+}
