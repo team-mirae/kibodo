@@ -24,7 +24,7 @@ import {
   FieldSet,
   OptionList,
 } from "@keybr/widget";
-import { memo, type ReactNode, useEffect, useState } from "react";
+import { memo, type ReactNode, useEffect, useMemo, useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 
 export function KeyboardSettings(): ReactNode {
@@ -267,6 +267,28 @@ function GeometryProp(): ReactNode {
           />
         </Description>
       </Explainer>
+      <FieldList>
+        <Field>
+          <CheckBox
+            label={formatMessage({
+              id: "t_Never_use_right_shift",
+              defaultMessage: "Never use right shift",
+            })}
+            checked={settings.get(keyboardProps.noRightShift)}
+            onChange={(value) => {
+              updateSettings(settings.set(keyboardProps.noRightShift, value));
+            }}
+          />
+        </Field>
+      </FieldList>
+      <Explainer>
+        <Description>
+          <FormattedMessage
+            id="settings.keyboardNoRightShift.description"
+            defaultMessage="Always highlight the left Shift key for capital letters and symbols, even when the key is on the left side of the keyboard."
+          />
+        </Description>
+      </Explainer>
     </>
   );
 }
@@ -290,13 +312,15 @@ const KeyboardPreview = memo(function KeyboardPreview(): ReactNode {
 });
 
 const PointersPreview = memo(function PointersPreview(): ReactNode {
+  const { settings } = useSettings();
   const keyboard = useKeyboard();
-  const [index, setIndex] = useState(0);
-  const [suffix, setSuffix] = useState<CodePoint[]>([]);
-  useEffect(() => {
-    setIndex(0);
-    setSuffix(keyboard.getExampleLetters());
-  }, [keyboard]);
+  const suffix = useMemo<readonly CodePoint[]>(
+    () => keyboard.getExampleLetters(),
+    [keyboard],
+  );
+  // The index restarts from zero whenever the keyboard changes.
+  const [position, setPosition] = useState({ keyboard, index: 0 });
+  const index = position.keyboard === keyboard ? position.index : 0;
   useEffect(() => {
     const tasks = new Tasks();
     tasks.delayed(1000, () => {
@@ -304,11 +328,17 @@ const PointersPreview = memo(function PointersPreview(): ReactNode {
       if (newIndex >= suffix.length) {
         newIndex = 0;
       }
-      setIndex(newIndex);
+      setPosition({ keyboard, index: newIndex });
     });
     return () => {
       tasks.cancelAll();
     };
-  }, [index, suffix]);
-  return <PointersLayer suffix={suffix.slice(index)} delay={10} />;
+  }, [keyboard, index, suffix]);
+  return (
+    <PointersLayer
+      suffix={suffix.slice(index)}
+      delay={10}
+      noRightShift={settings.get(keyboardProps.noRightShift)}
+    />
+  );
 });

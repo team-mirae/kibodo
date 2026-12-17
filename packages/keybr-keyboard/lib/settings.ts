@@ -36,6 +36,7 @@ export const keyboardProps = {
   emulation: enumProp("keyboard.emulation", Emulation, Emulation.Forward),
   colors: booleanProp("keyboard.colors", true),
   pointers: booleanProp("keyboard.pointers", true),
+  noRightShift: booleanProp("keyboard.noRightShift", true),
 } as const;
 
 export class KeyboardOptions {

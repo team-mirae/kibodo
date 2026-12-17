@@ -13,9 +13,11 @@ import { getKeyCenter, Surface } from "./shapes.tsx";
 export const PointersLayer = memo(function PointersLayer({
   suffix,
   delay = 1000,
+  noRightShift = false,
 }: {
   readonly suffix: readonly CodePoint[];
   readonly delay?: number;
+  readonly noRightShift?: boolean;
 }): ReactNode {
   const keyboard = useKeyboard();
   const svgRef = useRef<SVGSVGElement>(null);
@@ -43,10 +45,16 @@ export const PointersLayer = memo(function PointersLayer({
       }
     }
   }, [combo]);
-  return <Surface ref={svgRef}>{...pointers(keyboard, combo)}</Surface>;
+  return (
+    <Surface ref={svgRef}>{...pointers(keyboard, combo, noRightShift)}</Surface>
+  );
 });
 
-function pointers(keyboard: Keyboard, combo: KeyCombo | null): ReactNode[] {
+function pointers(
+  keyboard: Keyboard,
+  combo: KeyCombo | null,
+  noRightShift: boolean,
+): ReactNode[] {
   const children = [];
   while (combo != null) {
     const shape = keyboard.getShape(combo.id);
@@ -55,19 +63,23 @@ function pointers(keyboard: Keyboard, combo: KeyCombo | null): ReactNode[] {
       if (combo.modifier.shift) {
         const l = keyboard.getShape("ShiftLeft");
         const r = keyboard.getShape("ShiftRight");
-        switch (shape.hand) {
-          case "left":
-            children.unshift(pointer(r, styles.modifierPointer));
-            break;
-          case "right":
-            children.unshift(pointer(l, styles.modifierPointer));
-            break;
-          default:
-            children.unshift(
-              pointer(l, styles.modifierPointer),
-              pointer(r, styles.modifierPointer),
-            );
-            break;
+        if (noRightShift) {
+          children.unshift(pointer(l, styles.modifierPointer));
+        } else {
+          switch (shape.hand) {
+            case "left":
+              children.unshift(pointer(r, styles.modifierPointer));
+              break;
+            case "right":
+              children.unshift(pointer(l, styles.modifierPointer));
+              break;
+            default:
+              children.unshift(
+                pointer(l, styles.modifierPointer),
+                pointer(r, styles.modifierPointer),
+              );
+              break;
+          }
         }
       }
       if (combo.modifier.alt) {

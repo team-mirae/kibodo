@@ -1,6 +1,6 @@
 # English
 
-Translated: 342 messages, 4749 words
+Translated: 344 messages, 4776 words
 
 Untranslated: 0 messages, 0 words
 
@@ -8,41 +8,49 @@ Untranslated: 0 messages, 0 words
 
 Translated: 339 messages, 4744 words
 
-Untranslated: 3 messages, 5 words
+Untranslated: 5 messages, 32 words
 
 * *Letters*
 * *Volume:*
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Arabic
 
 Translated: 341 messages, 4746 words
 
-Untranslated: 1 messages, 3 words
+Untranslated: 3 messages, 30 words
 
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Bulgarian
 
 Translated: 341 messages, 4746 words
 
-Untranslated: 1 messages, 3 words
+Untranslated: 3 messages, 30 words
 
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Bangla
 
 Translated: 341 messages, 4746 words
 
-Untranslated: 1 messages, 3 words
+Untranslated: 3 messages, 30 words
 
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Catalan
 
 Translated: 310 messages, 3556 words
 
-Untranslated: 30 messages, 1171 words
+Untranslated: 32 messages, 1198 words
 
 * *Errors*
 * *Zones:*
@@ -51,37 +59,39 @@ Untranslated: 30 messages, 1171 words
 * *Key sounds only*
 * *Relative Accuracy*
 * *Repeat each word:*
+* *Never use right shift*
 * *The previous keys are also above the target speed*
 * *Generate lessons that resemble the specified programming lan...*
 * *Practice punctuation characters that are specific to a progr...*
 * *This is a histogram of the accuracies of all users, and your...*
 * *Show color coding of the keyboard zones. Use this option to ...*
 * *Generate typing lessons from the text of a book. All keys ar...*
+* *Always highlight the left Shift key for capital letters and ...*
 * *Highlight a key that must to be pressed next. Use this optio...*
 * *<p>This indicator shows the current subset of letters used t...*
 * *Repeat each word a number of times. Type a word for the firs...*
 * *See how accurate you type relative to other users. The highe...*
 * *Adjust the amount of basic punctuation characters added to t...*
-* *<p>This indicator can also be used to predict the remaining ...*
-* *<p>This is the accuracy indicator and the difference from th...*
 * ...
 
 # Czech
 
 Translated: 338 messages, 4742 words
 
-Untranslated: 4 messages, 7 words
+Untranslated: 6 messages, 34 words
 
 * *Font:*
 * *Syntax:*
 * *Sound theme:*
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Danish
 
 Translated: 331 messages, 4689 words
 
-Untranslated: 9 messages, 38 words
+Untranslated: 11 messages, 65 words
 
 * *Score*
 * *Layout*
@@ -91,31 +101,37 @@ Untranslated: 9 messages, 38 words
 * *Multiplayer*
 * *Download data*
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 * *Repeat each word a number of times. Type a word for the firs...*
 
 # German
 
 Translated: 339 messages, 4744 words
 
-Untranslated: 3 messages, 5 words
+Untranslated: 5 messages, 32 words
 
 * *Position*
 * *Alphabet:*
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Greek
 
 Translated: 341 messages, 4746 words
 
-Untranslated: 1 messages, 3 words
+Untranslated: 3 messages, 30 words
 
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Esperanto
 
 Translated: 77 messages, 1126 words
 
-Untranslated: 258 messages, 3565 words
+Untranslated: 260 messages, 3592 words
 
 * *GO!*
 * *Copy*
@@ -143,26 +159,30 @@ Untranslated: 258 messages, 3565 words
 
 Translated: 341 messages, 4746 words
 
-Untranslated: 1 messages, 3 words
+Untranslated: 3 messages, 30 words
 
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Estonian
 
 Translated: 338 messages, 4743 words
 
-Untranslated: 4 messages, 6 words
+Untranslated: 6 messages, 33 words
 
 * *GO!*
 * *Font:*
 * *Progress*
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Persian
 
 Translated: 295 messages, 2959 words
 
-Untranslated: 45 messages, 1768 words
+Untranslated: 47 messages, 1795 words
 
 * *Books*
 * *Zones:*
@@ -172,6 +192,7 @@ Untranslated: 45 messages, 1768 words
 * *Explain charts*
 * *Key sounds only*
 * *Repeat each word:*
+* *Never use right shift*
 * *Keyboard hardware emulates layout*
 * *Circle color: {label1} – hit count, {label2} – miss count.*
 * *Practice punctuation characters that are specific to a progr...*
@@ -180,17 +201,16 @@ Untranslated: 45 messages, 1768 words
 * *Generate typing lessons from the text of a book. All keys ar...*
 * *Horizontal axis: lesson number. Vertical axis: typing speed ...*
 * *<a>Benford’s law</a> is an observation that in many real-lif...*
+* *Always highlight the left Shift key for capital letters and ...*
 * *You don’t have any accuracy streaks. Consider completing a l...*
 * *These are the typing assists which help your preserve your c...*
-* *Horizontal axis: lesson number. Vertical axis: {label1} – ty...*
-* *Horizontal axis: lesson number. Vertical axis: {label1} – ty...*
 * ...
 
 # Finnish
 
 Translated: 208 messages, 2284 words
 
-Untranslated: 128 messages, 2409 words
+Untranslated: 130 messages, 2436 words
 
 * *GO!*
 * *Time*
@@ -218,7 +238,7 @@ Untranslated: 128 messages, 2409 words
 
 Translated: 44 messages, 583 words
 
-Untranslated: 290 messages, 4097 words
+Untranslated: 292 messages, 4124 words
 
 * *GO!*
 * *Copy*
@@ -246,7 +266,7 @@ Untranslated: 290 messages, 4097 words
 
 Translated: 333 messages, 4544 words
 
-Untranslated: 9 messages, 205 words
+Untranslated: 11 messages, 232 words
 
 * *Zones:*
 * *Options*
@@ -254,6 +274,8 @@ Untranslated: 9 messages, 205 words
 * *Position*
 * *Alphabet:*
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 * *Above are listed the longest continuous sequences of lessons...*
 * *When you focus on a new key, it is very likely that the spee...*
 * *The target speed is used to measure the confidence level and...*
@@ -262,57 +284,67 @@ Untranslated: 9 messages, 205 words
 
 Translated: 337 messages, 4735 words
 
-Untranslated: 5 messages, 14 words
+Untranslated: 7 messages, 41 words
 
 * *Zones:*
 * *Smoothness:*
 * *Sound theme:*
 * *M|T|W|T|F|S|S*
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Hebrew
 
 Translated: 341 messages, 4746 words
 
-Untranslated: 1 messages, 3 words
+Untranslated: 3 messages, 30 words
 
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Croatian
 
 Translated: 337 messages, 4740 words
 
-Untranslated: 5 messages, 9 words
+Untranslated: 7 messages, 36 words
 
 * *Font:*
 * *Reset*
 * *Multiplayer*
 * *Key sounds only*
+* *Never use right shift*
 * *Premium account price:*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Hungarian
 
 Translated: 341 messages, 4746 words
 
-Untranslated: 1 messages, 3 words
+Untranslated: 3 messages, 30 words
 
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Indonesian
 
 Translated: 339 messages, 4744 words
 
-Untranslated: 3 messages, 5 words
+Untranslated: 5 messages, 32 words
 
 * *GO!*
 * *Volume:*
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Icelandic
 
 Translated: 95 messages, 1742 words
 
-Untranslated: 240 messages, 2949 words
+Untranslated: 242 messages, 2976 words
 
 * *GO!*
 * *Copy*
@@ -340,7 +372,7 @@ Untranslated: 240 messages, 2949 words
 
 Translated: 334 messages, 4738 words
 
-Untranslated: 7 messages, 9 words
+Untranslated: 9 messages, 36 words
 
 * *Font:*
 * *Layout*
@@ -349,20 +381,24 @@ Untranslated: 7 messages, 9 words
 * *Layouts*
 * *Volume:*
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Japanese
 
 Translated: 341 messages, 4746 words
 
-Untranslated: 1 messages, 3 words
+Untranslated: 3 messages, 30 words
 
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Korean
 
 Translated: 145 messages, 1297 words
 
-Untranslated: 195 messages, 3430 words
+Untranslated: 197 messages, 3457 words
 
 * *Copy*
 * *Done*
@@ -390,12 +426,13 @@ Untranslated: 195 messages, 3430 words
 
 Translated: 305 messages, 3388 words
 
-Untranslated: 34 messages, 1330 words
+Untranslated: 36 messages, 1357 words
 
 * *Key sounds only*
 * *Accuracy Streaks*
 * *Relative Accuracy*
 * *No accuracy streaks.*
+* *Never use right shift*
 * *Practice numbers only.*
 * *The difference from the average value.*
 * *Download all your typing data in JSON format.*
@@ -405,20 +442,19 @@ Untranslated: 34 messages, 1330 words
 * *Adjust the number of words in the lesson text. Making lesson...*
 * *Show color coding of the keyboard zones. Use this option to ...*
 * *Are you sure you want to delete all data and reset your prof...*
+* *Always highlight the left Shift key for capital letters and ...*
 * *You don’t have any accuracy streaks. Consider completing a l...*
 * *Highlight a key that must to be pressed next. Use this optio...*
 * *<p>This indicator shows the current subset of letters used t...*
 * *Repeat each word a number of times. Type a word for the firs...*
 * *See how accurate you type relative to other users. The highe...*
-* *Manually unlock the remaining letters. Use this option if wa...*
-* *Adjust the amount of capital letters added to the lesson tex...*
 * ...
 
 # Mongolian
 
 Translated: 16 messages, 378 words
 
-Untranslated: 316 messages, 4273 words
+Untranslated: 318 messages, 4300 words
 
 * *GO!*
 * *Copy*
@@ -446,7 +482,7 @@ Untranslated: 316 messages, 4273 words
 
 Translated: 211 messages, 2446 words
 
-Untranslated: 126 messages, 2250 words
+Untranslated: 128 messages, 2277 words
 
 * *Done*
 * *Help*
@@ -474,15 +510,17 @@ Untranslated: 126 messages, 2250 words
 
 Translated: 341 messages, 4746 words
 
-Untranslated: 1 messages, 3 words
+Untranslated: 3 messages, 30 words
 
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Dutch
 
 Translated: 333 messages, 4736 words
 
-Untranslated: 8 messages, 11 words
+Untranslated: 10 messages, 38 words
 
 * *Score*
 * *Zones:*
@@ -492,31 +530,37 @@ Untranslated: 8 messages, 11 words
 * *Multiplayer*
 * *Key sounds only*
 * *Premium account*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Polish
 
 Translated: 341 messages, 4746 words
 
-Untranslated: 1 messages, 3 words
+Untranslated: 3 messages, 30 words
 
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Brazilian Portuguese
 
 Translated: 338 messages, 4743 words
 
-Untranslated: 4 messages, 6 words
+Untranslated: 6 messages, 33 words
 
 * *Layout*
 * *Layout:*
 * *Layouts*
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # European Portuguese
 
 Translated: 319 messages, 4618 words
 
-Untranslated: 21 messages, 109 words
+Untranslated: 23 messages, 136 words
 
 * *Books*
 * *Layout*
@@ -535,16 +579,16 @@ Untranslated: 21 messages, 109 words
 * *Repeat each word:*
 * *Daily goal reached!*
 * *New letter unlocked!*
+* *Never use right shift*
 * *Premium account price:*
 * *This is a histogram of the accuracies of all users, and your...*
-* *Repeat each word a number of times. Type a word for the firs...*
 * ...
 
 # Romanian
 
 Translated: 298 messages, 3587 words
 
-Untranslated: 37 messages, 1118 words
+Untranslated: 39 messages, 1145 words
 
 * *Font:*
 * *Layout*
@@ -562,62 +606,72 @@ Untranslated: 37 messages, 1118 words
 * *Relative Accuracy*
 * *Repeat each word:*
 * *Start in {countDown}*
+* *Never use right shift*
 * *Premium account price:*
 * *Enter full-screen mode.*
 * *<h1>Connecting to Server...</h1><p>Establishing connection t...*
-* *<p>The precise meaning of each indicator color is given in t...*
 * ...
 
 # Russian
 
 Translated: 341 messages, 4746 words
 
-Untranslated: 1 messages, 3 words
+Untranslated: 3 messages, 30 words
 
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Slovak
 
 Translated: 340 messages, 4745 words
 
-Untranslated: 2 messages, 4 words
+Untranslated: 4 messages, 31 words
 
 * *Syntax:*
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Slovenian
 
 Translated: 340 messages, 4745 words
 
-Untranslated: 2 messages, 4 words
+Untranslated: 4 messages, 31 words
 
 * *Font:*
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Albanian
 
 Translated: 341 messages, 4746 words
 
-Untranslated: 1 messages, 3 words
+Untranslated: 3 messages, 30 words
 
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Swedish
 
 Translated: 338 messages, 4743 words
 
-Untranslated: 4 messages, 6 words
+Untranslated: 6 messages, 33 words
 
 * *Layout*
 * *Layout:*
 * *Syntax:*
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Thai
 
 Translated: 329 messages, 4635 words
 
-Untranslated: 11 messages, 92 words
+Untranslated: 13 messages, 119 words
 
 * *Zones:*
 * *Sound theme:*
@@ -626,8 +680,10 @@ Untranslated: 11 messages, 92 words
 * *Average accuracy*
 * *Relative Accuracy*
 * *Repeat each word:*
+* *Never use right shift*
 * *Premium account price:*
 * *This is a histogram of the accuracies of all users, and your...*
+* *Always highlight the left Shift key for capital letters and ...*
 * *Repeat each word a number of times. Type a word for the firs...*
 * *See how accurate you type relative to other users. The highe...*
 
@@ -635,7 +691,7 @@ Untranslated: 11 messages, 92 words
 
 Translated: 227 messages, 2126 words
 
-Untranslated: 110 messages, 2568 words
+Untranslated: 112 messages, 2595 words
 
 * *Books*
 * *Font:*
@@ -663,40 +719,50 @@ Untranslated: 110 messages, 2568 words
 
 Translated: 341 messages, 4746 words
 
-Untranslated: 1 messages, 3 words
+Untranslated: 3 messages, 30 words
 
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Vietnamese
 
 Translated: 341 messages, 4746 words
 
-Untranslated: 1 messages, 3 words
+Untranslated: 3 messages, 30 words
 
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Simplified Chinese
 
 Translated: 340 messages, 4739 words
 
-Untranslated: 2 messages, 10 words
+Untranslated: 4 messages, 37 words
 
 * *M|T|W|T|F|S|S*
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Traditional Chinese
 
 Translated: 341 messages, 4746 words
 
-Untranslated: 1 messages, 3 words
+Untranslated: 3 messages, 30 words
 
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
 
 # Chinese (Taiwan)
 
 Translated: 340 messages, 4745 words
 
-Untranslated: 2 messages, 4 words
+Untranslated: 4 messages, 31 words
 
 * *GO!*
 * *Key sounds only*
+* *Never use right shift*
+* *Always highlight the left Shift key for capital letters and ...*
