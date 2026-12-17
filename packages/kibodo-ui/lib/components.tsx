@@ -6,6 +6,7 @@ import {
   useState,
 } from "react";
 import { Link } from "react-router";
+import { CtrlAMark } from "./brand.tsx";
 import * as styles from "./ui.module.less";
 
 export function classNames(
@@ -37,7 +38,7 @@ export function TopBar({
   return (
     <header className={styles.top}>
       <Link to="/" className={styles.mark}>
-        <i />
+        <CtrlAMark size={18} title={null} />
         kibodo
       </Link>
       <nav className={styles.nav}>

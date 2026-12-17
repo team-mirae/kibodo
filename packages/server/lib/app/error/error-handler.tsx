@@ -1,6 +1,6 @@
 import { type Context, type HandlerObject, type Next } from "@fastr/core";
 import { ApplicationError, type ErrorBody } from "@fastr/errors";
-import { injectable } from "@fastr/invert";
+import { inject, injectable } from "@fastr/invert";
 import {
   isClientError,
   isServerError,
@@ -11,8 +11,11 @@ import {
   type ErrorDetails,
   ErrorPage,
   inspectError,
+  Shell,
   View,
 } from "@keybr/pages-server";
+import { PageDataContext, Pages } from "@keybr/pages-shared";
+import { anonymousName } from "../auth/middleware.ts";
 
 @injectable()
 export class ErrorHandler implements HandlerObject {
@@ -97,6 +100,47 @@ export class ErrorHandler implements HandlerObject {
         ctx.response.body = message;
         ctx.response.type = "text/plain";
         break;
+    }
+  }
+}
+
+/**
+ * The last handler: a GET for an HTML page that no route took loads the app,
+ * which shows its own not-found screen with Ctrl the cat, with status 404.
+ * Other requests fall through to the plain 404.
+ */
+@injectable()
+export class NotFoundPage implements HandlerObject {
+  constructor(
+    readonly view: View,
+    @inject("canonicalUrl") readonly canonicalUrl: string,
+  ) {}
+
+  async handle(ctx: Context, next: Next): Promise<void> {
+    await next();
+    if (
+      ctx.response.body == null &&
+      !ctx.response.hasStatus &&
+      ctx.request.method === "GET" &&
+      !ctx.request.path.startsWith("/assets/") &&
+      !ctx.request.path.startsWith("/_/") &&
+      (ctx.request.headers.get("Accept") ?? "").includes("text/html")
+    ) {
+      ctx.response.status = 404;
+      ctx.response.type = "text/html";
+      ctx.response.body = this.view.renderPage(
+        <PageDataContext.Provider
+          value={{
+            base: this.canonicalUrl,
+            locale: "en",
+            user: null,
+            publicUser: { id: null, name: anonymousName, imageUrl: null },
+            settings: null,
+          }}
+        >
+          <Shell page={Pages.notFound} headers={ctx.request.headers} />
+        </PageDataContext.Provider>,
+      );
     }
   }
 }

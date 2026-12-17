@@ -53,6 +53,13 @@ export namespace Pages {
     meta,
   };
 
+  /** Rendered with status 404 for any unknown path; the app shows Ctrl the cat. */
+  export const notFound: PageInfo = {
+    path: "/404",
+    title: "Not found · kibodo",
+    meta,
+  };
+
   export const all: readonly PageInfo[] = [
     practice,
     progress,

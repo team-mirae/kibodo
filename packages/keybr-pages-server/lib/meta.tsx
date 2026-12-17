@@ -24,6 +24,12 @@ export function Fonts(): ReactNode {
 
 export const favIcons: readonly FavIconLink[] = [
   {
+    href: "/assets/favicon.svg",
+    rel: "icon",
+    type: "image/svg+xml",
+    sizes: "any",
+  },
+  {
     href: "/assets/favicon-16x16.png",
     rel: "icon",
     type: "image/png",
@@ -40,5 +46,10 @@ export const favIcons: readonly FavIconLink[] = [
     rel: "icon",
     type: "image/png",
     sizes: "96x96",
+  },
+  {
+    href: "/assets/apple-touch-icon.png",
+    rel: "apple-touch-icon",
+    sizes: "180x180",
   },
 ];

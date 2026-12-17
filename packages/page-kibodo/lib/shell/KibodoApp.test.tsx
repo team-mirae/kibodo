@@ -60,10 +60,25 @@ test("practice", async () => {
   r.unmount();
 });
 
-test("progress", async () => {
+test("progress without lessons shows Ctrl the cat", async () => {
   const r = renderAt("/progress");
-  isNotNull(await r.findByText("Keys learned"));
-  isNotNull(r.getByText("Key heatmap · slow keys in red"));
+  isNotNull(await r.findByText("No lessons yet"));
+  isNotNull(r.getByRole("img", { name: "Ctrl the cat" }));
+  r.unmount();
+});
+
+test("unknown pages show Ctrl the cat", async () => {
+  const r = renderAt("/nope");
+  isNotNull(await r.findByText("Not found"));
+  isNotNull(r.getByRole("img", { name: "Ctrl the cat" }));
+  isNotNull(r.getByRole("link", { name: "Back to practice" }));
+  r.unmount();
+});
+
+test("the top bar shows the Ctrl A mark", async () => {
+  const r = renderAt("/about");
+  const home = await r.findByRole("link", { name: "kibodo" });
+  isNotNull(home.querySelector("svg"));
   r.unmount();
 });
 

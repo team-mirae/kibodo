@@ -1,6 +1,7 @@
+import { CtrlCat } from "@keybr/kibodo-ui";
 import { SettingsLoader } from "@keybr/settings-loader";
 import { type ReactNode } from "react";
-import { Route, Routes } from "react-router";
+import { Link, Route, Routes } from "react-router";
 import { AboutPage } from "../about/AboutPage.tsx";
 import { AccountProvider } from "../account/AccountProvider.tsx";
 import { SignInPage } from "../account/SignInPage.tsx";
@@ -8,6 +9,7 @@ import { PracticePage } from "../practice/PracticePage.tsx";
 import { ProgressPage } from "../progress/ProgressPage.tsx";
 import { KibodoSettings } from "../settings/KibodoSettings.tsx";
 import { SettingsPage } from "../settings/SettingsPage.tsx";
+import * as styles from "./Layout.module.less";
 import { Layout } from "./Layout.tsx";
 
 /**
@@ -37,8 +39,15 @@ export function KibodoApp(): ReactNode {
 
 function NotFound(): ReactNode {
   return (
-    <div style={{ padding: "3rem" }}>
-      <h1>Not found</h1>
+    <div className={styles.notFound}>
+      <CtrlCat width={200} />
+      <h1 className={styles.notFoundTitle}>Not found</h1>
+      <p className={styles.notFoundText}>
+        Ctrl looked everywhere. This page is not on the keyboard.
+      </p>
+      <Link to="/" className={styles.notFoundLink}>
+        Back to practice
+      </Link>
     </div>
   );
 }

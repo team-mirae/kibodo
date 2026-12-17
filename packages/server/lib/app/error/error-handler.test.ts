@@ -8,7 +8,7 @@ import { Manifest } from "@keybr/assets";
 import { Level, Logger, type Message, type Transport } from "@keybr/logger";
 import { deepEqual, equal, includes } from "rich-assert";
 import { createTestServer } from "../test/request.ts";
-import { ErrorHandler } from "./index.ts";
+import { ErrorHandler, NotFoundPage } from "./index.ts";
 
 test("throw http error", async () => {
   // Arrange.
@@ -155,6 +155,23 @@ test("handle invalid client request", async () => {
   deepEqual(messages, ["ERROR: Server error - Internal bug"]);
 });
 
+test("an unknown page loads the app with status 404", async () => {
+  const { app } = init();
+  app.use(NotFoundPage);
+
+  const { status, headers, body } = await request
+    .use(start(createTestServer(app.callback())))
+    .GET("/nope")
+    .header("Accept", "text/html")
+    .send();
+
+  equal(status, 404);
+  equal(headers.get("Content-Type"), "text/html; charset=UTF-8");
+  const html = await body.text();
+  includes(html, "<title>Not found · kibodo</title>");
+  includes(html, "__PAGE_DATA__");
+});
+
 function init() {
   const messages: string[] = [];
 
@@ -171,6 +188,7 @@ function init() {
 
   const container = new Container();
   container.bind(Manifest).toValue(Manifest.fake);
+  container.bind("canonicalUrl").toValue("https://kibodo.test/");
   const app = new Application(container);
   app.use(ErrorHandler);
   return { app, messages };

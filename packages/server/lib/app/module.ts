@@ -13,7 +13,7 @@ import { ManifestModule } from "./assets.ts";
 import { loadUser } from "./auth/index.ts";
 import { BackendModule } from "./backend/index.ts";
 import { cacheControl } from "./cachecontrol.ts";
-import { ErrorHandler } from "./error/index.ts";
+import { ErrorHandler, NotFoundPage } from "./error/index.ts";
 import { mainRoutes } from "./routes.ts";
 
 export const kMain = Symbol();
@@ -35,6 +35,7 @@ export class ApplicationModule implements Module {
       .use(compress())
       .use(staticFiles(publicDir, { cacheControl }))
       .use(loadUser())
-      .use(mainRoutes());
+      .use(mainRoutes())
+      .use(NotFoundPage);
   }
 }

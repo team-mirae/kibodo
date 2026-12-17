@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .bg { fill: #f6f5f2 } .ctrl { fill: #9f0000 } .a { fill: none; stroke: #15171a }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #121314 } .ctrl { fill: #d0322c } .a { stroke: #e9e7e2 }
+    }
+  </style>
+  <rect class="bg" width="32" height="32"/>
+  <rect class="ctrl" x="3" y="7" width="15" height="18"/>
+  <rect class="a" x="21" y="8" width="8" height="16" stroke-width="2"/>
+</svg>

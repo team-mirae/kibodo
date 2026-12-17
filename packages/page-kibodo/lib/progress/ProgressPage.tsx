@@ -1,5 +1,5 @@
 import { useKeyboard } from "@keybr/keyboard";
-import { Card, Label } from "@keybr/kibodo-ui";
+import { Card, CtrlCat, Label } from "@keybr/kibodo-ui";
 import { type Lesson, lessonProps, Vocabulary } from "@keybr/lesson";
 import { LessonLoader } from "@keybr/lesson-loader";
 import { makeKeyStatsMap, uiProps, useResults } from "@keybr/result";
@@ -81,6 +81,21 @@ function ProgressView({ lesson }: { readonly lesson: Lesson }): ReactNode {
   const maxSpeed = Math.max(1, ...recentSpeeds);
   const totalTime = results.reduce((sum, { time }) => sum + time, 0);
   const slow = slowKeys(stats.rows, target);
+
+  if (results.length === 0) {
+    return (
+      <div className={styles.root}>
+        <div className={styles.empty}>
+          <CtrlCat width={200} />
+          <h1 className={styles.title}>No lessons yet</h1>
+          <p className={styles.subtitle}>
+            Ctrl is waiting. Type a lesson on the Practice page and your
+            progress shows up here.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.root}>
