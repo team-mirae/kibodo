@@ -6,7 +6,9 @@ import {
   Label,
   Segmented,
   SettingRow,
+  themes,
   Toggle,
+  toTheme,
 } from "@keybr/kibodo-ui";
 import { lessonProps } from "@keybr/lesson";
 import { SpeedUnit, uiProps, useResults } from "@keybr/result";
@@ -211,11 +213,34 @@ function AppearanceSection(): ReactNode {
   return (
     <section id="appearance" className={styles.section}>
       <h2 className={styles.subtitle}>Appearance</h2>
+      <ThemeRow />
       <SettingRow
         title="Text size"
         description="Text size scales with the browser window. Use the browser zoom to change it."
       />
     </section>
+  );
+}
+
+function ThemeRow(): ReactNode {
+  const { settings, updateSettings } = useSettings();
+  return (
+    <SettingRow
+      title="Theme"
+      description="System follows the light or dark setting of your device."
+    >
+      <Segmented
+        label="Theme"
+        value={toTheme(settings.get(kibodoProps.theme))}
+        onChange={(theme) => {
+          updateSettings(settings.set(kibodoProps.theme, theme));
+        }}
+        options={themes.map((value) => ({
+          value,
+          label: value[0].toUpperCase() + value.substring(1),
+        }))}
+      />
+    </SettingRow>
   );
 }
 

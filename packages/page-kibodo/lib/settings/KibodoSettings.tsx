@@ -1,7 +1,8 @@
 import { KeyboardProvider } from "@keybr/keyboard";
+import { applyTheme, toTheme } from "@keybr/kibodo-ui";
 import { SettingsContext, useSettings } from "@keybr/settings";
-import { type ReactNode, useMemo } from "react";
-import { normalizeSettings } from "./props.ts";
+import { type ReactNode, useEffect, useMemo } from "react";
+import { kibodoProps, normalizeSettings } from "./props.ts";
 
 /**
  * Provides the settings pinned to what kibodo supports, and the keyboard
@@ -13,6 +14,10 @@ export function KibodoSettings({
   readonly children?: ReactNode;
 }): ReactNode {
   const { settings, updateSettings } = useSettings();
+  const theme = toTheme(settings.get(kibodoProps.theme));
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
   const value = useMemo(
     () => ({ settings: normalizeSettings(settings), updateSettings }),
     [settings, updateSettings],

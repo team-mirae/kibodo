@@ -2,6 +2,7 @@
 // 1rem = 16px on a 1440px wide window, see global.less.
 
 :root {
+  // Light, the default.
   --paper: #f6f5f2;
   --ink: #15171a;
   --accent: #9f0000;
@@ -12,8 +13,66 @@
   --deck: #e6e5e1;
   --modifier: #efeeea;
   --kana: #8a8c8f;
-  --white: #fff;
+  /** Cards, keys, inputs and other raised surfaces. */
+  --surface: #fff;
+  /** Text and marks drawn on an ink fill. */
+  --on-ink: #fff;
+  /** Text drawn on an accent fill. */
+  --on-accent: #fff;
+  --on-accent-soft: #f3cccc;
+  /** Monochrome finger zones: neighbors alternate light and dark. */
+  --zone-pinky: #d4d3cd;
+  --zone-ring: #f6f5f2;
+  --zone-middle: #c9c8c2;
+  --zone-left-index: #fff;
+  --zone-right-index: #e6e5e1;
+  --zone-thumb: #f6f5f2;
   --font-ui: "Space Grotesk", "Noto Sans JP", sans-serif;
   --font-mono: "Space Mono", monospace;
   --font-kana: "Noto Sans JP", sans-serif;
+  // Names the inherited keybr components still use.
+  --text-color: var(--ink);
+  --background-color: var(--paper);
+  --separator-border: var(--hairline);
+  --default-font-family: var(--font-ui);
+  --value-font-family: var(--font-mono);
+
+  color-scheme: light;
+}
+
+.dark() {
+  --paper: #121314;
+  --ink: #e9e7e2;
+  --accent: #d0322c;
+  --grey-1: #9b9da1;
+  --grey-2: #6c6f74;
+  --line: #3b3d41;
+  --hairline: #2a2c2f;
+  --deck: #1b1d1f;
+  --modifier: #232528;
+  --kana: #7f8287;
+  --surface: #1a1c1e;
+  --on-ink: #121314;
+  --on-accent: #fff;
+  --on-accent-soft: #f3cccc;
+  --zone-pinky: #2b2d31;
+  --zone-ring: #1a1c1e;
+  --zone-middle: #34373b;
+  --zone-left-index: #121314;
+  --zone-right-index: #24272a;
+  --zone-thumb: #1a1c1e;
+
+  color-scheme: dark;
+}
+
+// The theme setting writes data-theme="light" or "dark" on <html>; without
+// one, the system preference decides.
+:root[data-theme="dark"] {
+  .dark();
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    .dark();
+  }
 }

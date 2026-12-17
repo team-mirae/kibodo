@@ -5,9 +5,10 @@ import {
   Language,
   Layout,
 } from "@keybr/keyboard";
+import { themeSettingsKey } from "@keybr/kibodo-ui";
 import { lessonProps, LessonType, type Vocabulary } from "@keybr/lesson";
 import { SpeedUnit, uiProps } from "@keybr/result";
-import { booleanProp, type Settings } from "@keybr/settings";
+import { booleanProp, type Settings, stringProp } from "@keybr/settings";
 
 /** Settings that only the kibodo interface uses. */
 export const kibodoProps = {
@@ -15,6 +16,8 @@ export const kibodoProps = {
   kana: booleanProp("kibodo.kana", true),
   /** Shade each key by the finger that should press it. */
   fingerZones: booleanProp("kibodo.fingerZones", false),
+  /** The color theme: "system", "light" or "dark". */
+  theme: stringProp(themeSettingsKey, "system", { maxLength: 16 }),
 } as const;
 
 /** The only keyboards kibodo draws, in the order they are listed. */

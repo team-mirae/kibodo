@@ -187,10 +187,10 @@ export function frameSize(keyboard: Keyboard): {
  * the shades alternate light and dark and the two index fingers differ.
  */
 export const fingerShades: Readonly<Record<string, string>> = {
-  pinky: "#d4d3cd",
-  ring: "#f6f5f2",
-  middle: "#c9c8c2",
-  leftIndex: "#ffffff",
-  rightIndex: "#e6e5e1",
-  thumb: "#f6f5f2",
+  pinky: "var(--zone-pinky)",
+  ring: "var(--zone-ring)",
+  middle: "var(--zone-middle)",
+  leftIndex: "var(--zone-left-index)",
+  rightIndex: "var(--zone-right-index)",
+  thumb: "var(--zone-thumb)",
 };

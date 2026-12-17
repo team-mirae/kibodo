@@ -1,5 +1,6 @@
 import { type IncomingHeaders } from "@fastr/headers";
 import { FavIconAssets, ScriptAssets, StylesheetAssets } from "@keybr/assets";
+import { themeBootScript } from "@keybr/kibodo-ui";
 import {
   LoadingProgress,
   PageDataScript,
@@ -22,6 +23,8 @@ export function Shell({
     <html lang="en" dir="ltr">
       <head>
         <meta charSet="UTF-8" />
+        <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <title>{page.title}</title>
         <Fonts />
         <StylesheetAssets entrypoint="browser" />

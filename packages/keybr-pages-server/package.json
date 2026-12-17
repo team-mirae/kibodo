@@ -7,6 +7,7 @@
   "types": ".types/index.d.ts",
   "dependencies": {
     "@keybr/assets": "*",
+    "@keybr/kibodo-ui": "*",
     "@keybr/pages-shared": "*"
   },
   "devDependencies": {},
