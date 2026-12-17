@@ -145,12 +145,64 @@ export function labelOf(shape: KeyShape): string {
   return "";
 }
 
+/**
+ * The kana printed on a JIS keyboard, by key. Fixed rather than taken from
+ * the layout's characters, which leave out ー on ¥, put ○ where ゜ is
+ * printed, and keep ろ in another slot.
+ */
+export const jisKana: Readonly<Record<string, string>> = {
+  Digit1: "ぬ",
+  Digit2: "ふ",
+  Digit3: "あ",
+  Digit4: "う",
+  Digit5: "え",
+  Digit6: "お",
+  Digit7: "や",
+  Digit8: "ゆ",
+  Digit9: "よ",
+  Digit0: "わ",
+  Minus: "ほ",
+  Equal: "へ",
+  IntlYen: "ー",
+  KeyQ: "た",
+  KeyW: "て",
+  KeyE: "い",
+  KeyR: "す",
+  KeyT: "か",
+  KeyY: "ん",
+  KeyU: "な",
+  KeyI: "に",
+  KeyO: "ら",
+  KeyP: "せ",
+  BracketLeft: "゛",
+  BracketRight: "゜",
+  KeyA: "ち",
+  KeyS: "と",
+  KeyD: "し",
+  KeyF: "は",
+  KeyG: "き",
+  KeyH: "く",
+  KeyJ: "ま",
+  KeyK: "の",
+  KeyL: "り",
+  Semicolon: "れ",
+  Quote: "け",
+  Backslash: "む",
+  KeyZ: "つ",
+  KeyX: "さ",
+  KeyC: "そ",
+  KeyV: "ひ",
+  KeyB: "こ",
+  KeyN: "み",
+  KeyM: "も",
+  Comma: "ね",
+  Period: "る",
+  Slash: "め",
+  IntlRo: "ろ",
+};
+
 export function kanaOf(shape: KeyShape): string | null {
-  const { c } = shape;
-  if (KeyCharacters.isCodePoint(c) && c >= 0x3040 && c <= 0x30ff) {
-    return String.fromCodePoint(c);
-  }
-  return null;
+  return jisKana[shape.id] ?? null;
 }
 
 /** The SVG outline of a key, in frame coordinates. */

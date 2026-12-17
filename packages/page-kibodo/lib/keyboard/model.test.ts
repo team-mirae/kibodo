@@ -109,3 +109,17 @@ test("narrow keys use short labels", () => {
     }
   }
 });
+
+test("every JIS kana is drawn, including ー, ゜ and ろ", () => {
+  for (const keyboard of [hhkb, rc1]) {
+    const byId = new Map(
+      keyStates(keyboard, {}).map((state) => [state.shape.id, state]),
+    );
+    equal(byId.get("IntlYen")!.kana, "ー");
+    equal(byId.get("BracketLeft")!.kana, "゛");
+    equal(byId.get("BracketRight")!.kana, "゜");
+    equal(byId.get("IntlRo")!.kana, "ろ");
+    const drawn = [...byId.values()].filter((state) => state.kana != null);
+    equal(drawn.length, 48);
+  }
+});
