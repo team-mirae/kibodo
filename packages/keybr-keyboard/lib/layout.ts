@@ -181,6 +181,8 @@ export class Layout implements XEnumItem {
     /* geometries= */ new Enum(
       Geometry.JAPANESE_106,
       Geometry.JAPANESE_106_FULL,
+      Geometry.HHKB_JP,
+      Geometry.REALFORCE_RC1_JIS,
     ),
   );
   static readonly DE_DE = new Layout(

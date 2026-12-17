@@ -3,6 +3,7 @@ import { ANSI_101 } from "./geometry/ansi_101.ts";
 import { ANSI_101_FULL } from "./geometry/ansi_101_full.ts";
 import { BRAZILIAN_104 } from "./geometry/brazilian_104.ts";
 import { BRAZILIAN_104_FULL } from "./geometry/brazilian_104_full.ts";
+import { HHKB_JP } from "./geometry/hhkb_jp.ts";
 import { ISO_102 } from "./geometry/iso_102.ts";
 import { ISO_102_FULL } from "./geometry/iso_102_full.ts";
 import { JAPANESE_106 } from "./geometry/japanese_106.ts";
@@ -10,6 +11,7 @@ import { JAPANESE_106_FULL } from "./geometry/japanese_106_full.ts";
 import { KOREAN_103 } from "./geometry/korean_103.ts";
 import { KOREAN_103_FULL } from "./geometry/korean_103_full.ts";
 import { MATRIX } from "./geometry/matrix.ts";
+import { REALFORCE_RC1_JIS } from "./geometry/realforce_rc1_jis.ts";
 import { Keyboard } from "./keyboard.ts";
 import { Layout } from "./layout.ts";
 import { LAYOUT_AR_SA } from "./layout/ar_sa.ts";
@@ -231,6 +233,8 @@ const geometries = new Map<Geometry, GeometryDict>([
   [Geometry.ISO_102_FULL, ISO_102_FULL],
   [Geometry.JAPANESE_106, JAPANESE_106],
   [Geometry.JAPANESE_106_FULL, JAPANESE_106_FULL],
+  [Geometry.HHKB_JP, HHKB_JP],
+  [Geometry.REALFORCE_RC1_JIS, REALFORCE_RC1_JIS],
   [Geometry.KOREAN_103, KOREAN_103],
   [Geometry.KOREAN_103_FULL, KOREAN_103_FULL],
   [Geometry.MATRIX, MATRIX],

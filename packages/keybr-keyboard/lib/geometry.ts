@@ -102,6 +102,18 @@ export class Geometry implements EnumItem {
     "staggered",
     ZoneMod.ALL,
   );
+  static readonly HHKB_JP = new Geometry(
+    "hhkbjp", //
+    "HHKB JP",
+    "staggered",
+    ZoneMod.ALL,
+  );
+  static readonly REALFORCE_RC1_JIS = new Geometry(
+    "rc1jis", //
+    "REALFORCE RC1 JIS",
+    "staggered",
+    ZoneMod.ALL,
+  );
   static readonly MATRIX = new Geometry(
     "matrix", //
     "Matrix/Ergonomic",
@@ -120,6 +132,8 @@ export class Geometry implements EnumItem {
     Geometry.BRAZILIAN_104_FULL,
     Geometry.JAPANESE_106,
     Geometry.JAPANESE_106_FULL,
+    Geometry.HHKB_JP,
+    Geometry.REALFORCE_RC1_JIS,
     Geometry.MATRIX,
   );
 
