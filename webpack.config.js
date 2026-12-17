@@ -117,6 +117,11 @@ export default [
     context: import.meta.dirname,
     entry: {
       index: "./packages/server/lib/main.ts",
+      // The same server as one Vercel function, see scripts/vercel-build.mjs.
+      vercel: {
+        import: "./packages/server/lib/vercel.ts",
+        library: { type: "commonjs2", export: "default" },
+      },
     },
     output: {
       path: join(import.meta.dirname, "root", "lib"),
