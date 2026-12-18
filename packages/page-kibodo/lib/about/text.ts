@@ -4,7 +4,7 @@
 export const about = {
   title: "Touch typing for HHKB JIS purists.",
   intro:
-    "kibodo builds each lesson from your slowest keys, drawn on the keyboard you actually own: the HHKB Professional JP, the REALFORCE RC1 JIS, and their equivalents.",
+    "kibodo builds each lesson from your slowest keys, drawn on the keyboard you actually own: the HHKB Professional JP, the REALFORCE RC1 JIS, the MacBook JIS, and their equivalents.",
   tagline: "No ads. No premium. No multiplayer. English lessons only.",
   license:
     "kibodo is free software under the GNU Affero General Public License v3.0. It is a modified version of keybr.com by Aliaksandr Radzivanovich.",
@@ -32,6 +32,8 @@ export const about = {
     "Kana are printed on the keys alongside the Latin labels.",
     "HHKB Professional JP bottom row: Fn, 半/全, ⌥, ⌘, 英数, Space, かな, カタカナ, ⌥, Fn, then the arrow keys.",
     "REALFORCE RC1 JIS bottom row: the same, without the right Fn; Caps Lock sits right of the left Fn.",
+    "Added the MacBook JIS (2026) keyboard (79 keys and Touch ID).",
+    "MacBook JIS bottom row: Caps Lock, ⌥, ⌘, 英数, Space, かな, ⌘, Fn, then half-height arrow keys.",
     "All other keyboards and layouts are removed.",
     "The HHKB Professional JP is the default keyboard.",
     "Characters per minute is the default speed unit.",

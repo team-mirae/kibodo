@@ -183,6 +183,7 @@ export class Layout implements XEnumItem {
       Geometry.JAPANESE_106_FULL,
       Geometry.HHKB_JP,
       Geometry.REALFORCE_RC1_JIS,
+      Geometry.MACBOOK_JIS,
     ),
   );
   static readonly DE_DE = new Layout(

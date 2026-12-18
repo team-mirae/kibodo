@@ -33,6 +33,7 @@ const sections = [
 const geometryDetails: ReadonlyMap<Geometry, string> = new Map([
   [geometries[0], "69 keys · Fn on both sides · arrows on the right"],
   [geometries[1], "82 keys · F-row · Caps Lock right of Fn"],
+  [geometries[2], "79 keys · Touch ID · Caps Lock bottom left"],
 ]);
 
 export function SettingsPage(): ReactNode {

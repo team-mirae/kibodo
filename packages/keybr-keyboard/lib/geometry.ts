@@ -114,6 +114,12 @@ export class Geometry implements EnumItem {
     "staggered",
     ZoneMod.ALL,
   );
+  static readonly MACBOOK_JIS = new Geometry(
+    "mbjis", //
+    "MacBook JIS",
+    "staggered",
+    ZoneMod.ALL,
+  );
   static readonly MATRIX = new Geometry(
     "matrix", //
     "Matrix/Ergonomic",
@@ -134,6 +140,7 @@ export class Geometry implements EnumItem {
     Geometry.JAPANESE_106_FULL,
     Geometry.HHKB_JP,
     Geometry.REALFORCE_RC1_JIS,
+    Geometry.MACBOOK_JIS,
     Geometry.MATRIX,
   );
 

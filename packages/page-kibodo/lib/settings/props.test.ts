@@ -44,3 +44,11 @@ test("keep supported values", () => {
   equal(options.geometry, Geometry.REALFORCE_RC1_JIS);
   equal(options.layout, Layout.EN_JP);
 });
+
+test("keep the MacBook JIS geometry", () => {
+  const options = keyboardOptions(
+    new Settings().set(keyboardProps.geometry, Geometry.MACBOOK_JIS),
+  );
+  equal(options.geometry, Geometry.MACBOOK_JIS);
+  equal(options.layout, Layout.EN_JP);
+});

@@ -10,6 +10,7 @@ import { JAPANESE_106 } from "./geometry/japanese_106.ts";
 import { JAPANESE_106_FULL } from "./geometry/japanese_106_full.ts";
 import { KOREAN_103 } from "./geometry/korean_103.ts";
 import { KOREAN_103_FULL } from "./geometry/korean_103_full.ts";
+import { MACBOOK_JIS } from "./geometry/macbook_jis.ts";
 import { MATRIX } from "./geometry/matrix.ts";
 import { REALFORCE_RC1_JIS } from "./geometry/realforce_rc1_jis.ts";
 import { Keyboard } from "./keyboard.ts";
@@ -235,6 +236,7 @@ const geometries = new Map<Geometry, GeometryDict>([
   [Geometry.JAPANESE_106_FULL, JAPANESE_106_FULL],
   [Geometry.HHKB_JP, HHKB_JP],
   [Geometry.REALFORCE_RC1_JIS, REALFORCE_RC1_JIS],
+  [Geometry.MACBOOK_JIS, MACBOOK_JIS],
   [Geometry.KOREAN_103, KOREAN_103],
   [Geometry.KOREAN_103_FULL, KOREAN_103_FULL],
   [Geometry.MATRIX, MATRIX],

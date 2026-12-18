@@ -24,6 +24,7 @@ export const kibodoProps = {
 export const geometries: readonly Geometry[] = [
   Geometry.HHKB_JP,
   Geometry.REALFORCE_RC1_JIS,
+  Geometry.MACBOOK_JIS,
 ];
 
 /** The only speed units kibodo offers. */
@@ -31,7 +32,7 @@ export const speedUnits: readonly SpeedUnit[] = [SpeedUnit.CPM, SpeedUnit.WPM];
 
 /**
  * Pins the settings to what kibodo supports: English lessons on the JIS
- * layout, one of the two keyboard models, guided lessons, CPM or WPM.
+ * layout, one of the three keyboard models, guided lessons, CPM or WPM.
  */
 export function normalizeSettings(settings: Settings): Settings {
   let geometry = settings.get(keyboardProps.geometry);
@@ -59,11 +60,23 @@ export function vocabularyOf(settings: Settings): Vocabulary {
 }
 
 export function geometryName(geometry: Geometry): string {
-  return geometry === Geometry.REALFORCE_RC1_JIS
-    ? "REALFORCE RC1 JIS"
-    : "HHKB Professional JP";
+  switch (geometry) {
+    case Geometry.REALFORCE_RC1_JIS:
+      return "REALFORCE RC1 JIS";
+    case Geometry.MACBOOK_JIS:
+      return "MacBook JIS (2026)";
+    default:
+      return "HHKB Professional JP";
+  }
 }
 
 export function geometryShortName(geometry: Geometry): string {
-  return geometry === Geometry.REALFORCE_RC1_JIS ? "RC1 JIS" : "HHKB JP";
+  switch (geometry) {
+    case Geometry.REALFORCE_RC1_JIS:
+      return "RC1 JIS";
+    case Geometry.MACBOOK_JIS:
+      return "MacBook JIS";
+    default:
+      return "HHKB JP";
+  }
 }
