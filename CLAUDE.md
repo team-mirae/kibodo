@@ -13,14 +13,16 @@ don't rename them.
 
 ## Git and GitHub
 
-- `origin` is `https://github.com/team-mirae/kibodo.git`; `upstream` is `aradzie/keybr.com`.
+- `origin` (`https://github.com/team-mirae/kibodo.git`) is the only remote. There is no
+  `upstream` remote: the repo is a GitHub fork of `aradzie/keybr.com` (credited in the README and
+  LICENSE), but nothing is pulled from or contributed back to it. Don't add one.
 - Commit directly to `master` and push to `origin master`. No feature branches or pull requests
   unless asked.
-- Never push to `upstream`, and never open issues or PRs there.
+- Never push to, open issues on, or open PRs against `aradzie/keybr.com`.
 - Never set a `gh` default repository (`gh repo set-default`); pass `--repo team-mirae/kibodo`
-  explicitly on every `gh` command. The repo is a GitHub fork of `aradzie/keybr.com`, so
-  `gh repo clone` sets `remote.upstream.gh-resolved = base` (parent as default). `npm install`
-  removes it via `scripts/no-gh-default.js`; clone with `--no-upstream` to avoid it.
+  explicitly on every `gh` command. `gh repo clone` of a fork adds an `upstream` remote marked
+  `gh-resolved = base` (parent as default); `npm install` removes both via
+  `scripts/no-gh-default.js`. Clone with `--no-upstream` to avoid it entirely.
 
 ## Common commands
 

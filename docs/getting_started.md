@@ -19,8 +19,8 @@ cp .env.example .env
 ```
 
 If you use the GitHub CLI instead of `git clone`: the repository is a GitHub fork of `aradzie/keybr.com`, and a plain `gh repo clone` makes
-that parent the default repository for every `gh` command (`remote.upstream.gh-resolved = base`).
-`npm install` removes that setting (`scripts/no-gh-default.js`), but cloning with
+that parent the default repository for every `gh` command (an `upstream` remote with
+`gh-resolved = base`). `npm install` removes that remote (`scripts/no-gh-default.js`), but cloning with
 `gh repo clone team-mirae/kibodo --no-upstream` avoids it entirely.
 
 Generate the shared key once and put it into `.env` as `KIBODO_SHARED_KEY`:

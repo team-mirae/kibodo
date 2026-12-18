@@ -48,5 +48,6 @@ export const about = {
     "Removed ads and premium.",
     "Removed the old interface and its routes.",
     "Source code moved to github.com/team-mirae/kibodo.",
+    "Removed the upstream git remote to keybr.com: gh repo clone made it the GitHub CLI's default repository, as gh repo set-default does, so gh commands went to keybr.com.",
   ],
 } as const;
