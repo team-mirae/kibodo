@@ -18,7 +18,9 @@ don't rename them.
   unless asked.
 - Never push to `upstream`, and never open issues or PRs there.
 - Never set a `gh` default repository (`gh repo set-default`); pass `--repo team-mirae/kibodo`
-  explicitly on every `gh` command.
+  explicitly on every `gh` command. The repo is a GitHub fork of `aradzie/keybr.com`, so
+  `gh repo clone` sets `remote.upstream.gh-resolved = base` (parent as default). `npm install`
+  removes it via `scripts/no-gh-default.js`; clone with `--no-upstream` to avoid it.
 
 ## Common commands
 

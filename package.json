@@ -15,7 +15,7 @@
     "scripts"
   ],
   "scripts": {
-    "postinstall": "husky && patch-package",
+    "postinstall": "husky && patch-package && node scripts/no-gh-default.js",
     "config-lint": "node scripts/config-lint.js",
     "translate": "node scripts/translate.js",
     "clean": "lage clean --no-cache",
