@@ -3,6 +3,7 @@ import {
   altShortcut,
   classNames,
   isApple,
+  isAppleTouch,
   Kbd,
   Label,
   Segmented,
@@ -76,7 +77,12 @@ export function PracticeView({
   );
   const showHints = useVocabularyShortcuts(switchVocabulary);
   useEffect(() => {
-    focusRef.current?.focus();
+    // On iPadOS, a focus that does not come from a tap does not start text
+    // input, so the first key typed on a hardware keyboard is lost. Wait for
+    // the tap there instead, as keybr.com does everywhere.
+    if (!isAppleTouch()) {
+      focusRef.current?.focus();
+    }
   }, [state]);
   useEffect(() => {
     const apple = isApple();
@@ -169,7 +175,11 @@ export function PracticeView({
         <div className={styles.textBox}>
           <TextView lines={lines} focused={focused} />
           {!focused && (
-            <div className={styles.overlay}>Click here to keep typing</div>
+            <div className={styles.overlay}>
+              {isAppleTouch()
+                ? "Tap here to start typing"
+                : "Click here to keep typing"}
+            </div>
           )}
           {excerpt != null && (
             <div className={styles.caption}>
