@@ -1,4 +1,4 @@
-# The kibodo backend, for a small ARM64 host such as an AWS t4g.small.
+# The kibodo backend, for a small ARM64 host such as an AWS t4g.micro.
 #
 # Build from the repository root:
 #   docker build --platform linux/arm64 -f packages/kibodo-backend/Dockerfile -t kibodo-backend .

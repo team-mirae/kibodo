@@ -87,9 +87,9 @@ session token they know.
    still accepts responses sealed with the old one.
 4. Once both sides run the new key, clear `KIBODO_SHARED_KEY_PREVIOUS` on both and restart.
 
-## Running on an AWS t4g.small
+## Running on an AWS t4g.micro
 
-A t4g.small (2 vCPU Graviton, 2 GiB RAM, arm64) has plenty of room. The backend is a single Node
+A t4g.micro (2 vCPU Graviton, 1 GiB RAM, arm64) has plenty of room. The backend is a single Node
 process with no native modules (sqlite is built into Node, `node:sqlite`) and only one
 third-party runtime dependency, `@simplewebauthn/server`.
 
@@ -103,8 +103,8 @@ Memory, measured on arm64 with `--max-old-space-size=256`:
 The JS heap stays around 20 MiB. The peak comes from body buffers in flight, so it grows with
 concurrency, not with the number of users or the database size. The sqlite page cache is capped at
 8 MiB (`PRAGMA cache_size`). Each request body is capped at about 2 MiB, and responses are
-streamed. The systemd unit sets `MemoryHigh=384M`/`MemoryMax=512M`, which leaves most of the
-instance for the page cache and the OS.
+streamed. The systemd unit sets `MemoryHigh=384M`/`MemoryMax=512M`, which leaves about
+half of the instance for the page cache and the OS.
 
 Suggested instance setup:
 

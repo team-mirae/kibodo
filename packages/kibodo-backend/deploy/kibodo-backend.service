@@ -30,7 +30,7 @@ KillSignal=SIGTERM
 StateDirectory=kibodo
 StateDirectoryMode=0700
 
-# Keep the backend well inside a 2 GiB t4g.small.
+# Keep the backend well inside a 1 GiB t4g.micro.
 MemoryHigh=384M
 MemoryMax=512M
 TasksMax=64

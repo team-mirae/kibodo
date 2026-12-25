@@ -59,7 +59,7 @@ Yes, as long as they meet all of the following criteria:
   `/progress`, `/settings`, `/sign-in`, `/about`) and forwards the account and sync API. It stores
   nothing.
 - **Backend** (`packages/kibodo-backend`): the only process with a database (`node:sqlite`). It owns
-  accounts, passkeys, sessions, settings and typing results. It is sized for an AWS t4g.small.
+  accounts, passkeys, sessions, settings and typing results. It is sized for an AWS t4g.micro.
 - **Link** (`packages/kibodo-link`): every request and response between the two is sealed with
   AES-256-GCM under a shared key, with replay and clock-skew protection.
 
