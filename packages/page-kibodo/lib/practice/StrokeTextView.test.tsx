@@ -56,3 +56,35 @@ test("furigana fill in above the kanji, phrases stay together", () => {
   isTrue(ruby()[1].className.includes("pending"));
   r.unmount();
 });
+
+test("the typed word hangs below the current phrase", () => {
+  const textInput = new TextInput(text, {
+    stopOnError: true,
+    forgiveErrors: true,
+    spaceSkipsWords: false,
+  });
+  const view = () => (
+    <StrokeTextView
+      text={text}
+      units={textInput.units}
+      lang="ja"
+      focused={true}
+      compose={<b>typed</b>}
+    />
+  );
+  const r = render(view());
+  const parent = () => r.container.querySelector("b")!.parentElement!;
+  const at = (keys: string) => {
+    for (const char of keys) {
+      textInput.appendChar(0, char.codePointAt(0)!, 100);
+    }
+    r.rerender(view());
+    equal(r.container.querySelectorAll("b").length, 1);
+    return parent().querySelector("ruby")!.firstChild!.textContent;
+  };
+  equal(at(""), "本");
+  // Stays until the space is typed.
+  equal(at("ほんか゛"), "本");
+  equal(at(" "), "山");
+  r.unmount();
+});

@@ -17,30 +17,43 @@ type Piece = {
 
 /**
  * The lesson text of Japanese and Korean, where a character takes several
- * keystrokes. Readings are drawn above the kanji and fill in while typing.
+ * keystrokes. Readings are drawn above the kanji and fill in while typing. What
+ * is being typed hangs below the current word, close to where the eyes are.
  */
 export function StrokeTextView({
   text,
   units,
   lang,
   focused,
+  compose = null,
 }: {
   readonly text: StrokeText;
   readonly units: readonly UnitState[];
   readonly lang: string;
   readonly focused: boolean;
+  /** Drawn below the phrase being typed. */
+  readonly compose?: ReactNode;
 }): ReactNode {
+  const list = phrases(text, units);
+  // A space belongs to the phrase before it until it is typed.
+  const current = list.findIndex((pieces) =>
+    pieces.some(({ attrs }) =>
+      attrs.some((v) => !(v & (Attr.Hit | Attr.Miss))),
+    ),
+  );
+  const composeAt = isSpace(list[current]) ? current - 1 : current;
   return (
     <div
       className={classNames(
         styles.text,
         styles.strokes,
+        compose != null && styles.composing,
         !focused && styles.textBlurred,
       )}
       lang={lang}
     >
-      {phrases(text, units).map((pieces, i) =>
-        pieces[0].segment.text === " " ? (
+      {list.map((pieces, i) =>
+        isSpace(pieces) ? (
           <span key={i} className={classOf(pieces[0].attrs)}>
             {" "}
           </span>
@@ -49,11 +62,16 @@ export function StrokeTextView({
             {pieces.map((piece, j) => (
               <Segment key={j} piece={piece} />
             ))}
+            {i === composeAt && compose}
           </span>
         ),
       )}
     </div>
   );
+}
+
+function isSpace(pieces: readonly Piece[] | undefined): boolean {
+  return pieces?.[0].segment.text === " ";
 }
 
 function Segment({ piece }: { readonly piece: Piece }): ReactNode {

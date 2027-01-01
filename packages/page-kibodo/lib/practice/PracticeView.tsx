@@ -216,6 +216,11 @@ export function PracticeView({
               units={state.textInput.units}
               lang={input.language.id}
               focused={focused}
+              compose={
+                hasComposeField(input) ? (
+                  <ComposeField layout={input} textInput={state.textInput} />
+                ) : null
+              }
             />
           ) : (
             <TextView lines={lines} focused={focused} />
@@ -241,9 +246,6 @@ export function PracticeView({
             </div>
           )}
         </div>
-        {hasComposeField(input) && (
-          <ComposeField layout={input} textInput={state.textInput} />
-        )}
         <div className={styles.keyboard}>
           <KeyboardView
             keyboard={keyboard}

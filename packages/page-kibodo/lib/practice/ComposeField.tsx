@@ -30,10 +30,11 @@ export function ComposeField({
   const typed = phrases.at(-1)!;
   const { text, wrong } = textInput;
   return (
-    <div
+    <span
       className={styles.compose}
       lang={layout.language.id}
       data-compose={true}
+      aria-hidden={true}
     >
       {layout === Layout.JA_ROMAJI && isStrokeText(text)
         ? composePhrase(typed, phraseAt(text.segments, phrases.length - 1))
@@ -44,7 +45,7 @@ export function ComposeField({
         </span>
       )}
       <i className={styles.composeCaret} />
-    </div>
+    </span>
   );
 }
 

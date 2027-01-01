@@ -27,7 +27,7 @@ test("shows the word being typed and wrong keys", () => {
     "ㅇ|아|안|안ㄴ|안녀|안녕||ㄴ",
   );
   equal(shown("ㅂ"), "ㄴㅂ");
-  equal(r.container.querySelector("span")!.textContent, "ㅂ");
+  equal(r.container.querySelector("span span")!.textContent, "ㅂ");
   equal(shown("ㅏ"), "나");
   r.unmount();
 });

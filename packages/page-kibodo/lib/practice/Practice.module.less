@@ -128,6 +128,11 @@
   }
 }
 
+// Kanji and kana fill their squares, so a normal space hardly shows.
+.strokes:lang(ja) {
+  word-spacing: 0.3em;
+}
+
 // A word and its particle stay on one line.
 .phrase {
   display: inline-block;
@@ -172,20 +177,31 @@ ruby.cursor {
     no-repeat;
 }
 
-// The word being typed in Korean or romaji, between the text and the keyboard.
+// Korean and romaji: leaves room below each line for the word being typed.
+.composing {
+  line-height: 3.25rem;
+
+  .phrase {
+    position: relative;
+    margin-block-end: 2.25rem;
+  }
+}
+
+// Hangs below the current word, two thirds of its size.
 .compose {
   display: flex;
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 100%;
   align-items: center;
   justify-content: center;
-  min-inline-size: 14rem;
-  block-size: 3rem;
-  // Closer to both neighbors than the gap of the stage.
-  margin-block: -2rem;
-  padding: 0 1rem;
-  border: 1px solid var(--line);
+  min-inline-size: 100%;
+  block-size: 1.75rem;
+  border-block-start: 2px solid var(--accent);
   color: var(--ink);
-  background: var(--surface);
-  font: 400 1.5rem/1 var(--font-kana);
+  font: 400 0.66em/1 var(--font-kana);
+  white-space: nowrap;
+  transform: translateX(-50%);
 }
 
 .composeWrong {
@@ -194,9 +210,9 @@ ruby.cursor {
 
 .composeCaret {
   inline-size: 1px;
-  block-size: 1.5rem;
+  block-size: 1em;
   margin-inline-start: 2px;
-  background: var(--grey-1);
+  background: var(--accent);
 }
 
 .overlay {
