@@ -1,4 +1,8 @@
-import { type StrokeUnit } from "@keybr/textinput";
+import {
+  readingOf,
+  type StrokeSegment,
+  type StrokeUnit,
+} from "@keybr/textinput";
 import { toHiragana } from "./kana.ts";
 
 /** Spellings that common Japanese input methods accept, preferred first. */
@@ -160,4 +164,73 @@ export function romajiUnits(reading: string): StrokeUnit[] {
     i += size;
   }
   return units;
+}
+
+/** Every spelling to the kana it types. */
+const kanaBySpelling = new Map(
+  [...table, ["っ", smallTsu] as const].flatMap(([kana, spellings]) =>
+    spellings.map((spelling) => [spelling, kana] as const),
+  ),
+);
+
+/** Splits romaji into the kana it types and the letters still pending. */
+export function composeRomaji(strokes: string): {
+  readonly kana: string;
+  readonly pending: string;
+} {
+  let kana = "";
+  let i = 0;
+  while (i < strokes.length) {
+    const size = [4, 3, 2, 1].find((n) =>
+      kanaBySpelling.has(strokes.substring(i, i + n)),
+    );
+    if (size != null) {
+      kana += kanaBySpelling.get(strokes.substring(i, i + size));
+      i += size;
+    } else if (/^(nn|n'|xn)/.test(strokes.substring(i))) {
+      kana += "ん";
+      i += 2;
+    } else if (/^n[^aiueoy]/.test(strokes.substring(i))) {
+      kana += "ん";
+      i += 1;
+    } else if (/^([^aiueo])\1/.test(strokes.substring(i))) {
+      kana += "っ";
+      i += 1;
+    } else {
+      break;
+    }
+  }
+  return { kana, pending: strokes.substring(i) };
+}
+
+/**
+ * Shows a phrase the way it forms while typing romaji. Each kanji appears as
+ * soon as its reading is complete: s, せ, せn, 千, 千n, 千な, 千ない.
+ */
+export function composePhrase(
+  strokes: string,
+  segments: readonly StrokeSegment[],
+): string {
+  let { kana, pending } = composeRomaji(strokes);
+  const reading = toHiragana(segments.map(readingOf).join(""));
+  if (pending === "n" && kana + "ん" === reading) {
+    // A single n is enough at the end of a phrase.
+    kana = reading;
+    pending = "";
+  }
+  let text = "";
+  let start = 0;
+  for (const segment of segments) {
+    const { length } = readingOf(segment);
+    const typed = kana.substring(start, start + length);
+    if (typed.length === length) {
+      text += segment.text;
+    } else {
+      // Keeps katakana as it is written.
+      text +=
+        segment.ruby == null ? segment.text.substring(0, typed.length) : typed;
+    }
+    start += length;
+  }
+  return text + pending;
 }

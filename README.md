@@ -32,6 +32,7 @@ No ads. No premium. No multiplayer.
   - Japanese: real words with furigana and a suitable particle, typed with the kana on the keys or in
     romaji.
   - Korean: 2-set, 3-set popular (390), 3-set final (391) or 3-set unshifted.
+  - A field above the keyboard shows each word as it forms, for Korean and romaji.
 - **Raw numbers.** Speed is characters (or actual words) per minute from your recorded keystrokes,
   with no smoothing and no five-characters-per-word conversion. CPM is the default.
 - **Optional accounts.** Without an account your progress stays in the browser. To keep it across

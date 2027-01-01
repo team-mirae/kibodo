@@ -32,6 +32,7 @@ import { useNavigate } from "react-router";
 import { KeyboardView } from "../keyboard/KeyboardView.tsx";
 import { inputsOf, kibodoProps, selectInput } from "../settings/props.ts";
 import { formatNumber, formatSpeed, keySpeedLabel } from "../stats/speed.ts";
+import { ComposeField, hasComposeField } from "./ComposeField.tsx";
 import * as styles from "./Practice.module.less";
 import { useSwitchShortcuts, vocabularies } from "./shortcuts.ts";
 import { type LessonState } from "./state/lesson-state.ts";
@@ -240,6 +241,9 @@ export function PracticeView({
             </div>
           )}
         </div>
+        {hasComposeField(input) && (
+          <ComposeField layout={input} textInput={state.textInput} />
+        )}
         <div className={styles.keyboard}>
           <KeyboardView
             keyboard={keyboard}

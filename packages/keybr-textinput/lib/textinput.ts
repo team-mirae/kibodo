@@ -110,6 +110,11 @@ export class TextInput {
     return this.#output.remaining;
   }
 
+  /** The last wrong character, until the right one is typed. */
+  get wrong(): CodePoint | null {
+    return this.#garbage.at(-1)?.codePoint ?? null;
+  }
+
   /** The state of each unit of a stroke text. */
   get units(): readonly UnitState[] {
     const units: UnitState[] = [];

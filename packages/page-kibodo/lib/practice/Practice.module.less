@@ -172,6 +172,33 @@ ruby.cursor {
     no-repeat;
 }
 
+// The word being typed in Korean or romaji, between the text and the keyboard.
+.compose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 14rem;
+  block-size: 3rem;
+  // Closer to both neighbors than the gap of the stage.
+  margin-block: -2rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--surface);
+  font: 400 1.5rem/1 var(--font-kana);
+}
+
+.composeWrong {
+  color: var(--accent);
+}
+
+.composeCaret {
+  inline-size: 1px;
+  block-size: 1.5rem;
+  margin-inline-start: 2px;
+  background: var(--grey-1);
+}
+
 .overlay {
   display: flex;
   position: absolute;
