@@ -23,12 +23,16 @@
   align-items: flex-end;
   align-self: stretch;
   justify-content: flex-end;
+  // The Japanese and Korean keys take two rows.
+  max-inline-size: 58rem;
 }
 
 .keys {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.25rem;
   align-items: center;
+  justify-content: flex-end;
 }
 
 .corpora {
@@ -110,6 +114,29 @@
   overflow-wrap: anywhere;
 }
 
+.strokes {
+  font-family: var(--font-kana);
+  // Leaves room for the readings above the line.
+  line-height: 4.25rem;
+  letter-spacing: 0;
+  word-break: keep-all;
+
+  rt {
+    font-size: 0.45em;
+    line-height: 1.2;
+    user-select: none;
+  }
+}
+
+// A word and its particle stay on one line.
+.phrase {
+  display: inline-block;
+}
+
+.readingCursor {
+  color: var(--accent);
+}
+
 .textBlurred {
   opacity: 0.5;
   filter: blur(3px);
@@ -137,6 +164,12 @@
   padding: 0 2px;
   color: var(--on-ink);
   background: var(--ink);
+}
+
+// Shorter above a kanji, where the block would run into the reading.
+ruby.cursor {
+  background: linear-gradient(var(--ink), var(--ink)) bottom / 100% 80%
+    no-repeat;
 }
 
 .overlay {

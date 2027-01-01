@@ -20,9 +20,11 @@ export class Font implements EnumItem {
   }
 
   static select(language: Language) {
-    return new Enum(
-      ...Font.ALL.filter((font) => font.scripts.includes(language.script)),
+    const fonts = Font.ALL.filter((font) =>
+      font.scripts.includes(language.script),
     );
+    // There is no bundled font for every script, e.g. none for hangul.
+    return fonts.length > 0 ? new Enum(...fonts) : Font.ALL;
   }
 
   static find(fonts: Enum<Font>, font: Font) {

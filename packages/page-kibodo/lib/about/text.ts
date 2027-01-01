@@ -5,7 +5,7 @@ export const about = {
   title: "Touch typing for HHKB JIS purists.",
   intro:
     "kibodo builds each lesson from your slowest keys, drawn on the keyboard you actually own: the HHKB Professional JP, the REALFORCE RC1 JIS, the MacBook JIS, and their equivalents.",
-  tagline: "No ads. No premium. No multiplayer. English lessons only.",
+  tagline: "No ads. No premium. No multiplayer.",
   license:
     "kibodo is free software under the GNU Affero General Public License v3.0. It is a modified version of keybr.com by Aliaksandr Radzivanovich.",
   source: "github.com/team-mirae/kibodo",
@@ -40,7 +40,9 @@ export const about = {
     "Speed is the raw figure computed from your recorded keystrokes, with no adjustment.",
     'New "Never use right shift" setting, on by default.',
     "Text size scales with the browser window instead of the monitor.",
-    "English is the only lesson and interface language, in US spelling.",
+    "English is the only interface language, in US spelling. Lessons are in English, Korean or Japanese; switch at the right of the top bar.",
+    "New Japanese lessons, typed with the kana on the keys or in romaji: real words with furigana, followed by a particle that suits them. The words are from JMdict by the Electronic Dictionary Research and Development Group, with readings from JmdictFurigana, both under CC BY-SA 4.0.",
+    "New Korean lessons, typed with 2-set, 3-set popular (390), 3-set final (391) or 3-set unshifted. The words are selected from the Shiberu Korean Word Frequency List 2026 by Shiberu (shiberu.app/korean-frequency-list), under CC BY 4.0.",
     "New modern English word list from permissively licensed sources; the original list remains as the classic mode.",
     "New code mode for typing real source code: verbatim excerpts from bada (Rust, JavaScript, Swift and C++), used under its MIT license. Switch between modern, classic, code and literature below the keyboard, or with Option/Alt+1 to 4.",
     "New literature mode for typing passages of public-domain books, starting with a modernized The Wealth of Nations by Adam Smith. Pick the book from the switch that replaces the keys strip.",

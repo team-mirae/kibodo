@@ -29,11 +29,14 @@ export function TopBar({
   active,
   status,
   account,
+  end,
 }: {
   readonly items: readonly NavItem[];
   readonly active: string | null;
   readonly status?: ReactNode;
   readonly account?: ReactNode;
+  /** At the far right. */
+  readonly end?: ReactNode;
 }): ReactNode {
   return (
     <header className={styles.top}>
@@ -56,6 +59,7 @@ export function TopBar({
       <div className={styles.spacer} />
       {status != null && <span className={styles.status}>{status}</span>}
       {account}
+      {end}
     </header>
   );
 }
@@ -153,6 +157,8 @@ export type SegmentOption<T> = {
   readonly label: string;
   /** An optional keyboard shortcut hint shown under the option. */
   readonly hint?: string | null;
+  /** The accessible name, if the label does not say it. */
+  readonly name?: string;
 };
 
 /**
@@ -211,6 +217,8 @@ export function Segmented<T>({
           type="button"
           role="radio"
           aria-checked={i === index}
+          aria-label={option.name}
+          title={option.name}
           className={classNames(
             styles.segment,
             i === index && styles.segmentActive,

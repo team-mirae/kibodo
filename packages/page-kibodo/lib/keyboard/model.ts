@@ -3,9 +3,13 @@ import {
   KeyCharacters,
   type KeyId,
   type KeyShape,
+  Language,
+  Layout,
+  loadKeyboard,
   type ZoneId,
 } from "@keybr/keyboard";
 import { type CodePoint } from "@keybr/unicode";
+import { hangulLabel } from "@kibodo/cjk";
 
 /** Key size and gap in SVG units, the same units as the geometry paths. */
 export const keySize = 40;
@@ -17,8 +21,10 @@ export type KeyState = {
   readonly shape: KeyShape;
   /** The Latin legend in the top-left corner. */
   readonly label: string;
-  /** The JIS kana legend in the bottom-right corner, if any. */
+  /** The kana or hangul legend in the bottom-right corner, if any. */
   readonly kana: string | null;
+  /** The hangul legend typed with Shift, in the top-right corner, if any. */
+  readonly shiftLegend: string | null;
   /** A modifier or other non-character key. */
   readonly modifier: boolean;
   /** A letter key which the lesson has not included yet. */
@@ -90,20 +96,28 @@ export function keyStates(
   const nextKeys = new Set(
     next != null ? keysFor(keyboard, next, noRightShift) : [],
   );
+  const { layout } = keyboard;
+  const latin = latinKeyboard(keyboard);
   const states: KeyState[] = [];
   for (const shape of keyboard.shapes.values()) {
-    const letter = letterOf(shape);
-    const modifier = !KeyCharacters.isCodePoint(shape.a);
+    const letters = lettersOf(shape, layout);
+    const latinShape = latin.getShape(shape.id) ?? shape;
+    const modifier = !KeyCharacters.isCodePoint(latinShape.a);
+    const [kana, shiftLegend] = legendsOf(shape, layout);
     states.push({
       id: shape.id,
       shape,
-      label: labelOf(shape),
-      kana: kanaOf(shape),
+      label: labelOf(latinShape),
+      kana,
+      shiftLegend,
       modifier,
-      dimmed: included != null && letter != null && !included.has(letter),
+      dimmed:
+        included != null &&
+        letters.length > 0 &&
+        !letters.some((letter) => included.has(letter)),
       next:
         nextKeys.has(shape.id) ||
-        (marked != null && letter != null && marked.has(letter)),
+        (marked != null && letters.some((letter) => marked.has(letter))),
       homing: shape.homing,
       finger: shape.finger,
     });
@@ -111,12 +125,57 @@ export function keyStates(
   return states;
 }
 
-function letterOf(shape: KeyShape): CodePoint | null {
-  const { a } = shape;
-  if (KeyCharacters.isCodePoint(a) && a >= 0x0061 && a <= 0x007a) {
-    return a;
+/** The keyboard the Latin legends come from, whatever is being typed. */
+function latinKeyboard(keyboard: Keyboard): Keyboard {
+  if (keyboard.layout.language === Language.EN) {
+    return keyboard;
   }
-  return null;
+  let latin = latinKeyboards.get(keyboard);
+  if (latin == null) {
+    latin = loadKeyboard(Layout.EN_JP, keyboard.geometry);
+    latinKeyboards.set(keyboard, latin);
+  }
+  return latin;
+}
+
+const latinKeyboards = new WeakMap<Keyboard, Keyboard>();
+
+/** The characters of a key which lessons can teach. */
+function lettersOf({ a, b }: KeyShape, layout: Layout): CodePoint[] {
+  const letters = [a, b].filter((v) => KeyCharacters.isCodePoint(v));
+  switch (layout) {
+    case Layout.JA_KANA:
+      return letters.filter(
+        (v) => (v >= 0x3041 && v <= 0x309c) || v === 0x30fc,
+      );
+    case Layout.JA_ROMAJI:
+      return letters.filter((v) => isLatinLetter(v) || v === 0x002d);
+  }
+  return layout.language === Language.KO
+    ? letters.filter((v) => hangulLabel(v) != null)
+    : letters.filter(isLatinLetter);
+}
+
+function isLatinLetter(codePoint: CodePoint): boolean {
+  return codePoint >= 0x0061 && codePoint <= 0x007a;
+}
+
+/** The legends next to the Latin one: unshifted, and shifted if it differs. */
+function legendsOf(
+  shape: KeyShape,
+  layout: Layout,
+): [string | null, string | null] {
+  if (layout === Layout.JA_ROMAJI) {
+    // The only key which types kana without spelling it out.
+    return [shape.id === "Minus" ? "ー" : null, null];
+  }
+  if (layout.language === Language.KO) {
+    const [a, b] = [shape.a, shape.b].map((v) =>
+      KeyCharacters.isCodePoint(v) ? hangulLabel(v) : null,
+    );
+    return [a, shape.b !== shape.a ? b : null];
+  }
+  return [kanaOf(shape), null];
 }
 
 /** Short legends for keys whose full label does not fit a narrow key. */

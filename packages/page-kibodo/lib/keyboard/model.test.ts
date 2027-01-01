@@ -130,3 +130,73 @@ test("every JIS kana is drawn, including ー, ゜ and ろ", () => {
     equal(drawn.length, 48);
   }
 });
+
+const legends = (layout: Layout) =>
+  new Map(
+    keyStates(loadKeyboard(layout, Geometry.HHKB_JP), {}).map((state) => [
+      state.id,
+      state,
+    ]),
+  );
+
+test("Latin legends stay in every language", () => {
+  const english = legends(Layout.EN_JP);
+  for (const layout of [
+    Layout.JA_KANA,
+    Layout.JA_ROMAJI,
+    Layout.KO_2SET,
+    Layout.KO_3SET_390,
+    Layout.KO_3SET_FINAL,
+    Layout.KO_3SET_NOSHIFT,
+  ]) {
+    for (const [id, { label, modifier }] of legends(layout)) {
+      equal(label, english.get(id)!.label);
+      equal(modifier, english.get(id)!.modifier);
+    }
+  }
+});
+
+test("romaji hides the kana, except for ー on the hyphen key", () => {
+  deepEqual(
+    [...legends(Layout.JA_ROMAJI).values()]
+      .filter(({ kana }) => kana != null)
+      .map(({ id, kana }) => [id, kana]),
+    [["Minus", "ー"]],
+  );
+  equal(legends(Layout.JA_KANA).get("Minus")!.kana, "ほ");
+  equal(legends(Layout.JA_KANA).get("IntlYen")!.kana, "ー");
+});
+
+test("korean legends replace the kana", () => {
+  const get = (layout: Layout, id: string) => {
+    const { kana, shiftLegend } = legends(layout).get(id)!;
+    return [kana, shiftLegend];
+  };
+  deepEqual(get(Layout.KO_2SET, "KeyQ"), ["ㅂ", "ㅃ"]);
+  deepEqual(get(Layout.KO_2SET, "KeyA"), ["ㅁ", null]);
+  deepEqual(get(Layout.KO_2SET, "IntlYen"), [null, null]);
+  deepEqual(get(Layout.KO_3SET_390, "KeyS"), ["ㄴ", "ㄶ"]);
+  deepEqual(get(Layout.KO_3SET_FINAL, "Digit1"), ["ㅎ", "ㄲ"]);
+  deepEqual(get(Layout.KO_3SET_NOSHIFT, "Backslash"), ["ㅋ", null]);
+  for (const layout of [Layout.KO_3SET_NOSHIFT]) {
+    for (const { shiftLegend } of legends(layout).values()) {
+      equal(shiftLegend, null);
+    }
+  }
+});
+
+test("dims and marks kana and hangul keys", () => {
+  const keyboard = loadKeyboard(Layout.JA_KANA, Geometry.HHKB_JP);
+  const ya = "ゃ".codePointAt(0)!;
+  const byId = new Map(
+    keyStates(keyboard, {
+      next: ya,
+      included: new Set([ya]),
+    }).map((state) => [state.id, state]),
+  );
+  isTrue(byId.get("Digit7")!.next);
+  isTrue(byId.get("ShiftLeft")!.next);
+  equal(byId.get("Digit7")!.dimmed, false);
+  isTrue(byId.get("KeyA")!.dimmed);
+  equal(byId.get("ControlLeft")!.dimmed, false);
+});

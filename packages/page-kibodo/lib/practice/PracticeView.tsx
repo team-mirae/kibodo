@@ -1,4 +1,4 @@
-import { keyboardProps, useKeyboard } from "@keybr/keyboard";
+import { keyboardProps, type Layout, useKeyboard } from "@keybr/keyboard";
 import {
   altShortcut,
   classNames,
@@ -17,7 +17,7 @@ import {
 } from "@keybr/lesson";
 import { timeToSpeed, uiProps } from "@keybr/result";
 import { useSettings } from "@keybr/settings";
-import { type LineList } from "@keybr/textinput";
+import { isStrokeText, type LineList } from "@keybr/textinput";
 import { type InputListener, TextEvents } from "@keybr/textinput-events";
 import { type Focusable } from "@keybr/widget";
 import { corpora } from "@kibodo/literature";
@@ -30,13 +30,17 @@ import {
 } from "react";
 import { useNavigate } from "react-router";
 import { KeyboardView } from "../keyboard/KeyboardView.tsx";
-import { kibodoProps } from "../settings/props.ts";
+import { inputsOf, kibodoProps, selectInput } from "../settings/props.ts";
 import { formatNumber, formatSpeed, keySpeedLabel } from "../stats/speed.ts";
 import * as styles from "./Practice.module.less";
-import { useVocabularyShortcuts, vocabularies } from "./shortcuts.ts";
+import { useSwitchShortcuts, vocabularies } from "./shortcuts.ts";
 import { type LessonState } from "./state/lesson-state.ts";
 import { type Progress } from "./state/progress.ts";
+import { StrokeTextView } from "./StrokeTextView.tsx";
 import { TextView } from "./TextView.tsx";
+import { useComposing } from "./use-composing.ts";
+
+const noOptions: readonly Vocabulary[] = [];
 
 export function PracticeView({
   progress,
@@ -75,7 +79,23 @@ export function PracticeView({
     },
     [settings, updateSettings],
   );
-  const showHints = useVocabularyShortcuts(switchVocabulary);
+  const input = settings.get(keyboardProps.layout);
+  const inputs = inputsOf(settings.get(keyboardProps.language));
+  const strokes = inputs.length > 0;
+  const switchInput = useCallback(
+    (next: Layout) => {
+      if (next !== settings.get(keyboardProps.layout)) {
+        updateSettings(selectInput(settings, next));
+      }
+    },
+    [settings, updateSettings],
+  );
+  const showVocabularyHints = useSwitchShortcuts(
+    strokes ? noOptions : vocabularies,
+    switchVocabulary,
+  );
+  const showInputHints = useSwitchShortcuts(inputs, switchInput);
+  const composing = useComposing() && strokes;
   useEffect(() => {
     // On iPadOS, a focus that does not come from a tap does not start text
     // input, so the first key typed on a hardware keyboard is lost. Wait for
@@ -112,6 +132,7 @@ export function PracticeView({
     keys.filter((key) => key.isIncluded).map((key) => key.letter.codePoint),
   );
   const focus = keys.find((key) => key.isFocused) ?? null;
+  const { text } = state.textInput;
   const next = state.suffix[0] ?? null;
   const excerpt =
     state.lesson instanceof ExcerptLesson ? state.lesson.current : null;
@@ -135,23 +156,38 @@ export function PracticeView({
         />
         <div className={styles.spacer} />
         <div className={styles.stripEnd}>
-          {vocabulary === Vocabulary.LITERATURE ? (
+          {!strokes && vocabulary === Vocabulary.LITERATURE ? (
             <CorpusStrip value={corpus} onChange={switchCorpus} />
           ) : (
             <KeyStrip keys={keys} hidden={excerpt != null} />
           )}
-          <Segmented
-            label="Vocabulary"
-            compact={true}
-            showHints={showHints}
-            value={vocabulary}
-            onChange={switchVocabulary}
-            options={vocabularies.map((value, i) => ({
-              value,
-              label: value.id,
-              hint: altShortcut(String(i + 1)),
-            }))}
-          />
+          {strokes ? (
+            <Segmented
+              label="Input method"
+              compact={true}
+              showHints={showInputHints}
+              value={input}
+              onChange={switchInput}
+              options={inputs.map((value, i) => ({
+                value,
+                label: value.name,
+                hint: altShortcut(String(i + 1)),
+              }))}
+            />
+          ) : (
+            <Segmented
+              label="Vocabulary"
+              compact={true}
+              showHints={showVocabularyHints}
+              value={vocabulary}
+              onChange={switchVocabulary}
+              options={vocabularies.map((value, i) => ({
+                value,
+                label: value.id,
+                hint: altShortcut(String(i + 1)),
+              }))}
+            />
+          )}
         </div>
       </div>
       <div
@@ -173,12 +209,27 @@ export function PracticeView({
           onInput={onInput}
         />
         <div className={styles.textBox}>
-          <TextView lines={lines} focused={focused} />
+          {isStrokeText(text) ? (
+            <StrokeTextView
+              text={text}
+              units={state.textInput.units}
+              lang={input.language.id}
+              focused={focused}
+            />
+          ) : (
+            <TextView lines={lines} focused={focused} />
+          )}
           {!focused && (
             <div className={styles.overlay}>
               {isAppleTouch()
                 ? "Tap here to start typing"
                 : "Click here to keep typing"}
+            </div>
+          )}
+          {composing && (
+            <div className={styles.caption} role="status">
+              Your input method is on. Switch it to English, kibodo composes the
+              characters itself.
             </div>
           )}
           {excerpt != null && (

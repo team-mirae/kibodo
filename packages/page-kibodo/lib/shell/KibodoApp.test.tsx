@@ -3,9 +3,9 @@ import { FakeIntlProvider } from "@keybr/intl";
 import { PageDataContext } from "@keybr/pages-shared";
 import { FakePhoneticModel } from "@keybr/phonetic-model";
 import { PhoneticModelLoader } from "@keybr/phonetic-model-loader";
-import { render } from "@testing-library/react";
+import { fireEvent, render, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { equal, isNotNull, isTrue } from "rich-assert";
+import { equal, isNotNull, isNull, isTrue } from "rich-assert";
 import { KibodoApp } from "./KibodoApp.tsx";
 
 let originalFetch: typeof fetch;
@@ -57,6 +57,44 @@ test("practice", async () => {
   isNotNull(r.getByText("HHKB JP · CPM"));
   isNotNull(r.getByText("Sign in with passkey"));
   isTrue(requests.includes("/_/whoami"));
+  r.unmount();
+});
+
+test("switch between languages without changing the interface", async () => {
+  const r = renderAt("/");
+  isNotNull(await r.findByText("Speed"));
+  const options = [
+    ...r
+      .getByRole("radiogroup", { name: "Practice language" })
+      .querySelectorAll("button"),
+  ];
+  equal(options.map((el) => el.textContent).join("|"), "ABC|가|かな");
+
+  fireEvent.click(r.getByRole("radio", { name: "Japanese" }));
+  isNotNull(await r.findByRole("radio", { name: "Romaji" }));
+  isTrue(r.container.querySelectorAll("ruby").length > 0);
+  isNull(r.queryByRole("radiogroup", { name: "Vocabulary" }));
+  isNotNull(r.getByText("Speed"));
+
+  fireEvent.click(r.getByRole("radio", { name: "Romaji" }));
+  await waitFor(() => {
+    equal(
+      r.container.querySelector("[data-key=Minus] [lang=ja]")?.textContent,
+      "ー",
+    );
+    isNull(r.container.querySelector("[data-key=KeyA] [lang=ja]"));
+  });
+
+  fireEvent.click(r.getByRole("radio", { name: "Korean" }));
+  isNotNull(await r.findByRole("radio", { name: "3-set unshifted" }));
+  equal(
+    r.container.querySelector("[data-key=KeyA] [lang=ko]")!.textContent,
+    "ㅁ",
+  );
+  isNotNull(r.getByText("Accuracy"));
+
+  fireEvent.click(r.getByRole("radio", { name: "English" }));
+  isNotNull(await r.findByRole("radiogroup", { name: "Vocabulary" }));
   r.unmount();
 });
 

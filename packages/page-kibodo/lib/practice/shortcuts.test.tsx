@@ -2,7 +2,14 @@ import { test } from "node:test";
 import { Vocabulary } from "@keybr/lesson";
 import { act, render } from "@testing-library/react";
 import { equal, isFalse, isNull, isTrue } from "rich-assert";
-import { useVocabularyShortcuts, vocabularyShortcut } from "./shortcuts.ts";
+import {
+  switchShortcut,
+  useSwitchShortcuts,
+  vocabularies,
+} from "./shortcuts.ts";
+
+const vocabularyShortcut = (event: Parameters<typeof switchShortcut>[0]) =>
+  switchShortcut(event, vocabularies);
 
 const key = (code: string, init: Partial<KeyboardEventInit> = {}) => ({
   code,
@@ -45,7 +52,7 @@ test("hints show while Option/Alt is held, chords switch and do not leak", () =>
   const switched: Vocabulary[] = [];
   let hints = false;
   function Probe() {
-    hints = useVocabularyShortcuts((v) => {
+    hints = useSwitchShortcuts(vocabularies, (v) => {
       switched.push(v);
     });
     return null;
@@ -121,7 +128,7 @@ test("hints show while Option/Alt is held, chords switch and do not leak", () =>
 test("hints stay while Option/Alt is held across a switch that remounts", () => {
   let hints = false;
   function Probe() {
-    hints = useVocabularyShortcuts(() => {});
+    hints = useSwitchShortcuts(vocabularies, () => {});
     return null;
   }
   const down = (code: string, key: string) =>

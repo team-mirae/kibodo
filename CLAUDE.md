@@ -87,6 +87,11 @@ lage's scoping, e.g. `npx lage test --scope @keybr/lesson`.
 - `packages/kibodo-code` — verbatim source excerpts from bada, pinned to one commit (`scripts/`
   regenerates and verifies them). `packages/kibodo-literature` — public-domain passages (The
   Wealth of Nations), regenerated with `scripts/extract.mjs`.
+- `packages/kibodo-cjk` — Japanese and Korean words (`lib/data`, selected by `scripts/build-*.mjs`
+  from JMdict and a frequency list, see `lib/data/LICENSE.txt`), the particles each Japanese word
+  takes, and the kana, romaji and hangul keystroke converters. `StrokeLesson` in `keybr-lesson`
+  generates the lessons; `StrokeText` in `keybr-textinput` separates what is drawn from what is
+  typed. `scripts/layouts.mjs` writes the layout tables in `keybr-keyboard`.
 - `packages/keybr-pages-shared`, `keybr-pages-browser`, `keybr-pages-server` — route table and
   shared shell, the client entry point (mounts `page-kibodo`), and SSR rendering of the shell.
 - `packages/server` — the Fastr-based (`@fastr/*`) frontend server. It renders the five pages and
@@ -103,7 +108,8 @@ lage's scoping, e.g. `npx lage test --scope @keybr/lesson`.
 - `packages/keybr-lesson`, `keybr-phonetic-model*`, `keybr-textinput*`, `keybr-result*` — the core
   typing-lesson domain logic: lesson generation from weak-key statistics (`Vocabulary`: modern,
   classic, code, literature), keystroke capture, raw CPM/WPM.
-- `packages/keybr-keyboard` — layouts and geometries; kibodo uses `Layout.EN_JP` with
+- `packages/keybr-keyboard` — layouts and geometries; kibodo uses `Layout.EN_JP` for English,
+  `JA_KANA`/`JA_ROMAJI` and `KO_2SET`/`KO_3SET_*` for Japanese and Korean, with
   `Geometry.HHKB_JP` and `Geometry.REALFORCE_RC1_JIS`.
 - `packages/keybr-content-words` — word lists: `words-en-modern.json` (SCOWL) and the classic
   `words-en.json`.
@@ -126,9 +132,9 @@ server for SSR.
 
 ### i18n
 
-The interface is English only, in US spelling. Strings still go through `react-intl`; run
-`npm run translate` (`scripts/translate.js`) after changing them. See `docs/custom_keyboard.md`
-for adding a keyboard.
+The interface is English only, in US spelling, also in Japanese and Korean lessons. Strings still
+go through `react-intl`; run `npm run translate` (`scripts/translate.js`) after changing them. See
+`docs/custom_keyboard.md` for adding a keyboard.
 
 ### Linting conventions
 

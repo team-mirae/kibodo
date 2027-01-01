@@ -8,9 +8,9 @@ export function Metas({ page }: { readonly page: PageInfo }): ReactNode {
   ));
 }
 
-/** Space Grotesk for the interface, Space Mono for numbers, Noto Sans JP for kana. */
+/** Space Grotesk for the interface, Space Mono for numbers, Noto Sans JP and KR for kana and hangul. */
 export const fontsUrl =
-  "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500&display=swap";
+  "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans+KR:wght@400;500&display=swap";
 
 export function Fonts(): ReactNode {
   return (

@@ -1,7 +1,7 @@
 import { loadContent } from "@keybr/content-books";
 import { loadWordList } from "@keybr/content-words";
 import { catchError } from "@keybr/debug";
-import { KeyboardOptions, useKeyboard } from "@keybr/keyboard";
+import { KeyboardOptions, Language, useKeyboard } from "@keybr/keyboard";
 import {
   BooksLesson,
   CodeLesson,
@@ -13,6 +13,7 @@ import {
   lessonProps,
   LessonType,
   NumbersLesson,
+  StrokeLesson,
   Vocabulary,
   WordListLesson,
 } from "@keybr/lesson";
@@ -32,7 +33,14 @@ export function LessonLoader({
 }): ReactNode {
   const { settings } = useSettings();
   const lessonType = settings.get(lessonProps.type);
-  const { language } = KeyboardOptions.from(settings);
+  const { language, layout } = KeyboardOptions.from(settings);
+  if (language === Language.JA || language === Language.KO) {
+    return (
+      <StrokeLoader key={layout.id} fallback={fallback}>
+        {children}
+      </StrokeLoader>
+    );
+  }
   return (
     <PhoneticModelLoader language={language}>
       {(model) => (
@@ -42,6 +50,41 @@ export function LessonLoader({
       )}
     </PhoneticModelLoader>
   );
+}
+
+/** Japanese and Korean have no phonetic model, only words. */
+function StrokeLoader({
+  children,
+  fallback,
+}: {
+  readonly children: (result: Lesson) => ReactNode;
+  readonly fallback?: ReactNode;
+}): ReactNode {
+  const { settings } = useSettings();
+  const keyboard = useKeyboard();
+  const [result, setResult] = useState<Lesson | null>(null);
+
+  useEffect(() => {
+    let didCancel = false;
+
+    const load = async (): Promise<void> => {
+      const { loadStrokeVocabulary } = await import(
+        /* webpackChunkName: "cjk" */ "@kibodo/cjk"
+      );
+      const vocabulary = await loadStrokeVocabulary(keyboard);
+      if (!didCancel) {
+        setResult(new StrokeLesson(settings, keyboard, vocabulary));
+      }
+    };
+
+    load().catch(catchError);
+
+    return () => {
+      didCancel = true;
+    };
+  }, [settings, keyboard]);
+
+  return result == null ? fallback : children(result);
 }
 
 function Loader({

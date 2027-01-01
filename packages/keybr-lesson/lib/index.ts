@@ -11,6 +11,7 @@ export * from "./lesson.ts";
 export * from "./lessontype.ts";
 export * from "./numbers.ts";
 export * from "./settings.ts";
+export * from "./strokes.ts";
 export * from "./target.ts";
 export * from "./vocabulary.ts";
 export * from "./wordlist.ts";

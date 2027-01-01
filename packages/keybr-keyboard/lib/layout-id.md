@@ -178,12 +178,12 @@
 - `0xbd`: Armenian/Armenian Typewriter
 - `0xbe`: Armenian/Armenian Eastern
 - `0xbf`:
-- `0xc0`:
-- `0xc1`:
-- `0xc2`:
-- `0xc3`:
-- `0xc4`:
-- `0xc5`:
+- `0xc0`: Japanese/Kana
+- `0xc1`: Japanese/Romaji
+- `0xc2`: Korean/2-set
+- `0xc3`: Korean/3-set popular
+- `0xc4`: Korean/3-set final
+- `0xc5`: Korean/3-set unshifted
 - `0xc6`:
 - `0xc7`:
 - `0xc8`:
@@ -243,7 +243,7 @@
 - `0xfe`:
 - `0xff`:
 
-98 allocated identifiers
+104 allocated identifiers
 
-142 free identifiers
+136 free identifiers
 

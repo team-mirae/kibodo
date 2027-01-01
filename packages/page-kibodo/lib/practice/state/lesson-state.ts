@@ -16,6 +16,7 @@ import {
   type Feedback,
   type LineList,
   makeStats,
+  type StrokeText,
   type StyledText,
   type TextDisplaySettings,
   TextInput,
@@ -79,7 +80,7 @@ export class LessonState {
     return feedback;
   }
 
-  #reset(fragment: StyledText) {
+  #reset(fragment: StyledText | StrokeText) {
     this.textInput = new TextInput(fragment, this.textInputSettings);
     this.lines = this.textInput.lines;
     this.suffix = this.textInput.remaining.map(({ codePoint }) => codePoint);

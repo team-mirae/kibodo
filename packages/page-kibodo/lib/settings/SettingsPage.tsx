@@ -1,4 +1,4 @@
-import { type Geometry, keyboardProps } from "@keybr/keyboard";
+import { type Geometry, keyboardProps, type Layout } from "@keybr/keyboard";
 import {
   Button,
   Card,
@@ -19,7 +19,16 @@ import { Link } from "react-router";
 import { useAccount } from "../account/AccountProvider.tsx";
 import { deleteAccount, signOut } from "../account/api.ts";
 import { vocabularies } from "../practice/shortcuts.ts";
-import { geometries, geometryName, kibodoProps, speedUnits } from "./props.ts";
+import {
+  geometries,
+  geometryName,
+  japaneseInputs,
+  kibodoProps,
+  koreanInputs,
+  languages,
+  selectInput,
+  speedUnits,
+} from "./props.ts";
 import * as styles from "./Settings.module.less";
 
 const sections = [
@@ -96,8 +105,8 @@ function KeyboardSection(): ReactNode {
     <section id="keyboard" className={styles.section}>
       <h1 className={styles.title}>Keyboard</h1>
       <p className={styles.lead}>
-        kibodo draws two keyboard models and their equivalents. Lessons are
-        always English.
+        kibodo draws three keyboard models and their equivalents, whichever
+        language you practice.
       </p>
       <div className={styles.models}>
         {geometries.map((geometry) => (
@@ -129,7 +138,7 @@ function KeyboardSection(): ReactNode {
       <BooleanRow
         prop={kibodoProps.kana}
         title="Show kana on keys"
-        description="Draw the JIS kana legend in the corner of each key."
+        description="Draw the JIS kana legend in the corner of each key during English lessons. Korean and Japanese lessons draw the legends they need."
       />
       <BooleanRow
         prop={kibodoProps.fingerZones}
@@ -191,7 +200,36 @@ function LessonsSection(): ReactNode {
     <section id="lessons" className={styles.section}>
       <h2 className={styles.subtitle}>Lessons</h2>
       <SettingRow
-        title="Vocabulary"
+        title="Practice language"
+        description="Changes the words to type, not the interface. Also at the right of the top bar. Keep your system on English input, kibodo composes the characters itself."
+      >
+        <Segmented
+          label="Language of the lessons"
+          value={settings.get(keyboardProps.language)}
+          onChange={(language) => {
+            updateSettings(settings.set(keyboardProps.language, language));
+          }}
+          options={languages.map(({ language, label, name }) => ({
+            value: language,
+            label,
+            name,
+          }))}
+        />
+      </SettingRow>
+      <InputRow
+        title="Japanese input"
+        description="Type with the kana printed on the keys, or spell them in romaji."
+        value={settings.get(kibodoProps.japaneseInput)}
+        inputs={japaneseInputs}
+      />
+      <InputRow
+        title="Korean input"
+        description="2-set is the standard layout. 3-set popular is also known as 390, and 3-set final as 391. 3-set unshifted types every syllable without Shift."
+        value={settings.get(kibodoProps.koreanInput)}
+        inputs={koreanInputs}
+      />
+      <SettingRow
+        title="English vocabulary"
         description="Modern and classic are English word lists, code is real source code from bada, literature is passages of public-domain books. Also below the keyboard, or with Option/Alt+1 to 4."
       >
         <Segmented
@@ -207,6 +245,35 @@ function LessonsSection(): ReactNode {
         />
       </SettingRow>
     </section>
+  );
+}
+
+function InputRow({
+  title,
+  description,
+  value,
+  inputs,
+}: {
+  readonly title: string;
+  readonly description: string;
+  readonly value: Layout;
+  readonly inputs: readonly Layout[];
+}): ReactNode {
+  const { settings, updateSettings } = useSettings();
+  return (
+    <SettingRow title={title} description={description}>
+      <Segmented
+        label={title}
+        value={value}
+        onChange={(layout) => {
+          updateSettings(selectInput(settings, layout));
+        }}
+        options={inputs.map((layout) => ({
+          value: layout,
+          label: layout.name,
+        }))}
+      />
+    </SettingRow>
   );
 }
 

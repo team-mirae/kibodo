@@ -1,4 +1,4 @@
-import { type Keyboard } from "@keybr/keyboard";
+import { type Keyboard, Language } from "@keybr/keyboard";
 import { classNames } from "@keybr/kibodo-ui";
 import { type CodePoint } from "@keybr/unicode";
 import { memo, type ReactNode, useMemo } from "react";
@@ -30,10 +30,12 @@ export const KeyboardView = memo(function KeyboardView({
   readonly next?: CodePoint | null;
   readonly included?: ReadonlySet<CodePoint> | null;
   readonly noRightShift?: boolean;
+  /** Whether to draw kana in English lessons, where they are not typed. */
   readonly kana?: boolean;
   readonly fingerZones?: boolean;
   readonly marked?: ReadonlySet<CodePoint> | null;
 }): ReactNode {
+  const { language } = keyboard.layout;
   const { width, height } = frameSize(keyboard);
   const states = useMemo(
     () => keyStates(keyboard, { next, included, noRightShift, marked }),
@@ -52,7 +54,8 @@ export const KeyboardView = memo(function KeyboardView({
         <Key
           key={state.id}
           state={state}
-          kana={kana}
+          kana={kana || language !== Language.EN}
+          lang={language.id}
           fingerZones={fingerZones}
         />
       ))}
@@ -63,10 +66,12 @@ export const KeyboardView = memo(function KeyboardView({
 function Key({
   state,
   kana,
+  lang,
   fingerZones,
 }: {
   readonly state: KeyState;
   readonly kana: boolean;
+  readonly lang: string;
   readonly fingerZones: boolean;
 }): ReactNode {
   const { shape, label, modifier, dimmed, next, homing, finger } = state;
@@ -119,8 +124,21 @@ function Key({
           x={x + w - 5}
           y={y + h - 4.5}
           textAnchor="end"
+          lang={lang === "en" ? "ja" : lang}
         >
           {state.kana}
+        </text>
+      )}
+      {kana && state.shiftLegend != null && (
+        <text
+          className={classNames(styles.kana, next && styles.nextKana)}
+          x={x + w - 5}
+          y={y + 4.5}
+          textAnchor="end"
+          dominantBaseline="hanging"
+          lang={lang}
+        >
+          {state.shiftLegend}
         </text>
       )}
     </g>

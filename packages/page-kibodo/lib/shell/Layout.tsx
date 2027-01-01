@@ -1,11 +1,11 @@
 import { keyboardProps } from "@keybr/keyboard";
-import { App, TopBar } from "@keybr/kibodo-ui";
+import { App, Segmented, TopBar } from "@keybr/kibodo-ui";
 import { uiProps } from "@keybr/result";
 import { useSettings } from "@keybr/settings";
 import { type ReactNode, useEffect } from "react";
 import { Link, useLocation } from "react-router";
 import { useAccount } from "../account/AccountProvider.tsx";
-import { geometryShortName } from "../settings/props.ts";
+import { geometryShortName, languages } from "../settings/props.ts";
 import * as styles from "./Layout.module.less";
 import { routes, routeTitle } from "./routes.ts";
 
@@ -19,7 +19,7 @@ export function Layout({
   readonly children: ReactNode;
 }): ReactNode {
   const { pathname } = useLocation();
-  const { settings } = useSettings();
+  const { settings, updateSettings } = useSettings();
   const { account } = useAccount();
   const title = routeTitle(pathname);
   useEffect(() => {
@@ -47,6 +47,20 @@ export function Layout({
               Sign in with passkey
             </Link>
           )
+        }
+        end={
+          <Segmented
+            label="Practice language"
+            value={settings.get(keyboardProps.language)}
+            onChange={(language) => {
+              updateSettings(settings.set(keyboardProps.language, language));
+            }}
+            options={languages.map(({ language, label, name }) => ({
+              value: language,
+              label,
+              name,
+            }))}
+          />
         }
       />
       <main className={styles.main}>{children}</main>

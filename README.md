@@ -10,7 +10,7 @@ kibodo builds each lesson from your slowest keys, drawn on the keyboard you actu
 Professional JP, the REALFORCE RC1 JIS, and their equivalents. It is a modified version of
 [keybr.com](https://www.keybr.com/) by Aliaksandr Radzivanovich, made by Mirae Research.
 
-No ads. No premium. No multiplayer. English lessons only.
+No ads. No premium. No multiplayer.
 
 ## What it does
 
@@ -19,13 +19,19 @@ No ads. No premium. No multiplayer. English lessons only.
 - **Your keyboard, drawn exactly.** HHKB Professional JP (69 keys) and REALFORCE RC1 JIS (82 keys),
   with kana legends, the real bottom rows and Control left of A. The next key is highlighted, and
   "Never use right Shift" (on by default) always points at the left Shift.
-- **Four modes**, switched in the header or with Option/Alt+1 to 4:
+- **Four English modes**, switched in the header or with Option/Alt+1 to 4:
   - `modern`: a modern English word list built from SCOWL, US spelling.
   - `classic`: the original keybr.com word list.
   - `code`: verbatim excerpts of real source code (Rust, JavaScript, Swift, C++) from
     [bada](https://github.com/team-mirae/bada), pinned to one commit.
   - `literature`: passages from public-domain books, starting with a modernized _The Wealth of
     Nations_ by Adam Smith.
+- **English, Korean and Japanese lessons**, switched with `ABC | 가 | かな` at the right of the top
+  bar. Only the words and the key legends change, the interface stays English. Keep the system on
+  English input: kibodo composes the characters from the physical keys.
+  - Japanese: real words with furigana and a suitable particle, typed with the kana on the keys or in
+    romaji.
+  - Korean: 2-set, 3-set popular (390), 3-set final (391) or 3-set unshifted.
 - **Raw numbers.** Speed is characters (or actual words) per minute from your recorded keystrokes,
   with no smoothing and no five-characters-per-word conversion. CPM is the default.
 - **Optional accounts.** Without an account your progress stays in the browser. To keep it across

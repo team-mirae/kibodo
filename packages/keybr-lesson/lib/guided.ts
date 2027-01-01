@@ -5,10 +5,10 @@ import { type RNGStream } from "@keybr/rand";
 import { type KeyStatsMap } from "@keybr/result";
 import { type Settings } from "@keybr/settings";
 import { Dictionary, filterWordList } from "./dictionary.ts";
-import { LessonKey, LessonKeys } from "./key.ts";
+import { type LessonKeys } from "./key.ts";
 import { Lesson } from "./lesson.ts";
+import { selectLessonKeys } from "./select.ts";
 import { lessonProps } from "./settings.ts";
-import { Target } from "./target.ts";
 import { generateFragment } from "./text/fragment.ts";
 import {
   mangledWords,
@@ -39,72 +39,7 @@ export class GuidedLesson extends Lesson {
   }
 
   override update(keyStatsMap: KeyStatsMap) {
-    const alphabetSize = this.settings.get(lessonProps.guided.alphabetSize);
-    const recoverKeys = this.settings.get(lessonProps.guided.recoverKeys);
-
-    const letters = this.#getLetters();
-
-    const minSize = 6;
-    const maxSize =
-      minSize + Math.round((letters.length - minSize) * alphabetSize);
-
-    const target = new Target(this.settings);
-
-    const lessonKeys = new LessonKeys(
-      letters.map((letter) => LessonKey.from(keyStatsMap.get(letter), target)),
-    );
-
-    for (const lessonKey of lessonKeys) {
-      const includedKeys = lessonKeys.findIncludedKeys();
-
-      if (includedKeys.length < minSize) {
-        // Meet the minimal required alphabet size.
-        lessonKeys.include(lessonKey.letter);
-        continue;
-      }
-
-      if (includedKeys.length < maxSize) {
-        // Meet the maximal required alphabet size.
-        lessonKeys.force(lessonKey.letter);
-        continue;
-      }
-
-      if ((lessonKey.bestConfidence ?? 0) >= 1) {
-        // Must include all confident keys.
-        lessonKeys.include(lessonKey.letter);
-        continue;
-      }
-
-      if (recoverKeys) {
-        if (includedKeys.every((key) => (key.confidence ?? 0) >= 1)) {
-          // Include a new key only when all the previous keys
-          // are now above the target speed.
-          lessonKeys.include(lessonKey.letter);
-          continue;
-        }
-      } else {
-        if (includedKeys.every((key) => (key.bestConfidence ?? 0) >= 1)) {
-          // Include a new key only when all the previous keys
-          // were once above the target speed.
-          lessonKeys.include(lessonKey.letter);
-          continue;
-        }
-      }
-    }
-
-    // Find the least confident of all included keys and focus on it.
-    const confidenceOf = (key: LessonKey): number => {
-      return recoverKeys ? (key.confidence ?? 0) : (key.bestConfidence ?? 0);
-    };
-    const weakestKeys = lessonKeys
-      .findIncludedKeys()
-      .filter((key) => confidenceOf(key) < 1)
-      .sort((a, b) => confidenceOf(a) - confidenceOf(b));
-    if (weakestKeys.length > 0) {
-      lessonKeys.focus(weakestKeys[0].letter);
-    }
-
-    return lessonKeys;
+    return selectLessonKeys(this.settings, this.#getLetters(), keyStatsMap);
   }
 
   override generate(lessonKeys: LessonKeys, rng: RNGStream) {

@@ -16,6 +16,7 @@
     "@keybr/phonetic-model-loader": "*",
     "@keybr/result": "*",
     "@keybr/settings": "*",
+    "@kibodo/cjk": "*",
     "@kibodo/code": "*",
     "@kibodo/literature": "*"
   },

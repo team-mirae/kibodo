@@ -122,6 +122,12 @@ export class Language implements EnumItem {
     /* direction= */ "ltr",
     /* alphabet= */ "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽぁぃぇぉゃゅょっー",
   );
+  static readonly KO = new Language(
+    /* id= */ "ko",
+    /* script= */ "hangul",
+    /* direction= */ "ltr",
+    /* alphabet= */ "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎㅏㅐㅑㅒㅓㅔㅕㅖㅗㅛㅜㅠㅡㅣ",
+  );
   static readonly LT = new Language(
     /* id= */ "lt",
     /* script= */ "latin",
@@ -244,6 +250,17 @@ export class Language implements EnumItem {
     Language.VI,
   );
 
+  /**
+   * Every language that can be selected. Japanese and Korean are typed as
+   * keystrokes that compose characters, so unlike the languages above they
+   * have no phonetic model and their word lists live in @kibodo/cjk.
+   */
+  static readonly SELECTABLE = new Enum<Language>(
+    ...Language.ALL,
+    Language.JA,
+    Language.KO,
+  );
+
   /** ISO 639-1 language code, https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes */
   readonly id: string;
   /** The writing system, such as Cyrillic, Georgian, Greek, Hebrew, Latin, Thai, etc. */
@@ -252,6 +269,7 @@ export class Language implements EnumItem {
     | "armenian"
     | "cyrillic"
     | "greek"
+    | "hangul"
     | "hebrew"
     | "hiragana"
     | "latin"
@@ -280,6 +298,7 @@ export class Language implements EnumItem {
       | "armenian"
       | "cyrillic"
       | "greek"
+      | "hangul"
       | "hebrew"
       | "hiragana"
       | "latin"
@@ -419,6 +438,8 @@ export function getExampleText({ script }: Language): string {
       return "Τρώτε περισσότερα μήλα και πορτοκάλια.";
     case "hebrew":
       return "תאכל יותר תפוחים ותפוזים.";
+    case "hangul":
+      return "사과와 오렌지를 더 많이 드세요.";
     case "hiragana":
       return "リンゴとオレンジをもっと食べましょう。";
     case "latin":
@@ -440,6 +461,8 @@ export function getExampleLetters({ script }: Language): CodePoint[] {
       return [0x03b1, 0x03b2, 0x03b3, 0x03b4, 0x03b5, 0x03b6];
     case "hebrew":
       return [0x05d0, 0x05d1, 0x05d2, 0x05d3, 0x05d4, 0x05d5];
+    case "hangul":
+      return [0x3131, 0x3134, 0x3137, 0x1100, 0x1102, 0x1103];
     case "hiragana":
       return [0x3041, 0x3043, 0x3045, 0x3047, 0x3049, 0x304b];
     case "latin":

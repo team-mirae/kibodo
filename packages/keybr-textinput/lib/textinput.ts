@@ -9,6 +9,7 @@ import {
   type StyledText,
 } from "./chars.ts";
 import { type TextInputSettings } from "./settings.ts";
+import { isStrokeText, type StrokeText, type StrokeUnit } from "./strokes.ts";
 
 export enum Feedback {
   Succeeded,
@@ -23,26 +24,35 @@ export type Step = {
   readonly typo: boolean;
 };
 
+/** The state of a piece of text which is typed with one or more keystrokes. */
+export type UnitState = {
+  readonly size: number;
+  readonly attrs: number;
+};
+
 export type StepListener = (step: Step) => void;
 
 const recoverBufferLength = 3;
 const garbageBufferLength = 10;
 
 export class TextInput {
-  readonly text: StyledText;
+  readonly text: StyledText | StrokeText;
   readonly stopOnError: boolean;
   readonly forgiveErrors: boolean;
   readonly spaceSkipsWords: boolean;
   readonly onStep: StepListener;
-  readonly #text: string;
-  readonly #chars: readonly Char[];
+  #text!: string;
+  #chars!: readonly Char[];
+  /** The units of a stroke text, and how each one is being spelled. */
+  readonly #units: readonly StrokeUnit[] | null;
+  #spellings: string[] = [];
   #steps: (Step & { readonly char: Char })[] = [];
   #garbage: (Step & { readonly char: Char })[] = [];
   #typo!: boolean;
   #output!: { chars: Char[]; lines: LineList; remaining: Char[] };
 
   constructor(
-    text: StyledText,
+    text: StyledText | StrokeText,
     { stopOnError, forgiveErrors, spaceSkipsWords }: TextInputSettings,
     onStep: StepListener = () => {},
   ) {
@@ -51,12 +61,17 @@ export class TextInput {
     this.forgiveErrors = forgiveErrors;
     this.spaceSkipsWords = spaceSkipsWords;
     this.onStep = onStep;
-    this.#text = flattenStyledText(text);
-    this.#chars = splitStyledText(text);
+    this.#units = isStrokeText(text) ? text.units : null;
     this.reset();
   }
 
   reset(): void {
+    if (this.#units != null) {
+      this.#spellings = this.#units.map(({ spellings }) => spellings[0]);
+      this.#setText(this.#spellings.join(""));
+    } else {
+      this.#setText(this.text as StyledText);
+    }
     this.#steps = [];
     this.#garbage = [];
     this.#typo = false;
@@ -95,6 +110,25 @@ export class TextInput {
     return this.#output.remaining;
   }
 
+  /** The state of each unit of a stroke text. */
+  get units(): readonly UnitState[] {
+    const units: UnitState[] = [];
+    let start = 0;
+    for (const [i, { size }] of (this.#units ?? []).entries()) {
+      const end = start + this.#spellings[i].length;
+      let attrs: number = Attr.Normal;
+      if (this.pos >= end) {
+        const miss = this.#steps.slice(start, end).some(({ typo }) => typo);
+        attrs = miss ? Attr.Miss : Attr.Hit;
+      } else if (this.pos >= start) {
+        attrs = Attr.Cursor;
+      }
+      units.push({ size, attrs });
+      start = end;
+    }
+    return units;
+  }
+
   onInput({
     timeStamp,
     inputType,
@@ -103,10 +137,7 @@ export class TextInput {
   }: {
     readonly timeStamp: number;
     readonly inputType:
-      | "appendChar"
-      | "appendLineBreak"
-      | "clearChar"
-      | "clearWord";
+      "appendChar" | "appendLineBreak" | "clearChar" | "clearWord";
     readonly codePoint: CodePoint;
     readonly timeToType: number;
   }): Feedback {
@@ -144,6 +175,10 @@ export class TextInput {
   ): Feedback {
     if (this.completed) {
       throw new Error();
+    }
+
+    if (this.#garbage.length === 0 || this.forgiveErrors) {
+      this.#respell(codePoint);
     }
 
     const { codePoint: expected } = this.at(this.pos);
@@ -209,6 +244,38 @@ export class TextInput {
       return this.#return(Feedback.Recovered);
     } else {
       return this.#return(Feedback.Failed);
+    }
+  }
+
+  #setText(text: StyledText): void {
+    this.#text = flattenStyledText(text);
+    this.#chars = splitStyledText(text);
+  }
+
+  /**
+   * If the character does not continue the current spelling of a unit but
+   * continues another one, switches to that one, e.g. from "shi" to "si".
+   * Assumes that all strokes are in the basic multilingual plane.
+   */
+  #respell(codePoint: CodePoint): void {
+    if (this.#units == null || this.at(this.pos).codePoint === codePoint) {
+      return;
+    }
+    let start = 0;
+    for (const [i, { spellings }] of this.#units.entries()) {
+      const end = start + this.#spellings[i].length;
+      if (this.pos < end) {
+        const typed =
+          this.#spellings[i].substring(0, this.pos - start) +
+          String.fromCodePoint(codePoint);
+        const next = spellings.find((spelling) => spelling.startsWith(typed));
+        if (next != null) {
+          this.#spellings[i] = next;
+          this.#setText(this.#spellings.join(""));
+        }
+        return;
+      }
+      start = end;
     }
   }
 

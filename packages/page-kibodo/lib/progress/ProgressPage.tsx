@@ -56,12 +56,17 @@ function ProgressView({ lesson }: { readonly lesson: Lesson }): ReactNode {
   const { settings } = useSettings();
   const { account } = useAccount();
   const keyboard = useKeyboard();
-  const { results } = useResults();
+  const { results: allResults } = useResults();
+  // Each language and input method has its own progress.
+  const results = useMemo(
+    () => lesson.filter(allResults),
+    [lesson, allResults],
+  );
   const unit = settings.get(uiProps.speedUnit);
   const target = settings.get(lessonProps.targetSpeed);
 
   const stats = useMemo(() => {
-    const keyStatsMap = makeKeyStatsMap(lesson.letters, lesson.filter(results));
+    const keyStatsMap = makeKeyStatsMap(lesson.letters, results);
     const lessonKeys = lesson.update(keyStatsMap);
     const rows = keyRows(keyStatsMap, lessonKeys);
     const learned = rows.filter((row) => row.included);

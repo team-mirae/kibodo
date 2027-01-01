@@ -92,6 +92,11 @@ import { LAYOUT_HY_AM_TYPEWRITER } from "./layout/hy_am_typewriter.ts";
 import { LAYOUT_IT_IT } from "./layout/it_it.ts";
 import { LAYOUT_JA_JP } from "./layout/ja_jp.ts";
 import { LAYOUT_JA_JP_JIS } from "./layout/ja_jp_jis.ts";
+import { LAYOUT_JA_KANA } from "./layout/ja_kana.ts";
+import { LAYOUT_KO_2SET } from "./layout/ko_2set.ts";
+import { LAYOUT_KO_3SET_390 } from "./layout/ko_3set_390.ts";
+import { LAYOUT_KO_3SET_FINAL } from "./layout/ko_3set_final.ts";
+import { LAYOUT_KO_3SET_NOSHIFT } from "./layout/ko_3set_noshift.ts";
 import { LAYOUT_LT_LT } from "./layout/lt_lt.ts";
 import { LAYOUT_LV_LV } from "./layout/lv_lv.ts";
 import { LAYOUT_NB_DVORAK } from "./layout/nb_dvorak.ts";
@@ -200,6 +205,12 @@ const layouts = new Map<Layout, CharacterDict>([
   [Layout.HY_AM_TYPEWRITER, LAYOUT_HY_AM_TYPEWRITER],
   [Layout.IT_IT, LAYOUT_IT_IT],
   [Layout.JA_JP, LAYOUT_JA_JP],
+  [Layout.JA_KANA, LAYOUT_JA_KANA],
+  [Layout.JA_ROMAJI, LAYOUT_JA_JP_JIS],
+  [Layout.KO_2SET, LAYOUT_KO_2SET],
+  [Layout.KO_3SET_390, LAYOUT_KO_3SET_390],
+  [Layout.KO_3SET_FINAL, LAYOUT_KO_3SET_FINAL],
+  [Layout.KO_3SET_NOSHIFT, LAYOUT_KO_3SET_NOSHIFT],
   [Layout.LT_LT, LAYOUT_LT_LT],
   [Layout.LV_LV, LAYOUT_LV_LV],
   [Layout.NB_DVORAK, LAYOUT_NB_DVORAK],

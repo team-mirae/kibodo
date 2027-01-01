@@ -18,11 +18,15 @@ type KeyInit = {
 };
 
 /**
- * Maps Option/Alt+1 to 4 to a vocabulary. Matches on the physical key
+ * Maps Option/Alt+1 to 4 to an option of the switch below the keys strip: a
+ * vocabulary in English, an input method in Korean and Japanese. Matches on the physical key
  * code, because Option+digit composes a character such as "¡" on macOS.
  * Ctrl and Cmd are not used, and AltGr (Ctrl+Alt) is left alone.
  */
-export function vocabularyShortcut(event: KeyInit): Vocabulary | null {
+export function switchShortcut<T>(
+  event: KeyInit,
+  options: readonly T[],
+): T | null {
   if (!event.altKey || event.ctrlKey || event.metaKey) {
     return null;
   }
@@ -30,7 +34,7 @@ export function vocabularyShortcut(event: KeyInit): Vocabulary | null {
   if (match == null) {
     return null;
   }
-  return vocabularies[Number(match[1]) - 1] ?? null;
+  return options[Number(match[1]) - 1] ?? null;
 }
 
 /** A bare Option/Alt key press, which shows the shortcut hints. */
@@ -91,14 +95,15 @@ const altStore = (() => {
 })();
 
 /**
- * Switches the vocabulary with Option/Alt+1 to 4, and reports whether the
+ * Selects one of the options with Option/Alt+1 to 4, and reports whether the
  * hints should be shown, which is for as long as Option/Alt is held, also
  * after a switch. The events are captured on the window before the lesson's
  * text input can see them, so neither the bare modifier nor the chords are
  * typed into the lesson.
  */
-export function useVocabularyShortcuts(
-  onSwitch: (vocabulary: Vocabulary) => void,
+export function useSwitchShortcuts<T>(
+  options: readonly T[],
+  onSwitch: (option: T) => void,
 ): boolean {
   const showHints = useSyncExternalStore(
     altStore.subscribe,
@@ -113,15 +118,15 @@ export function useVocabularyShortcuts(
         event.stopPropagation();
         return;
       }
-      const vocabulary = vocabularyShortcut(event);
-      if (vocabulary != null) {
+      const option = switchShortcut(event, options);
+      if (option != null) {
         event.preventDefault();
         event.stopPropagation();
-        onSwitch(vocabulary);
+        onSwitch(option);
       }
     };
     const handleKeyUp = (event: KeyboardEvent) => {
-      if (isAltKey(event) || vocabularyShortcut(event) != null) {
+      if (isAltKey(event) || switchShortcut(event, options) != null) {
         event.preventDefault();
         event.stopPropagation();
       }
@@ -141,6 +146,6 @@ export function useVocabularyShortcuts(
       window.removeEventListener("keyup", handleKeyUp, true);
       window.removeEventListener("beforeinput", handleBeforeInput, true);
     };
-  }, [onSwitch]);
+  }, [options, onSwitch]);
   return showHints;
 }

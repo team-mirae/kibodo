@@ -29,7 +29,7 @@ export enum Emulation {
 }
 
 export const keyboardProps = {
-  language: itemProp("keyboard.language", Language.ALL, Language.EN),
+  language: itemProp("keyboard.language", Language.SELECTABLE, Language.EN),
   layout: xitemProp("keyboard.layout", Layout.ALL, Layout.EN_JP),
   geometry: itemProp("keyboard.geometry", Geometry.ALL, Geometry.HHKB_JP),
   zones: itemProp("keyboard.zones", ZoneMod.ALL, ZoneMod.STANDARD),

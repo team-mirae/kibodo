@@ -1411,6 +1411,96 @@ export class Layout implements XEnumItem {
       Geometry.MATRIX,
     ),
   );
+  static readonly JA_KANA = new Layout(
+    /* id= */ "ja-kana",
+    /* xid= */ 0xc0,
+    /* name= */ "Kana",
+    /* family= */ "ja-kana",
+    /* language= */ Language.JA,
+    /* emulate= */ true,
+    /* geometries= */ new Enum(
+      Geometry.JAPANESE_106,
+      Geometry.JAPANESE_106_FULL,
+      Geometry.HHKB_JP,
+      Geometry.REALFORCE_RC1_JIS,
+      Geometry.MACBOOK_JIS,
+    ),
+  );
+  static readonly JA_ROMAJI = new Layout(
+    /* id= */ "ja-romaji",
+    /* xid= */ 0xc1,
+    /* name= */ "Romaji",
+    /* family= */ "ja-romaji",
+    /* language= */ Language.JA,
+    /* emulate= */ true,
+    /* geometries= */ new Enum(
+      Geometry.JAPANESE_106,
+      Geometry.JAPANESE_106_FULL,
+      Geometry.HHKB_JP,
+      Geometry.REALFORCE_RC1_JIS,
+      Geometry.MACBOOK_JIS,
+    ),
+  );
+  static readonly KO_2SET = new Layout(
+    /* id= */ "ko-2set",
+    /* xid= */ 0xc2,
+    /* name= */ "2-set",
+    /* family= */ "ko-2set",
+    /* language= */ Language.KO,
+    /* emulate= */ true,
+    /* geometries= */ new Enum(
+      Geometry.JAPANESE_106,
+      Geometry.JAPANESE_106_FULL,
+      Geometry.HHKB_JP,
+      Geometry.REALFORCE_RC1_JIS,
+      Geometry.MACBOOK_JIS,
+    ),
+  );
+  static readonly KO_3SET_390 = new Layout(
+    /* id= */ "ko-3set-390",
+    /* xid= */ 0xc3,
+    /* name= */ "3-set popular",
+    /* family= */ "ko-3set-390",
+    /* language= */ Language.KO,
+    /* emulate= */ true,
+    /* geometries= */ new Enum(
+      Geometry.JAPANESE_106,
+      Geometry.JAPANESE_106_FULL,
+      Geometry.HHKB_JP,
+      Geometry.REALFORCE_RC1_JIS,
+      Geometry.MACBOOK_JIS,
+    ),
+  );
+  static readonly KO_3SET_FINAL = new Layout(
+    /* id= */ "ko-3set-final",
+    /* xid= */ 0xc4,
+    /* name= */ "3-set final",
+    /* family= */ "ko-3set-final",
+    /* language= */ Language.KO,
+    /* emulate= */ true,
+    /* geometries= */ new Enum(
+      Geometry.JAPANESE_106,
+      Geometry.JAPANESE_106_FULL,
+      Geometry.HHKB_JP,
+      Geometry.REALFORCE_RC1_JIS,
+      Geometry.MACBOOK_JIS,
+    ),
+  );
+  static readonly KO_3SET_NOSHIFT = new Layout(
+    /* id= */ "ko-3set-noshift",
+    /* xid= */ 0xc5,
+    /* name= */ "3-set unshifted",
+    /* family= */ "ko-3set-noshift",
+    /* language= */ Language.KO,
+    /* emulate= */ true,
+    /* geometries= */ new Enum(
+      Geometry.JAPANESE_106,
+      Geometry.JAPANESE_106_FULL,
+      Geometry.HHKB_JP,
+      Geometry.REALFORCE_RC1_JIS,
+      Geometry.MACBOOK_JIS,
+    ),
+  );
 
   static readonly ALL = new XEnum<Layout>(
     Layout.EN_US,
@@ -1513,6 +1603,12 @@ export class Layout implements XEnumItem {
     Layout.TH_PAT,
     Layout.TH_MAN,
     Layout.RO_RO,
+    Layout.JA_KANA,
+    Layout.JA_ROMAJI,
+    Layout.KO_2SET,
+    Layout.KO_3SET_390,
+    Layout.KO_3SET_FINAL,
+    Layout.KO_3SET_NOSHIFT,
   );
 
   static findLayout(localeId: string): Layout | null {

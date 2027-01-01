@@ -4,15 +4,7 @@ export type FontWeight = "100" | "200" | "300" | "400" | "500" | "600" | "700" |
 export type FontStyle = "normal" | "italic";
 export type Fallback = "cursive" | "fantasy" | "monospace" | "sans-serif" | "serif" | "whitespace" | string;
 export type Script =
-  | "arabic"
-  | "armenian"
-  | "cyrillic"
-  | "greek"
-  | "hebrew"
-  | "hiragana"
-  | "katakana"
-  | "latin"
-  | "thai";
+  "arabic" | "armenian" | "cyrillic" | "greek" | "hangul" | "hebrew" | "hiragana" | "katakana" | "latin" | "thai";
 
 export class FontFace {
   readonly family: string;
