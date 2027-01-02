@@ -16,7 +16,8 @@ browser ──HTTPS──> frontend server ──kibodo-link (AES-256-GCM)──
 ```
 
 The browser-facing HTTP API (`/_/webauthn/*`, `/_/whoami`, `/_/sync/data`, `/_/sync/settings`,
-`DELETE /_/account`) is the same as before the split.
+`DELETE /_/account`) is the same as before the split. `POST /_/visit` was added later, see
+[Backups](#backups).
 
 ## The link protocol (`packages/kibodo-link`)
 
@@ -169,6 +170,13 @@ that has a newer schema than it knows. Version 2 made `user.name` the account ha
 every existing user a valid, unique handle (keeping names that already were one), added a unique
 index on `lower(name)`, and added `handle_reservation`, which holds a handle for a pending
 registration until it is verified or its challenge expires.
+
+Version 3 added `page_visit`, the number of pages visited per UTC day by people who opted out of
+Vercel Analytics (`POST /_/visit`). It records nothing else. To read it:
+
+```shell
+sqlite3 -readonly kibodo.sqlite 'SELECT day, count FROM page_visit ORDER BY day'
+```
 
 Handles are 3–24 characters of `a-z`, digits and single hyphens, starting with a letter. A new
 account may choose one (`POST /_/webauthn/register/options` with `{"handle": "..."}`; 400

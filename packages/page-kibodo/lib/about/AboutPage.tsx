@@ -1,6 +1,9 @@
-import { Card, Label } from "@keybr/kibodo-ui";
-import { type ReactNode } from "react";
+import { Card, Label, SettingRow, Toggle } from "@keybr/kibodo-ui";
+import { type ReactNode, useEffect } from "react";
+import { useLocation } from "react-router";
+import { useAnalytics } from "../analytics/AnalyticsProvider.tsx";
 import * as styles from "./About.module.less";
+import { analytics } from "./analytics.ts";
 import { about } from "./text.ts";
 
 const repo = "https://github.com/team-mirae/kibodo";
@@ -78,6 +81,84 @@ export function AboutPage(): ReactNode {
           </Card>
         </div>
       </div>
+      <AnalyticsSection />
     </div>
+  );
+}
+
+function AnalyticsSection(): ReactNode {
+  const { optedOut, setOptedOut } = useAnalytics();
+  const { hash, key } = useLocation();
+  useEffect(() => {
+    // The router does not scroll to anchors.
+    if (hash === "#analytics") {
+      document.getElementById("analytics")?.scrollIntoView();
+    }
+  }, [hash, key]);
+  return (
+    <section id="analytics" className={styles.details}>
+      <div className={styles.main}>
+        <Label>Privacy</Label>
+        <h2 className={styles.heading}>{analytics.title}</h2>
+        <p className={styles.paragraph}>{analytics.intro}</p>
+        <SettingRow
+          title="Vercel Analytics"
+          description={
+            optedOut ? "You opted out." : "On. Switch off to opt out."
+          }
+        >
+          <Toggle
+            label="Vercel Analytics"
+            checked={!optedOut}
+            onChange={(value) => {
+              setOptedOut(!value);
+            }}
+          />
+        </SettingRow>
+        <AnalyticsList title={analytics.extentTitle} lines={analytics.extent} />
+        <AnalyticsList title={analytics.optOutTitle} lines={analytics.optOut} />
+      </div>
+      <div className={styles.side}>
+        <Card label={analytics.collectedTitle}>
+          <dl className={styles.collected}>
+            {analytics.collected.map(([name, description]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{description}</dd>
+              </div>
+            ))}
+          </dl>
+          <a href="https://vercel.com/docs/analytics/privacy-policy">
+            {analytics.source}
+          </a>
+        </Card>
+        <Card label={analytics.neverTitle}>
+          <ul className={styles.changes}>
+            {analytics.never.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </Card>
+      </div>
+    </section>
+  );
+}
+
+function AnalyticsList({
+  title,
+  lines,
+}: {
+  readonly title: string;
+  readonly lines: readonly string[];
+}): ReactNode {
+  return (
+    <>
+      <h3 className={styles.subheading}>{title}</h3>
+      <ul className={styles.list}>
+        {lines.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+    </>
   );
 }

@@ -3,7 +3,15 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { after, test } from "node:test";
-import { equal, isFalse, isNotNull, isTrue, match, throws } from "rich-assert";
+import {
+  deepEqual,
+  equal,
+  isFalse,
+  isNotNull,
+  isTrue,
+  match,
+  throws,
+} from "rich-assert";
 import { Database, SCHEMA_1 } from "./db.ts";
 import { checkHandle } from "./handle.ts";
 
@@ -19,7 +27,7 @@ test("a new database is at the latest version", () => {
     const { user_version } = db.db.prepare("PRAGMA user_version").get() as {
       user_version: number;
     };
-    equal(user_version, 2);
+    equal(user_version, 3);
   } finally {
     db.close();
   }
@@ -52,7 +60,7 @@ test("migration to version 2 gives every user a unique handle", () => {
     const { user_version } = db.db.prepare("PRAGMA user_version").get() as {
       user_version: number;
     };
-    equal(user_version, 2);
+    equal(user_version, 3);
     const rows = db.db
       .prepare("SELECT id, name FROM user ORDER BY id")
       .all() as { id: number; name: string }[];
@@ -101,6 +109,22 @@ test("handle reservations", () => {
     db.reserveHandle("calm-otter", "a", 200);
     equal(db.deleteExpiredHandleReservations(199), 0);
     equal(db.deleteExpiredHandleReservations(200), 1);
+  } finally {
+    db.close();
+  }
+});
+
+test("count page visits per UTC day", () => {
+  const db = new Database(":memory:");
+  try {
+    deepEqual(db.listPageVisits(), []);
+    db.countPageVisit(Date.UTC(2027, 0, 2, 0, 0));
+    db.countPageVisit(Date.UTC(2027, 0, 2, 23, 59));
+    db.countPageVisit(Date.UTC(2027, 0, 3, 0, 0));
+    deepEqual(db.listPageVisits(), [
+      { day: "2027-01-02", count: 2 },
+      { day: "2027-01-03", count: 1 },
+    ]);
   } finally {
     db.close();
   }

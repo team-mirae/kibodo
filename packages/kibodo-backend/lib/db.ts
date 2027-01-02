@@ -13,7 +13,7 @@ import {
 // WAL mode, used synchronously from the single backend process. Statements
 // are never held open across `await`s, so there is no cursor to invalidate.
 
-const SCHEMA_VERSION = 2;
+const SCHEMA_VERSION = 3;
 
 export const SCHEMA_1 = `
 CREATE TABLE user (
@@ -74,6 +74,15 @@ CREATE INDEX handle_reservation_expires_at ON handle_reservation (expires_at);
 `;
 const SCHEMA_2_INDEX = `
 CREATE UNIQUE INDEX user_handle ON user (lower(name));
+`;
+
+// Version 3: how many pages were visited per UTC day by people who opted out
+// of analytics. A bare number, nothing about the visit or the visitor.
+const SCHEMA_3 = `
+CREATE TABLE page_visit (
+  day TEXT PRIMARY KEY,
+  count INTEGER NOT NULL
+) STRICT;
 `;
 
 export type UserRow = {
@@ -165,6 +174,9 @@ export class Database {
         this.#backfillHandles();
         this.db.exec(SCHEMA_2_INDEX);
       }
+      if (user_version < 3) {
+        this.db.exec(SCHEMA_3);
+      }
       this.db.exec(`PRAGMA user_version = ${SCHEMA_VERSION}`);
     });
   }
@@ -217,6 +229,22 @@ export class Database {
       }
       throw err;
     }
+  }
+
+  // Page visits.
+
+  /** Adds one to the number of page visits on the UTC day of `now`. */
+  countPageVisit(now: number): void {
+    this.#stmt(
+      "INSERT INTO page_visit (day, count) VALUES (?, 1) " +
+        "ON CONFLICT (day) DO UPDATE SET count = count + 1",
+    ).run(new Date(now).toISOString().substring(0, 10));
+  }
+
+  listPageVisits(): { day: string; count: number }[] {
+    return this.#stmt("SELECT day, count FROM page_visit ORDER BY day")
+      .all()
+      .map((row) => ({ day: String(row.day), count: Number(row.count) }));
   }
 
   // Users.

@@ -124,6 +124,7 @@ export class Backend {
       ["GET /sync/settings", (req, ctx) => this.getSettings(ctx)],
       ["PUT /sync/settings", (req, ctx) => this.putSettings(req, ctx)],
       ["DELETE /sync/settings", (req, ctx) => this.deleteSettings(ctx)],
+      ["POST /visit", () => this.countVisit()],
     ]);
   }
 
@@ -619,6 +620,15 @@ export class Backend {
   deleteSettings(ctx: Ctx): AppResponse {
     const user = this.#requireUser(ctx);
     this.db.deleteSettings(user.id);
+    return { status: 204 };
+  }
+
+  /**
+   * Counts a page visit of someone who opted out of analytics. Takes neither
+   * the request nor the session, so that nothing else can be recorded.
+   */
+  countVisit(): AppResponse {
+    this.db.countPageVisit(this.now());
     return { status: 204 };
   }
 }

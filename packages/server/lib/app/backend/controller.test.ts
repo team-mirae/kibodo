@@ -130,6 +130,26 @@ test("settings sync", async () => {
   deepEqual(await json(await req.GET("/_/sync/settings").send()), {});
 });
 
+test("opted-out visits are only counted", async () => {
+  const req = browser();
+  await register(req);
+  const total = () =>
+    backend.db.listPageVisits().reduce((sum, { count }) => sum + count, 0);
+  const before = total();
+  const response = await req.POST("/_/visit?a=1").send({ page: "/about" });
+  equal(response.status, 204);
+  equal(response.headers.get("Set-Cookie"), null);
+  equal(total(), before + 1);
+  deepEqual(Object.keys(backend.db.listPageVisits()[0]), ["day", "count"]);
+
+  const cross = await req
+    .POST("/_/visit")
+    .header("Origin", "https://evil.example")
+    .send({});
+  equal(cross.status, 403);
+  equal(total(), before + 1);
+});
+
 test("results sync", async () => {
   const req = browser();
   await register(req);

@@ -103,6 +103,33 @@ export class Controller {
     await this.#forwardJson(ctx, "DELETE", "/sync/settings");
   }
 
+  /**
+   * Counts a page visit of someone who opted out of analytics. Nothing about
+   * the request is forwarded: no session, no query, no body.
+   */
+  @http.POST("/_/visit")
+  async visit(ctx: Context<RouterState>) {
+    if (!this.#checkOrigin(ctx)) {
+      return;
+    }
+    ctx.request.req.resume();
+    try {
+      const res = await this.client.request(
+        "POST",
+        "/visit",
+        { session: null },
+        null,
+      );
+      drain(res);
+      ctx.response.status = res.meta.status;
+      ctx.response.body = null;
+    } catch (err) {
+      Logger.error(err as Error, "Backend request failed");
+      sendError(ctx, { status: 502, error: "Backend unavailable" });
+    }
+    ctx.response.headers.set("Cache-Control", "no-store");
+  }
+
   @http.GET("/_/sync/data")
   async getData(ctx: Context<RouterState>) {
     await this.#forward(ctx, "GET", "/sync/data", null, (ctx, res) => {

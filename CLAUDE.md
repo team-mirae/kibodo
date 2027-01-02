@@ -82,6 +82,9 @@ lage's scoping, e.g. `npx lage test --scope @keybr/lesson`.
 - `packages/page-kibodo` — the whole UI: the five screens (Practice `/`, Progress `/progress`,
   Settings `/settings`, Sign in `/sign-in`, About `/about`), the SVG keyboard renderer, settings,
   the WebAuthn account client and the Option/Alt+1–4 mode shortcuts.
+  `lib/analytics` runs Vercel Analytics in production builds and the opt-out; someone who opted out
+  only adds one to a daily visit count in the backend. Keep `lib/about/analytics.ts`, the
+  description of the collected data, in step with it.
 - `packages/kibodo-ui` — design tokens (Mirae Research: Space Grotesk/Space Mono, paper, ink, one
   red accent) and shared components (top bar, cards, toggles, segmented switch).
 - `packages/kibodo-code` — verbatim source excerpts from bada, pinned to one commit (`scripts/`
@@ -95,8 +98,8 @@ lage's scoping, e.g. `npx lage test --scope @keybr/lesson`.
 - `packages/keybr-pages-shared`, `keybr-pages-browser`, `keybr-pages-server` — route table and
   shared shell, the client entry point (mounts `page-kibodo`), and SSR rendering of the shell.
 - `packages/server` — the Fastr-based (`@fastr/*`) frontend server. It renders the five pages and
-  proxies `/_/webauthn/*`, `/_/whoami`, `/_/sync/*` and `/_/account` to the backend. It has no
-  database. `root/index.js` is the process entrypoint.
+  proxies `/_/webauthn/*`, `/_/whoami`, `/_/sync/*`, `/_/account` and `/_/visit` to the backend. It
+  has no database. `root/index.js` is the process entrypoint.
 - `packages/kibodo-backend` — the only process with a database (`node:sqlite`): users with
   handles, passkey/security-key credentials, sessions, settings and typing results. Schema is
   versioned with `PRAGMA user_version` in `lib/db.ts`; handle rules are in `lib/handle.ts`.

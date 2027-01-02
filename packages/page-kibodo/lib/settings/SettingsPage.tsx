@@ -18,6 +18,7 @@ import { type ReactNode, useState } from "react";
 import { Link } from "react-router";
 import { useAccount } from "../account/AccountProvider.tsx";
 import { deleteAccount, signOut } from "../account/api.ts";
+import { useAnalytics } from "../analytics/AnalyticsProvider.tsx";
 import { vocabularies } from "../practice/shortcuts.ts";
 import {
   geometries,
@@ -386,9 +387,10 @@ function DataSection(): ReactNode {
       <ResultLoader>
         <ResetResults />
       </ResultLoader>
+      <AnalyticsRow />
       <SettingRow
         title="Reset settings"
-        description="Restore every setting to its default."
+        description="Restore every setting to its default. An analytics opt-out is kept."
       >
         <Button
           variant="ghost"
@@ -401,6 +403,29 @@ function DataSection(): ReactNode {
         </Button>
       </SettingRow>
     </section>
+  );
+}
+
+function AnalyticsRow(): ReactNode {
+  const { optedOut, setOptedOut } = useAnalytics();
+  return (
+    <SettingRow
+      title="Vercel Analytics"
+      description={
+        <>
+          Anonymous statistics about page views. When off, a visit only adds one
+          to a daily count. <Link to="/about#analytics">What is collected</Link>
+        </>
+      }
+    >
+      <Toggle
+        label="Vercel Analytics"
+        checked={!optedOut}
+        onChange={(value) => {
+          setOptedOut(!value);
+        }}
+      />
+    </SettingRow>
   );
 }
 

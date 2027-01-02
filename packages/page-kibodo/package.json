@@ -25,7 +25,8 @@
     "@keybr/unicode": "*",
     "@keybr/widget": "*",
     "@kibodo/cjk": "*",
-    "@kibodo/literature": "*"
+    "@kibodo/literature": "*",
+    "@vercel/analytics": "^2.0.1"
   },
   "devDependencies": {},
   "scripts": {

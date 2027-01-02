@@ -59,6 +59,7 @@
     "@sosimple/fsx-lockfile": "^0.3.0",
     "@sosimple/retry": "^0.3.0",
     "@unicode/unicode-17.0.0": "^2.0.7",
+    "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "debug": "^4.4.3",
     "knex": "^3.3.0",

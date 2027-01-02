@@ -18,12 +18,15 @@ import { type Account, loadRemoteSettings, whoami } from "./api.ts";
 export type AccountState = {
   /** The signed-in account, or null if progress stays in this browser. */
   readonly account: Account | null;
+  /** Whether the settings of the account were loaded from the server. */
+  readonly synced: boolean;
   /** Called after signing in or out, reloads the user data. */
   readonly setAccount: (account: Account | null) => void;
 };
 
 const AccountContext = createContext<AccountState>({
   account: null,
+  synced: false,
   setAccount: () => {},
 });
 
@@ -73,7 +76,11 @@ export function AccountProvider({
     setGeneration((g) => g + 1);
   }, []);
   const value = useMemo(
-    () => ({ account: loaded?.account ?? null, setAccount }),
+    () => ({
+      account: loaded?.account ?? null,
+      synced: loaded?.settings != null,
+      setAccount,
+    }),
     [loaded, setAccount],
   );
   const accountPageData = useMemo(() => {
