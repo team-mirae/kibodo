@@ -83,7 +83,8 @@ lage's scoping, e.g. `npx lage test --scope @keybr/lesson`.
   Settings `/settings`, Sign in `/sign-in`, About `/about`), the SVG keyboard renderer, settings,
   the WebAuthn account client and the Option/Alt+1–4 mode shortcuts.
   `lib/analytics` runs Vercel Analytics in production builds and the opt-out; someone who opted out
-  only adds one to a daily visit count in the backend. Keep `lib/about/analytics.ts`, the
+  only adds one to a daily visit count in the backend. In the EU, EEA and UK, or if the country is
+  unknown, it is opt-in (`packages/server/lib/app/page/consent.ts`). Keep `lib/about/analytics.ts`, the
   description of the collected data, in step with it.
 - `packages/kibodo-ui` — design tokens (Mirae Research: Space Grotesk/Space Mono, paper, ink, one
   red accent) and shared components (top bar, cards, toggles, segmented switch).

@@ -87,7 +87,7 @@ export function AboutPage(): ReactNode {
 }
 
 function AnalyticsSection(): ReactNode {
-  const { optedOut, setOptedOut } = useAnalytics();
+  const { optedOut, undecided, setOptedOut } = useAnalytics();
   const { hash, key } = useLocation();
   useEffect(() => {
     // The router does not scroll to anchors.
@@ -104,7 +104,11 @@ function AnalyticsSection(): ReactNode {
         <SettingRow
           title="Vercel Analytics"
           description={
-            optedOut ? "You opted out." : "On. Switch off to opt out."
+            undecided
+              ? "Off until you allow it."
+              : optedOut
+                ? "You opted out."
+                : "On. Switch off to opt out."
           }
         >
           <Toggle

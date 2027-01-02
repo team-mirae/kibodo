@@ -30,6 +30,11 @@ export function isBrowserOptedOut(): boolean {
   return read(CHOICE_KEY) === "off";
 }
 
+/** Whether the user switched analytics on in this browser. */
+export function isBrowserOptedIn(): boolean {
+  return read(CHOICE_KEY) === "on";
+}
+
 export function storeBrowserChoice(optedOut: boolean): void {
   write(CHOICE_KEY, optedOut ? "off" : "on");
 }

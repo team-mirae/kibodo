@@ -32,6 +32,11 @@ export type PageData = {
    * Serialized user settings.
    */
   readonly settings: unknown | null;
+  /**
+   * Whether analytics must stay off until the user allows them, as in the EU.
+   * They must if this is missing.
+   */
+  readonly analyticsConsent?: boolean;
 };
 
 export type UserDetails = {

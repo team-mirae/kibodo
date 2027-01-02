@@ -1,3 +1,4 @@
+import { usePageData } from "@keybr/pages-shared";
 import { useSettings } from "@keybr/settings";
 import { Analytics } from "@vercel/analytics/react";
 import {
@@ -16,17 +17,25 @@ import { useAccount } from "../account/AccountProvider.tsx";
 import {
   analyticsProp,
   hasChoice,
+  isBrowserOptedIn,
   isBrowserOptedOut,
   storeBrowserChoice,
 } from "./choice.ts";
 
 export type AnalyticsState = {
+  /** Whether analytics are off, by choice or for the lack of consent. */
   readonly optedOut: boolean;
+  /** Whether analytics are off only because the user was not asked yet. */
+  readonly undecided: boolean;
+  /** Whether analytics need consent where the user is, as in the EU. */
+  readonly needsConsent: boolean;
   readonly setOptedOut: (optedOut: boolean) => void;
 };
 
 const AnalyticsContext = createContext<AnalyticsState>({
-  optedOut: false,
+  optedOut: true,
+  undecided: true,
+  needsConsent: true,
   setOptedOut: () => {},
 });
 
@@ -48,7 +57,8 @@ export function beforeSend<T>(event: T): T | null {
 
 /**
  * Runs Vercel Analytics unless the user opted out, in the account or in this
- * browser. Opted-out page visits only add one to a number in the backend.
+ * browser. Where consent is needed, runs them only if the user opted in.
+ * Opted-out page visits only add one to a number in the backend.
  */
 export function AnalyticsProvider({
   children,
@@ -58,12 +68,16 @@ export function AnalyticsProvider({
   const { settings, updateSettings } = useSettings();
   const { account, synced } = useAccount();
   const { pathname } = useLocation();
+  const needsConsent = usePageData().analyticsConsent !== false;
   const accountOptedOut = !settings.get(analyticsProp);
   // Mounted again when the account changes.
   const [browserOptedOut, setBrowserOptedOut] = useState(
     () => isBrowserOptedOut() || accountOptedOut,
   );
-  const optedOut = browserOptedOut || accountOptedOut;
+  const [browserOptedIn, setBrowserOptedIn] = useState(isBrowserOptedIn);
+  const undecided =
+    needsConsent && !browserOptedOut && !browserOptedIn && !hasChoice(settings);
+  const optedOut = browserOptedOut || accountOptedOut || undecided;
 
   // Before the effects of <Analytics>, which start sending.
   useLayoutEffect(() => {
@@ -103,13 +117,14 @@ export function AnalyticsProvider({
       setBlocked(value);
       storeBrowserChoice(value);
       setBrowserOptedOut(value);
+      setBrowserOptedIn(!value);
       updateSettings(settings.set(analyticsProp, !value));
     },
     [settings, updateSettings],
   );
   const value = useMemo(
-    () => ({ optedOut, setOptedOut }),
-    [optedOut, setOptedOut],
+    () => ({ optedOut, undecided, needsConsent, setOptedOut }),
+    [optedOut, undecided, needsConsent, setOptedOut],
   );
   return (
     <AnalyticsContext.Provider value={value}>

@@ -11,6 +11,7 @@ import {
   Pages,
 } from "@keybr/pages-shared";
 import { type AuthState } from "../auth/index.ts";
+import { needsAnalyticsConsent } from "./consent.ts";
 
 /**
  * Serves the shell of the five kibodo screens. The browser asks the backend
@@ -58,6 +59,9 @@ export class Controller {
       user: null,
       publicUser: ctx.state.publicUser,
       settings: null,
+      analyticsConsent: needsAnalyticsConsent(
+        ctx.request.headers.get("X-Vercel-IP-Country") ?? null,
+      ),
     };
   }
 

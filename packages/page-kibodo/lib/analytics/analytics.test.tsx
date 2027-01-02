@@ -46,7 +46,7 @@ afterEach(() => {
 });
 
 const visits = () => calls.filter(({ url }) => url === "/_/visit");
-function renderAt(path: string) {
+function renderAt(path: string, analyticsConsent = false) {
   return render(
     <PageDataContext.Provider
       value={{
@@ -55,6 +55,7 @@ function renderAt(path: string) {
         user: null,
         publicUser: { id: null, name: "Anonymous", imageUrl: null },
         settings: null,
+        analyticsConsent,
       }}
     >
       <FakeIntlProvider>
@@ -141,5 +142,52 @@ test("do not overwrite account settings that failed to load", async () => {
   const r = renderAt("/about");
   isNotNull(await r.findByText("You opted out."));
   equal(puts.requestCount, 0);
+  r.unmount();
+});
+
+test("ask first where consent is needed", async () => {
+  const r = renderAt("/about", true);
+  isNotNull(await r.findByText("Off until you allow it."));
+  isNull(r.queryByRole("button", { name: "Opt out" }));
+  isNull(beforeSend({ url: "/" }));
+  equal(visits().length, 1);
+  equal(localStorage.getItem("kibodo.analytics"), null);
+
+  fireEvent.click(r.getByRole("button", { name: "Allow" }));
+  isNotNull(r.getByText("On. Switch off to opt out."));
+  isNull(r.queryByRole("button", { name: "Allow" }));
+  isNotNull(beforeSend({ url: "/" }));
+  r.unmount();
+
+  const again = renderAt("/about", true);
+  isNotNull(await again.findByText("On. Switch off to opt out."));
+  isNull(again.queryByRole("button", { name: "Allow" }));
+  again.unmount();
+});
+
+test("decline where consent is needed", async () => {
+  const r = renderAt("/about", true);
+  fireEvent.click(await r.findByRole("button", { name: "Decline" }));
+  isNotNull(r.getByText("You opted out."));
+  isNull(r.queryByRole("button", { name: "Decline" }));
+  isNull(beforeSend({ url: "/" }));
+  r.unmount();
+});
+
+test("a lack of consent is not saved to the account as an opt-out", async () => {
+  user = { id: "abc", name: "quiet-harbor" };
+  settings = { "kibodo.kana": false };
+  const r = renderAt("/about", true);
+  isNotNull(await r.findByText("Off until you allow it."));
+  equal(puts.requestCount, 0);
+  r.unmount();
+});
+
+test("the consent of the account applies", async () => {
+  user = { id: "abc", name: "quiet-harbor" };
+  settings = { "kibodo.analytics": true };
+  const r = renderAt("/about", true);
+  isNotNull(await r.findByText("On. Switch off to opt out."));
+  isNull(r.queryByRole("button", { name: "Allow" }));
   r.unmount();
 });

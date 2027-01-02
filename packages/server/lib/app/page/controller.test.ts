@@ -53,3 +53,27 @@ for (const path of [
     equal(response.status, 404);
   });
 }
+
+for (const [country, consent] of [
+  ["DE", true],
+  ["RE", true],
+  ["NO", true],
+  ["GB", true],
+  ["KR", false],
+  ["US", false],
+  ["garbage", true],
+  [null, true],
+] as const) {
+  test(`analytics consent in ${country}`, async () => {
+    const request = startApp(context.get(Application, kMain))
+      .GET("/")
+      .header("X-Forwarded-Host", "www.keybr.com")
+      .header("X-Forwarded-Proto", "https");
+    if (country != null) {
+      request.header("X-Vercel-IP-Country", country);
+    }
+    const $ = load(await (await request.send()).body.text());
+    const script = $("script#page-data").text();
+    equal(script.includes(`"analyticsConsent":${consent}`), true);
+  });
+}
